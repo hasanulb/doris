@@ -1,0 +1,22 @@
+# DORIS Water Tanks - proposed public crawler policy
+User-agent: *
+Allow: /
+
+# Search discovery
+User-agent: Googlebot
+User-agent: bingbot
+User-agent: OAI-SearchBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+Allow: /
+
+# Google AI grounding and model improvement (review before deployment)
+User-agent: Google-Extended
+Allow: /
+
+# OpenAI and Anthropic training crawlers (proposed opt-out)
+User-agent: GPTBot
+User-agent: ClaudeBot
+Disallow: /
+
+Sitemap: https://www.dorisglobal.com/sitemap.xml
