@@ -1,0 +1,16 @@
+# Dependencies
+/node_modules/
+
+# Next.js build output and caches
+/.next/
+/out/
+
+# Deployment metadata
+/.vercel/
+
+# Local OS files
+.DS_Store
+
+# TypeScript/Next.js generated files
+*.tsbuildinfo
+next-env.d.ts

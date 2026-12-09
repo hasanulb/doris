@@ -1,0 +1,166 @@
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+
+import { getProductBySlug, products } from '@/lib/products'
+
+export function generateStaticParams() {
+  return products.map((p) => ({ slug: p.slug }))
+}
+
+export default async function ProductDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}) {
+  const { slug } = await params
+  const product = getProductBySlug(slug)
+  if (!product) notFound()
+
+  return (
+    <main className="max-w-7xl mx-auto px-6 lg:px-8 pt-28 pb-12">
+      <div className="mb-10 flex items-center justify-between flex-wrap gap-3">
+        <Link
+          href="/products"
+          className="inline-flex items-center gap-2 text-secondary font-semibold hover:text-primary transition-colors"
+        >
+          ← All products
+        </Link>
+        <a
+          href="/brochure/doris-brochure.pdf"
+          download="DORIS_Brochure.pdf"
+          className="px-5 py-2.5 bg-primary text-white rounded-full text-sm font-semibold hover:bg-secondary transition-colors"
+        >
+          Download brochure
+        </a>
+      </div>
+
+      <div className="grid lg:grid-cols-2 gap-10 items-start">
+        <div className="bg-white rounded-3xl shadow-xl border border-primary/10 overflow-hidden">
+          <div className="aspect-[4/3] bg-gray-100">
+            <img
+              src={product.heroImage}
+              alt={product.name}
+              className="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+
+        <div className="space-y-6">
+          <div className="space-y-2">
+            <h1 className="text-4xl lg:text-5xl font-bold text-secondary">
+              {product.name}
+            </h1>
+            <p className="text-gray-600 text-lg leading-relaxed">
+              {product.description ?? product.shortDescription}
+            </p>
+          </div>
+
+          <div className="bg-white rounded-2xl border border-primary/10 p-6">
+            <h2 className="text-lg font-bold text-secondary mb-3">Merits</h2>
+            <ul className="space-y-2 text-gray-700">
+              {product.merits.map((m, i) => (
+                <li key={i} className="flex gap-2">
+                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
+                  <span>{m}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-12 space-y-8">
+        <div className="flex items-center justify-between gap-4 flex-wrap">
+          <h2 className="text-2xl font-bold text-secondary">Specifications</h2>
+          <a
+            href="/brochure/doris-brochure.pdf"
+            target="_blank"
+            rel="noreferrer"
+            className="text-primary font-semibold hover:text-secondary transition-colors"
+          >
+            Open brochure PDF →
+          </a>
+        </div>
+
+        {product.specs.map((spec, idx) => {
+          if (spec.type === 'bullets') {
+            return (
+              <section
+                key={idx}
+                className="bg-white rounded-2xl border border-primary/10 p-6"
+              >
+                <h3 className="text-lg font-bold text-secondary mb-3">
+                  {spec.title}
+                </h3>
+                <ul className="space-y-2 text-gray-700">
+                  {spec.items.map((item, i) => (
+                    <li key={i} className="flex gap-2">
+                      <span className="mt-2 w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )
+          }
+
+          return (
+            <section
+              key={idx}
+              className="bg-white rounded-2xl border border-primary/10 p-6 overflow-x-auto"
+            >
+              <h3 className="text-lg font-bold text-secondary mb-4">
+                {spec.table.title}
+              </h3>
+              <table className="min-w-[720px] w-full border-separate border-spacing-0">
+                <thead>
+                  <tr>
+                    {spec.table.columns.map((c) => (
+                      <th
+                        key={c}
+                        className="text-left text-sm font-semibold text-secondary bg-gray-50 border-y border-gray-200 px-4 py-3 first:rounded-l-lg last:rounded-r-lg"
+                      >
+                        {c}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {spec.table.rows.map((row, rIdx) => (
+                    <tr key={rIdx} className="border-b border-gray-100">
+                      {row.map((cell, cIdx) => (
+                        <td
+                          key={cIdx}
+                          className="px-4 py-3 text-sm text-gray-700 border-b border-gray-100"
+                        >
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          )
+        })}
+      </div>
+
+      <div className="mt-14 flex items-center justify-between flex-wrap gap-4">
+        <Link
+          href="/products"
+          className="px-6 py-3 bg-white text-secondary border-2 border-secondary/20 rounded-full font-semibold hover:border-primary hover:text-primary transition-all"
+        >
+          Back to products
+        </Link>
+        <a
+          href="https://www.dorisglobal.com"
+          target="_blank"
+          rel="noreferrer"
+          className="px-6 py-3 bg-primary text-white rounded-full font-semibold hover:bg-secondary transition-all"
+        >
+          Visit www.dorisglobal.com
+        </a>
+      </div>
+    </main>
+  )
+}
