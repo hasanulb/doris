@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
-import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
+import { AnalyticsConsent } from '@/components/analytics-consent'
 import { CallFloat } from '@/components/call-float'
 import { WhatsAppFloat } from '@/components/whatsapp-float'
+import { dorisGtmId } from '@/lib/analytics'
+import { products } from '@/lib/products'
 
 export const metadata: Metadata = {
   title: 'DORIS | Water Storage Tanks',
@@ -34,6 +36,14 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const gtmId = process.env.DORIS_GTM_ID === dorisGtmId ? dorisGtmId : undefined
+  const vercelAnalytics = process.env.NODE_ENV === 'production'
+  const analyticsPages = {
+    '/': 'DORIS | Water Storage Tanks',
+    '/products': 'Products | DORIS',
+    ...Object.fromEntries(products.map(({ slug, name }) => [`/products/${slug}`, name])),
+  }
+
   return (
     <html lang="en">
       <body className="font-sans antialiased">
@@ -42,7 +52,13 @@ export default function RootLayout({
           <CallFloat />
           <WhatsAppFloat />
         </div>
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        {(gtmId || vercelAnalytics) && (
+          <AnalyticsConsent
+            gtmId={gtmId}
+            pages={analyticsPages}
+            vercelAnalytics={vercelAnalytics}
+          />
+        )}
       </body>
     </html>
   )
