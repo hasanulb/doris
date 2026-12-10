@@ -1,6 +1,7 @@
 'use client'
 
 import { Analytics, type BeforeSendEvent } from '@vercel/analytics/next'
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 
@@ -204,6 +205,12 @@ export function AnalyticsConsent({
             <p className="mt-1 text-sm">
               DORIS uses optional analytics to understand website visits and improve the site. You can change your choice at any time.
             </p>
+            <Link
+              href="/privacy"
+              className="mt-2 inline-block text-sm underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              Privacy Notice
+            </Link>
             <div className="mt-3 flex flex-wrap gap-2">
               <button
                 type="button"

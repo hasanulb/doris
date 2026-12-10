@@ -94,6 +94,11 @@ export function SiteFooter() {
                   Gallery
                 </a>
               </li>
+              <li>
+                <a href="/privacy" className="hover:text-white transition">
+                  Privacy Notice
+                </a>
+              </li>
             </ul>
           </div>
           <div>
