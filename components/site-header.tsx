@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 
 import { Menu, X } from 'lucide-react'
+import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 
 type NavLink = { name: string; href: string }
@@ -45,9 +46,12 @@ export function SiteHeader() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex items-center justify-between">
           <a href={`${homePrefix}#home`} className="flex items-center gap-3 group">
-            <img
+            <Image
               src="/Doris Logo.png"
               alt="DORIS"
+              width={4452}
+              height={999}
+              loading="eager"
               className={`w-auto object-contain transition-transform group-hover:scale-[1.02] ${
                 scrolled ? 'h-5 md:h-7' : 'h-7 md:h-9'
               }`}

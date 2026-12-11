@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
@@ -45,10 +46,12 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
       <div className="grid lg:grid-cols-2 gap-10 items-start">
         <div className="bg-white rounded-3xl shadow-xl border border-primary/10 overflow-hidden">
-          <div className="aspect-[4/3] bg-gray-100">
-            <img
+          <div className="relative aspect-[4/3] bg-gray-100">
+            <Image
               src={product.heroImage}
               alt={product.name}
+              fill
+              loading="eager"
               className="w-full h-full object-cover"
             />
           </div>

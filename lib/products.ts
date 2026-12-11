@@ -11,8 +11,6 @@ export type Product = {
   description?: string
   brochureSource: string
   heroImage: string
-  capacities?: number[]
-  variants?: string[]
   optionTitle?: string
   optionDescription?: string
   merits: string[]
@@ -20,7 +18,18 @@ export type Product = {
     | { type: 'bullets'; title: string; items: string[] }
     | { type: 'table'; table: ProductSpecTable }
   >
-}
+} & (
+  | {
+      heroImageDimensions: { width: number; height: number }
+      capacities?: number[]
+      variants?: string[]
+    }
+  | {
+      heroImageDimensions?: undefined
+      capacities?: never
+      variants?: never
+    }
+)
 
 const brochureSource = 'DORIS_Broucher-1.pdf (extracted text)'
 
@@ -32,6 +41,7 @@ export const products: Product[] = [
       'Healthy, hygienic water tanks with dimension options from 500L to 5000L (plus capsule variants).',
     brochureSource,
     heroImage: '/products/White_3_layer.jpg',
+    heroImageDimensions: { width: 5000, height: 4000 },
     capacities: [500, 750, 1000, 1500, 2000, 3000, 5000],
     merits: [
       '100% pure, high-quality LLDPE material for durability and longevity.',
@@ -82,6 +92,7 @@ export const products: Product[] = [
       'Durable two-layer overhead water tank available in capacities from 500L to 5000L.',
     brochureSource,
     heroImage: '/products/Black_2_layer.jpg',
+    heroImageDimensions: { width: 5000, height: 4000 },
     capacities: [500, 750, 1000, 1500, 2000, 3000, 5000],
     merits: [
       'Two-layer construction for reliable everyday water storage.',
@@ -105,6 +116,7 @@ export const products: Product[] = [
       'Durable two-layer overhead water tank available in capacities from 500L to 5000L.',
     brochureSource,
     heroImage: '/products/Blue_2_layer.jpg',
+    heroImageDimensions: { width: 5000, height: 4000 },
     capacities: [500, 750, 1000, 1500, 2000, 3000, 5000],
     merits: [
       'Two-layer construction for reliable everyday water storage.',
@@ -154,6 +166,7 @@ export const products: Product[] = [
       'Self-cleaning tank with nano-coating to reduce buildup and simplify maintenance.',
     brochureSource,
     heroImage: '/products/Doris SelfClean.png',
+    heroImageDimensions: { width: 860, height: 504 },
     capacities: [1000],
     merits: [
       'Innovative nano-coating helps prevent dirt, bacteria, and algae buildup.',
@@ -181,6 +194,7 @@ export const products: Product[] = [
       'DORIS PUF insulated water tanks are engineered to handle extreme conditions. The thick 50 mm PUF insulation helps maintain water temperature by reducing heat transfer. These tanks can effectively withstand temperatures ranging from –40°C to +80°C, ensuring your water stays cooler in summer and protected from freezing in winter. This makes them one of the best water tank choices for both residential and commercial needs.',
     brochureSource,
     heroImage: '/products/DORIS 4 layer.png',
+    heroImageDimensions: { width: 860, height: 504 },
     capacities: [1000, 1500],
     merits: [
       "Foam's antimicrobial properties help eliminate harmful bacteria and viruses.",
@@ -207,6 +221,7 @@ export const products: Product[] = [
       'Cost-effective septic tanks with durable design, uniform thickness, and elegant finish.',
     brochureSource,
     heroImage: '/products/Septic_D_Series.jpg',
+    heroImageDimensions: { width: 6000, height: 4000 },
     variants: [
       '15–20 flushes (D3)',
       '25–35 flushes (D2)',
@@ -244,6 +259,7 @@ export const products: Product[] = [
       'As the name suggests, DORIS Polyethylene Septic Tanks are made of polyethylene in a single moulding. The unique size and 3 chamber design of DORIS Polyethylene Septic Tanks play a very important role in processing waste. There are two manholes provided for convenience. The high wall thickness withstands the load and pressure of the earth to a great extent. Being lightweight, it is very easy to transport and install. These septic tanks are made from salt-resistant, non-degradable plastic. Hence, they are more suitable in saline areas. All that has to be done when fitting the tank is to connect the drain line to the inlet and the outlet to the soak pit. Cover the manholes with the lids provided and the tank is ready to use.',
     brochureSource,
     heroImage: '/products/Septc tank UGS.png',
+    heroImageDimensions: { width: 382, height: 224 },
     variants: [
       '25–30 flushes (UGS 1)',
       '35–45 flushes (UGS 2)',
@@ -289,6 +305,7 @@ export const products: Product[] = [
       'Compact, strong, and reliable tank with space-saving design and superior leak protection.',
     brochureSource,
     heroImage: '/products/capsule_white.jpg',
+    heroImageDimensions: { width: 6000, height: 4000 },
     capacities: [1000, 1500],
     merits: [
       'Space-saving design.',
