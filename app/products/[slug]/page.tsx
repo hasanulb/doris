@@ -18,7 +18,10 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const product = getProductBySlug(slug)
   if (!product) notFound()
 
-  return { alternates: { canonical: `/products/${product.slug}` } }
+  return {
+    ...product.pageMetadata,
+    alternates: { canonical: `/products/${product.slug}` },
+  }
 }
 
 export default async function ProductDetailPage({ params }: ProductPageProps) {
@@ -57,27 +60,36 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           </div>
         </div>
 
-        <div className="space-y-6">
+        <div className={product.highlights?.length ? 'order-first space-y-6 lg:order-none' : 'space-y-6'}>
           <div className="space-y-2">
             <h1 className="text-4xl lg:text-5xl font-bold text-secondary">
               {product.name}
             </h1>
+            {product.highlights?.length ? (
+              <ul className="flex flex-wrap gap-x-5 gap-y-1 py-1 font-semibold text-secondary">
+                {product.highlights.map((highlight) => (
+                  <li key={highlight}>{highlight}</li>
+                ))}
+              </ul>
+            ) : null}
             <p className="text-gray-600 text-lg leading-relaxed">
               {product.description ?? product.shortDescription}
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl border border-primary/10 p-6">
-            <h2 className="text-lg font-bold text-secondary mb-3">Merits</h2>
-            <ul className="space-y-2 text-gray-700">
-              {product.merits.map((m, i) => (
-                <li key={i} className="flex gap-2">
-                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
-                  <span>{m}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {product.merits.length > 0 && (
+            <div className="bg-white rounded-2xl border border-primary/10 p-6">
+              <h2 className="text-lg font-bold text-secondary mb-3">Merits</h2>
+              <ul className="space-y-2 text-gray-700">
+                {product.merits.map((m, i) => (
+                  <li key={i} className="flex gap-2">
+                    <span className="mt-2 w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
+                    <span>{m}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </div>
 
@@ -95,6 +107,26 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         </div>
 
         {product.specs.map((spec, idx) => {
+          if (spec.type === 'ordered') {
+            return (
+              <section
+                key={idx}
+                className="bg-white rounded-2xl border border-primary/10 p-6"
+              >
+                <h3 className="text-lg font-bold text-secondary mb-3">{spec.title}</h3>
+                <p className="mb-4 text-sm text-gray-600">From the outside in</p>
+                <ol className="list-decimal space-y-4 pl-6 marker:font-semibold marker:text-secondary">
+                  {spec.items.map(({ name, purpose }) => (
+                    <li key={name}>
+                      <strong className="block text-secondary">{name}</strong>
+                      <p className="text-gray-700">{purpose}</p>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )
+          }
+
           if (spec.type === 'bullets') {
             return (
               <section

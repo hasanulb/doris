@@ -9,6 +9,8 @@ export type Product = {
   name: string
   shortDescription: string
   description?: string
+  pageMetadata?: { title: string; description: string }
+  highlights?: string[]
   brochureSource: string
   heroImage: string
   optionTitle?: string
@@ -16,6 +18,7 @@ export type Product = {
   merits: string[]
   specs: Array<
     | { type: 'bullets'; title: string; items: string[] }
+    | { type: 'ordered'; title: string; items: Array<{ name: string; purpose: string }> }
     | { type: 'table'; table: ProductSpecTable }
   >
 } & (
@@ -161,26 +164,47 @@ export const products: Product[] = [
   },
   {
     slug: 'easy-clean-tank',
-    name: 'Doris Premium Self Clean Tank 5 Layer - White',
+    name: 'DORIS Easy Clean 5-Layer Water Tank',
     shortDescription:
-      'Self-cleaning tank with nano-coating to reduce buildup and simplify maintenance.',
+      'Five-layer water tank with a curved base and a dedicated bottom drain for routine flushing.',
+    description:
+      'The DORIS Easy Clean combines five-layer construction with a curved base and a dedicated bottom drain. The two light-blocking layers are designed to limit sunlight entering the tank, while the curved base guides settled sediment toward the drain for routine flushing.',
+    pageMetadata: {
+      title: 'DORIS Easy Clean 5-Layer Water Tank | 1,000 L',
+      description:
+        'Explore the white DORIS Easy Clean 1,000 L water tank. See the purpose of each of its five layers, the 36 kg listed weight, and how the bottom drain supports routine flushing.',
+    },
+    highlights: ['1,000 L capacity', '36 kg listed weight', 'White'],
     brochureSource,
     heroImage: '/products/Doris SelfClean.png',
     heroImageDimensions: { width: 860, height: 504 },
     capacities: [1000],
-    merits: [
-      'Innovative nano-coating helps prevent dirt, bacteria, and algae buildup.',
-      'Reduces the need for frequent cleaning.',
-      'Smooth, non-stick interior helps impurities wash away easily.',
-      'Built for hygiene and convenience.',
-    ],
+    merits: [],
     specs: [
       {
-        type: 'bullets',
-        title: 'Technology and Capacity',
+        type: 'ordered',
+        title: 'What each of the five layers does',
         items: [
-          'Self-cleaning nano-coating interior',
-          'Available in 1000L capacity',
+          {
+            name: 'UV-stabilized white polyethylene',
+            purpose: 'Forms the outer surface and is designed to resist UV exposure outdoors.',
+          },
+          {
+            name: 'First light-blocking layer',
+            purpose: 'Helps limit sunlight passing through the tank wall.',
+          },
+          {
+            name: 'White polyethylene middle layer',
+            purpose: 'Separates the two light-blocking layers.',
+          },
+          {
+            name: 'Second light-blocking layer',
+            purpose: 'Adds another barrier to sunlight reaching the stored water.',
+          },
+          {
+            name: 'White inner layer',
+            purpose: 'Provides a light-coloured interior for easier visual inspection.',
+          },
         ],
       },
     ],
