@@ -13,6 +13,7 @@ export type Product = {
   highlights?: string[]
   brochureSource: string
   heroImage: string
+  heroImageCaption?: string
   optionTitle?: string
   optionDescription?: string
   merits: string[]
@@ -35,6 +36,7 @@ export type Product = {
 )
 
 const brochureSource = 'DORIS_Broucher-1.pdf (extracted text)'
+const fourLayerTankImage = '/products/DORIS 4 layer.png'
 
 export const products: Product[] = [
   {
@@ -142,7 +144,8 @@ export const products: Product[] = [
     shortDescription:
       'Heat-resistant multi-layer tank designed to keep water cool and refreshing in hot conditions.',
     brochureSource,
-    heroImage: '/products/overhead-black.jpg',
+    heroImage: fourLayerTankImage,
+    heroImageCaption: 'Reference photo of the DORIS 4 Layer 1000 L tank.',
     merits: [
       'Advanced heat-resistant technology helps keep water cool in extreme temperatures.',
       'Multi-layer insulation reduces temperature fluctuations.',
@@ -217,7 +220,7 @@ export const products: Product[] = [
     description:
       'DORIS PUF insulated water tanks are engineered to handle extreme conditions. The thick 50 mm PUF insulation helps maintain water temperature by reducing heat transfer. These tanks can effectively withstand temperatures ranging from –40°C to +80°C, ensuring your water stays cooler in summer and protected from freezing in winter. This makes them one of the best water tank choices for both residential and commercial needs.',
     brochureSource,
-    heroImage: '/products/DORIS 4 layer.png',
+    heroImage: fourLayerTankImage,
     heroImageDimensions: { width: 860, height: 504 },
     capacities: [1000, 1500],
     merits: [
