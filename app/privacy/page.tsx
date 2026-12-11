@@ -6,6 +6,7 @@ import { SiteHeader } from '@/components/site-header'
 export const metadata: Metadata = {
   title: 'Privacy Notice | DORIS',
   description: 'How DORIS uses optional website analytics and how to manage your consent.',
+  alternates: { canonical: '/privacy' },
 }
 
 export default function PrivacyPage() {

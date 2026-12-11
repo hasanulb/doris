@@ -4,6 +4,7 @@ import { products } from '@/lib/products'
 export const metadata = {
   title: 'Products | DORIS',
   description: 'Browse DORIS product range and specifications.',
+  alternates: { canonical: '/products' },
 }
 
 export default function ProductsPage() {

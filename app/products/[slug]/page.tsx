@@ -1,17 +1,26 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { getProductBySlug, products } from '@/lib/products'
 
+type ProductPageProps = {
+  params: Promise<{ slug: string }>
+}
+
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }))
 }
 
-export default async function ProductDetailPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>
-}) {
+export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
+  const { slug } = await params
+  const product = getProductBySlug(slug)
+  if (!product) notFound()
+
+  return { alternates: { canonical: `/products/${product.slug}` } }
+}
+
+export default async function ProductDetailPage({ params }: ProductPageProps) {
   const { slug } = await params
   const product = getProductBySlug(slug)
   if (!product) notFound()
