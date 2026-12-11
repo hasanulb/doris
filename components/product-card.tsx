@@ -22,7 +22,7 @@ export function ProductCard({ product }: { product: Product }) {
       <div className="relative h-56 overflow-hidden bg-gray-100">
         <Image
           src={product.heroImage}
-          alt={product.name}
+          alt={product.heroImageCaption ? '' : product.name}
           fill
           loading="eager"
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -35,6 +35,9 @@ export function ProductCard({ product }: { product: Product }) {
         <p className="text-sm leading-relaxed text-gray-600">
           {product.shortDescription}
         </p>
+        {product.heroImageCaption && (
+          <p className="mt-2 text-sm text-gray-600">{product.heroImageCaption}</p>
+        )}
       </div>
     </>
   )

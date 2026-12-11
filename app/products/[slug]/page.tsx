@@ -48,17 +48,22 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       </div>
 
       <div className="grid lg:grid-cols-2 gap-10 items-start">
-        <div className="bg-white rounded-3xl shadow-xl border border-primary/10 overflow-hidden">
+        <figure className="bg-white rounded-3xl shadow-xl border border-primary/10 overflow-hidden">
           <div className="relative aspect-[4/3] bg-gray-100">
             <Image
               src={product.heroImage}
-              alt={product.name}
+              alt={product.heroImageCaption ? '' : product.name}
               fill
               loading="eager"
               className="w-full h-full object-cover"
             />
           </div>
-        </div>
+          {product.heroImageCaption && (
+            <figcaption className="px-4 py-3 text-sm text-gray-700">
+              {product.heroImageCaption}
+            </figcaption>
+          )}
+        </figure>
 
         <div className={product.highlights?.length ? 'order-first space-y-6 lg:order-none' : 'space-y-6'}>
           <div className="space-y-2">
