@@ -4,7 +4,8 @@
 
 ## Verified Production baseline
 
-- **Production source** `main` at [`9eed6b5`](https://github.com/hasanulb/doris/commit/9eed6b53a79438229d2b8dacbf0c3d81a75a653f). The [Vercel Production deployment](https://vercel.com/bmartbuildcollp-8606s-projects/doris/ARqHWWZbJhCX8wwNzbKJrbaKe5uT) was Ready and assigned to `www.dorisglobal.com`. All 12 sitemap pages returned HTTP 200 with matching canonicals. Footer destinations and a sample product image passed.
+- **Production source** `main` at [`7b7387d`](https://github.com/hasanulb/doris/commit/7b7387d00d0eb3d138fa8711e334e42c801cecf9). Vercel completed the Easy Clean release and the updated page was verified on `www.dorisglobal.com`. [Vercel Production deployment](https://vercel.com/bmartbuildcollp-8606s-projects/doris/J8UCsn7VXjgWh7KnPfhqnmH4PSaC)
+- **Previous known-good release for the Easy Clean changes** [`9eed6b5` on Vercel](https://vercel.com/bmartbuildcollp-8606s-projects/doris/ARqHWWZbJhCX8wwNzbKJrbaKe5uT). On that release, all 12 sitemap pages returned HTTP 200 with matching canonicals. Footer destinations and a sample product image passed.
 - **Previous known-good release for the issue #7 code changes** [`2f5dc23` on Vercel](https://vercel.com/bmartbuildcollp-8606s-projects/doris/8m1WL1aE6Q2ehHJ9fw6ZvCGbb1ZY). Confirm ownership of the live domain and the affected settings before any separately approved rollback.
 - **Canonical origin** `https://www.dorisglobal.com`. The HTTPS apex and public Vercel alias return 308 directly to the corresponding `www` URL. The tested HTTP variants upgrade to HTTPS first. All 24 HTTPS host/path checks preserved paths and query strings. Anonymous Preview access redirected to Vercel sign-in and returned `X-Robots-Tag: noindex`.
 - **Crawler files** [Sitemap](https://www.dorisglobal.com/sitemap.xml) · [Robots](https://www.dorisglobal.com/robots.txt) · [Google ownership verification](https://www.dorisglobal.com/googlebedf1db01bf13ebd.html). Search Console reported Success and 12 discovered pages after the December 10 submission. [Search Console sitemap report](https://search.google.com/u/1/search-console/sitemaps?resource_id=https%3A%2F%2Fwww.dorisglobal.com%2F)
@@ -21,6 +22,7 @@
 | GEO-008-C · Canonicals and domain redirects | Published route-specific canonicals and verified all 12 in Production. Applied and tested the approved apex and public Vercel alias redirects. [PR #5](https://github.com/hasanulb/doris/pull/5) |
 | DEV-013 · ESLint setup | Restored lint with ESLint 9.39.5 and the Next.js 16.2.0 preset. Verified both lockfiles, Preview, and Production. [PR #6](https://github.com/hasanulb/doris/pull/6) |
 | Issue #7 · Existing lint findings | Resolved 11 errors and 12 warnings. npm and pnpm both reported zero errors and warnings across 79 files. Local build, Preview browser smoke checks, and Production checks passed. Closed. [PR #8](https://github.com/hasanulb/doris/pull/8) · [Issue #7](https://github.com/hasanulb/doris/issues/7) |
+| GEO-004 + GEO-011 + GEO-025 · Easy Clean product page | Released to Production in `7b7387d`. Live verification passed for all five approved layer descriptions in outside-to-inside order and the visible **36 kg listed weight**. No antibacterial or antimicrobial claims were found in visible copy, metadata, image alt text, or structured data. [PR #10](https://github.com/hasanulb/doris/pull/10) · [Live Easy Clean page](https://www.dorisglobal.com/products/easy-clean-tank) |
 
 ## Pending and deferred
 
