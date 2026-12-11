@@ -1,4 +1,6 @@
 import { Mail, Phone } from 'lucide-react'
+import Image from 'next/image'
+import Link from 'next/link'
 
 export function SiteFooter() {
   const currentYear = new Date().getFullYear()
@@ -9,9 +11,12 @@ export function SiteFooter() {
         <div className="grid md:grid-cols-4 gap-8 mb-8">
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <img
+              <Image
                 src="/Doris Logo.png"
                 alt="DORIS"
+                width={4452}
+                height={999}
+                loading="eager"
                 className="h-10 md:h-12 w-auto object-contain"
               />
             </div>
@@ -46,39 +51,43 @@ export function SiteFooter() {
             <h2 className="mb-4 font-semibold text-white">Products</h2>
             <ul className="space-y-3 text-white/70 text-sm" aria-label="Products">
               <li>
-                <a href="/products" className="hover:text-white transition">
+                <Link href="/products" prefetch={false} className="hover:text-white transition">
                   All Products
-                </a>
+                </Link>
               </li>
               <li>
-                <a
+                <Link
                   href="/products/overhead-water-tank"
+                  prefetch={false}
                   className="hover:text-white transition"
                 >
                   DORIS 3 Layer White Tank
-                </a>
+                </Link>
               </li>
               <li>
-                <a
+                <Link
                   href="/products/easy-clean-tank"
+                  prefetch={false}
                   className="hover:text-white transition"
                 >
                   DORIS Self Clean Tank
-                </a>
+                </Link>
               </li>
               <li>
-                <a
+                <Link
                   href="/products/septic-tank-ug-series"
+                  prefetch={false}
                   className="hover:text-white transition"
                 >
                   Septic Tank UG-Series
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
           <div>
             <h2 className="mb-4 font-semibold text-white">Quick Links</h2>
             <ul className="space-y-3 text-white/70 text-sm" aria-label="Quick links">
+              {/* eslint-disable @next/next/no-html-link-for-pages -- Next.js 16.2 Link can append a second hash during same-page navigation. */}
               <li>
                 <a href="/#about" className="hover:text-white transition">
                   About Us
@@ -94,6 +103,7 @@ export function SiteFooter() {
                   Gallery
                 </a>
               </li>
+              {/* eslint-enable @next/next/no-html-link-for-pages */}
               <li>
                 <a href="/privacy" className="hover:text-white transition">
                   Privacy Notice

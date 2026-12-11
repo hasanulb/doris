@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { ArrowRight, Shield, Droplet, Award } from 'lucide-react'
+import Image from 'next/image'
 
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
@@ -140,9 +141,12 @@ export default function Home() {
 	              </div>
 	              
 	              <div className="pt-8 flex items-center gap-8">
-	                <img
+	                <Image
 	                  src="/brand/10-years-guarantee.png"
 	                  alt="10 Years Guarantee"
+	                  width={520}
+	                  height={520}
+	                  loading="eager"
 	                  className="w-20 h-20 rounded-2xl shadow-sm border border-gray-200 bg-white object-cover"
 	                />
 	                <div>
@@ -153,9 +157,12 @@ export default function Home() {
             </div>
             
 	            <div className="relative animate-float-in">
-	              <img 
+	              <Image
 	                src="/brochure/cover.png"
 	                alt="DORIS water tank range"
+	                width={1800}
+	                height={1590}
+	                loading="eager"
 	                className="rounded-3xl shadow-2xl w-full object-cover h-[500px]"
 	              />
               
@@ -241,11 +248,15 @@ export default function Home() {
 	                className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-3 product-card"
 	              >
                 <div className="relative h-64 overflow-hidden bg-[#f5f8f8] p-4">
-                  <img 
-                    src={product.heroImage} 
-                    alt={product.name}
-                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
-                  />
+                  <div className="relative h-full">
+                    <Image
+                      src={product.heroImage}
+                      alt={product.name}
+                      fill
+                      loading="eager"
+                      className="object-contain group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
                 </div>
 	                <div className="p-6">
 	                  <h3 className="text-2xl font-bold text-secondary mb-2">{product.name}</h3>
@@ -284,12 +295,15 @@ export default function Home() {
                 key={image.src}
                 className="group h-72 overflow-hidden rounded-2xl border border-primary/10 bg-white p-4 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
-                <img
-                  src={image.src}
-                  alt={image.alt}
-                  loading="lazy"
-                  className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
-                />
+                <div className="relative h-full">
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    fill
+                    loading="lazy"
+                    className="object-contain transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
               </figure>
             ))}
           </div>
@@ -314,9 +328,12 @@ export default function Home() {
 	        <div className="max-w-7xl mx-auto px-6 lg:px-8">
 		          <div className="grid lg:grid-cols-2 gap-12 items-center">
 		            <div>
-		              <img 
+		              <Image
 		                src="/aboutus.jpg"
 		                alt="DORIS facility"
+		                width={1080}
+		                height={1920}
+		                loading="eager"
 		                className="rounded-3xl shadow-xl w-full h-[400px] object-cover object-center"
 		              />
 		            </div>

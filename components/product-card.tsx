@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 
 import type { Product } from '@/lib/products'
@@ -19,9 +20,11 @@ export function ProductCard({ product }: { product: Product }) {
   const cardContent = (
     <>
       <div className="relative h-56 overflow-hidden bg-gray-100">
-        <img
+        <Image
           src={product.heroImage}
           alt={product.name}
+          fill
+          loading="eager"
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
       </div>
@@ -36,7 +39,7 @@ export function ProductCard({ product }: { product: Product }) {
     </>
   )
 
-  if (!availableOptions?.length) {
+  if (!availableOptions?.length || !product.heroImageDimensions) {
     return (
       <Link
         href={`/products/${product.slug}`}
@@ -79,10 +82,13 @@ export function ProductCard({ product }: { product: Product }) {
       <DialogContent className="max-h-[90vh] overflow-y-auto border-0 p-0 sm:max-w-4xl">
         <div className="grid md:grid-cols-[1.1fr_0.9fr]">
           <div className="flex min-h-72 items-center justify-center bg-[#f5f8f8] p-6 sm:p-10">
-            <img
+            <Image
               src={product.heroImage}
               alt={product.name}
-              className="max-h-[58vh] w-full object-contain"
+              width={product.heroImageDimensions.width}
+              height={product.heroImageDimensions.height}
+              loading="eager"
+              className="h-auto max-h-[58vh] w-full object-contain"
             />
           </div>
 
