@@ -11,6 +11,12 @@ export type Product = {
   description?: string
   pageMetadata?: { title: string; description: string }
   highlights?: string[]
+  feature?: {
+    title: string
+    description: string
+    steps: Array<{ name: string; purpose: string }>
+    illustration: { src: string; alt: string; width: number; height: number; caption: string }
+  }
   brochureSource: string
   heroImage: string
   heroImageCaption?: string
@@ -178,6 +184,32 @@ export const products: Product[] = [
         'Explore the white DORIS Easy Clean 1,000 L water tank. See the purpose of each of its five layers, the 36 kg listed weight, and how the bottom drain supports routine flushing.',
     },
     highlights: ['1,000 L capacity', '36 kg listed weight', 'White'],
+    feature: {
+      title: 'How Easy Clean works',
+      description:
+        'The curved base and dedicated bottom drain make it easier to flush out loose sediment during routine maintenance.',
+      steps: [
+        {
+          name: 'Sediment settles',
+          purpose: 'Heavier particles such as sand settle toward the bottom under gravity.',
+        },
+        {
+          name: 'The curved base guides sediment',
+          purpose: 'The base helps guide settled particles toward the drain at its lowest point.',
+        },
+        {
+          name: 'The bottom drain supports flushing',
+          purpose: 'Water flowing out through the dedicated drain carries loose sediment with it.',
+        },
+      ],
+      illustration: {
+        src: '/products/easy-clean-flushing.svg',
+        alt: 'Tank cross-section with arrows showing sediment settling through the water and moving along the curved base toward the bottom drain.',
+        width: 480,
+        height: 348,
+        caption: 'Illustration of gravity-assisted flushing. Schematic only.',
+      },
+    },
     brochureSource,
     heroImage: '/products/Doris SelfClean.png',
     heroImageDimensions: { width: 860, height: 504 },
