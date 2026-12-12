@@ -6,6 +6,8 @@ import Image from 'next/image'
 
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
+import { GoogleRating, GoogleReviewSection, LoadGoogleReviews, useGoogleReviews } from '@/components/google-reviews'
+import type { GoogleReviewsConfig } from '@/lib/google-reviews'
 import { products, type Product } from '@/lib/products'
 
 const tankRangeProducts = [
@@ -59,7 +61,9 @@ const galleryImages = [
   },
 ]
 
-export default function Home() {
+export default function Home({ reviewsConfig }: { reviewsConfig: GoogleReviewsConfig }) {
+  const reviews = useGoogleReviews(reviewsConfig.enabled, 'reviews')
+  const { data: googleReviews } = reviews
   const [enquiryName, setEnquiryName] = useState('')
   const [enquiryPhone, setEnquiryPhone] = useState('')
   const [enquiryMessage, setEnquiryMessage] = useState('')
@@ -194,6 +198,13 @@ export default function Home() {
         </div>
       </section>
 
+      <div className="border-b border-primary/10 bg-white">
+        <div className="mx-auto max-w-7xl px-6 py-4 lg:px-8">
+          <GoogleRating data={googleReviews} reviewsUrl={reviewsConfig.reviewsUrl} />
+          {reviewsConfig.enabled && <LoadGoogleReviews reviews={reviews} label="Show Google rating and reviews" />}
+        </div>
+      </div>
+
       {/* Features Section */}
 	      <section id="features" className="py-20 bg-white">
 	        <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -275,6 +286,10 @@ export default function Home() {
 	      </section>
 
       {/* Gallery Section */}
+      <GoogleReviewSection data={googleReviews} config={reviewsConfig}>
+        {reviewsConfig.enabled && <LoadGoogleReviews reviews={reviews} label="Show Google reviews" />}
+      </GoogleReviewSection>
+
       <section id="gallery" className="scroll-mt-24 bg-[#f5f8f8] py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mb-12 text-center">
@@ -363,6 +378,10 @@ As we continue to grow, Doris remains dedicated to maintaining its reputation as
             Share your requirement and we’ll get back with the right tank and specifications.
           </p>
 
+          <div className="mb-6 flex justify-center">
+            <GoogleRating data={googleReviews} reviewsUrl={reviewsConfig.reviewsUrl} light />
+          </div>
+
           <form
             onSubmit={handleEnquirySubmit}
             className="mx-auto max-w-2xl text-left bg-white/10 border border-white/20 rounded-3xl p-6 md:p-8 backdrop-blur"
@@ -438,7 +457,7 @@ As we continue to grow, Doris remains dedicated to maintaining its reputation as
       </section>
       </main>
 
-      <SiteFooter />
+      <SiteFooter reviewsUrl={reviewsConfig.reviewsUrl} writeReviewUrl={reviewsConfig.writeUrl} />
 
       <style jsx>{`
         .text-gradient {

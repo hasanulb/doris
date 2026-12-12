@@ -4,6 +4,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { getProductBySlug, products } from '@/lib/products'
+import { getGoogleReviewsConfig } from '@/lib/google-reviews-server'
+import { ProductGoogleRating } from '@/components/google-reviews'
 
 type ProductPageProps = {
   params: Promise<{ slug: string }>
@@ -78,6 +80,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 ))}
               </ul>
             ) : null}
+            <ProductGoogleRating config={getGoogleReviewsConfig()} />
             <p className="text-gray-600 text-lg leading-relaxed">
               {product.description ?? product.shortDescription}
             </p>

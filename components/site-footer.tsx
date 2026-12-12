@@ -1,8 +1,12 @@
 import { Mail, Phone } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { dorisGoogleReviewsUrl } from '@/lib/google-reviews'
 
-export function SiteFooter() {
+export function SiteFooter({ reviewsUrl = dorisGoogleReviewsUrl, writeReviewUrl }: {
+  reviewsUrl?: string
+  writeReviewUrl?: string
+} = {}) {
   const currentYear = new Date().getFullYear()
 
   return (
@@ -105,8 +109,25 @@ export function SiteFooter() {
               </li>
               {/* eslint-enable @next/next/no-html-link-for-pages */}
               <li>
+                <a href={reviewsUrl} rel="noreferrer" className="hover:text-white transition">
+                  Google Reviews
+                </a>
+              </li>
+              {writeReviewUrl && (
+                <li>
+                  <a href={writeReviewUrl} rel="noreferrer" className="hover:text-white transition">
+                    Share your experience
+                  </a>
+                </li>
+              )}
+              <li>
                 <a href="/privacy" className="hover:text-white transition">
                   Privacy Notice
+                </a>
+              </li>
+              <li>
+                <a href="/privacy#google-reviews-terms" className="hover:text-white transition">
+                  Google Reviews Terms
                 </a>
               </li>
             </ul>
