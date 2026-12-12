@@ -3,7 +3,10 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { dorisGoogleReviewsUrl } from '@/lib/google-reviews'
 
-export function SiteFooter({ reviewsUrl = dorisGoogleReviewsUrl }: { reviewsUrl?: string } = {}) {
+export function SiteFooter({ reviewsUrl = dorisGoogleReviewsUrl, writeReviewUrl }: {
+  reviewsUrl?: string
+  writeReviewUrl?: string
+} = {}) {
   const currentYear = new Date().getFullYear()
 
   return (
@@ -110,6 +113,13 @@ export function SiteFooter({ reviewsUrl = dorisGoogleReviewsUrl }: { reviewsUrl?
                   Google Reviews
                 </a>
               </li>
+              {writeReviewUrl && (
+                <li>
+                  <a href={writeReviewUrl} rel="noreferrer" className="hover:text-white transition">
+                    Share your experience
+                  </a>
+                </li>
+              )}
               <li>
                 <a href="/privacy" className="hover:text-white transition">
                   Privacy Notice

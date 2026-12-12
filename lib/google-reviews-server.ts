@@ -7,8 +7,10 @@ import {
   type GoogleReviewsConfig,
   type ReviewMode,
 } from './google-reviews'
+import { exchangeGoogleReviewsToken, getGoogleReviewsIdentity } from './google-reviews-auth'
 
 const mapHosts = ['www.google.com', 'maps.google.com', 'maps.app.goo.gl', 'g.page']
+const approvedWriteUrl = 'https://g.page/r/CW7QTIDlulMNEAE/review'
 const avatarHosts = ['lh3.googleusercontent.com', 'lh4.googleusercontent.com', 'lh5.googleusercontent.com', 'lh6.googleusercontent.com']
 const ratingFields = 'rating,userRatingCount,attributions.provider,attributions.providerUri'
 const reviewFields = [
@@ -17,12 +19,12 @@ const reviewFields = [
 ].join(',')
 
 export function getGoogleReviewsConfig(env = process.env): GoogleReviewsConfig {
-  const writeUrl = env.GOOGLE_WRITE_REVIEW_URL
+  const writeUrl = env.GOOGLE_WRITE_REVIEW_URL === approvedWriteUrl ? approvedWriteUrl : undefined
   return {
     enabled: env.VERCEL_ENV === 'production' && env.GOOGLE_REVIEWS_ENABLED === 'true' &&
-      env.GOOGLE_PLACE_ID === dorisGooglePlaceId && isGoogleUrl(writeUrl, mapHosts),
+      env.GOOGLE_PLACE_ID === dorisGooglePlaceId && !!writeUrl && !!getGoogleReviewsIdentity(env),
     reviewsUrl: env.GOOGLE_REVIEWS_URL === dorisGoogleReviewsUrl ? env.GOOGLE_REVIEWS_URL : dorisGoogleReviewsUrl,
-    writeUrl: isGoogleUrl(writeUrl, mapHosts) ? writeUrl : undefined,
+    writeUrl,
   }
 }
 
@@ -77,27 +79,34 @@ export function parsePlace(value: unknown, mode: ReviewMode): GoogleReviews | nu
 
 type Dependencies = {
   env?: NodeJS.ProcessEnv
+  oidcToken?: string | null
   reserve: () => Promise<boolean>
   fetcher?: typeof fetch
 }
 
 export async function loadGoogleReviews(mode: ReviewMode, {
   env = process.env,
+  oidcToken,
   reserve,
   fetcher = fetch,
 }: Dependencies): Promise<GoogleReviews | null> {
-  const key = env.GOOGLE_PLACES_API_KEY
-  if (!getGoogleReviewsConfig(env).enabled || env.GOOGLE_REVIEWS_AUTH !== 'api-key' || !key) return null
+  const identity = getGoogleReviewsIdentity(env)
+  if (!getGoogleReviewsConfig(env).enabled || !identity || !oidcToken ||
+    !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(oidcToken) || oidcToken.length > 8192) return null
   try {
     if (!await reserve()) return null
+    const signal = AbortSignal.timeout(4000)
+    const token = await exchangeGoogleReviewsToken(identity, oidcToken, fetcher, signal)
+    if (!token) return null
     const response = await fetcher(`https://places.googleapis.com/v1/places/${dorisGooglePlaceId}`, {
       headers: {
-        'X-Goog-Api-Key': key,
+        Authorization: `Bearer ${token}`,
+        'X-Goog-User-Project': identity.project,
         'X-Goog-FieldMask': mode === 'rating' ? ratingFields : reviewFields,
       },
       cache: 'no-store',
       redirect: 'error',
-      signal: AbortSignal.timeout(2500),
+      signal,
     })
     return response.ok ? parsePlace(await response.json(), mode) : null
   } catch {

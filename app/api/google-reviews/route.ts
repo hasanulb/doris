@@ -16,6 +16,9 @@ export async function POST(request: Request) {
   if (mode !== 'rating' && mode !== 'reviews') {
     return Response.json({ data: null }, { status: 400, headers })
   }
-  const data = await loadGoogleReviews(mode, { reserve: reserveGoogleReviewAttempt })
+  const data = await loadGoogleReviews(mode, {
+    oidcToken: request.headers.get('x-vercel-oidc-token'),
+    reserve: reserveGoogleReviewAttempt,
+  })
   return Response.json({ data }, { headers })
 }

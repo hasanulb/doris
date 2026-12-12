@@ -2,37 +2,36 @@
 
 import Image from 'next/image'
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react'
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 
 import type { GoogleReview, GoogleReviews, GoogleReviewsConfig, ReviewMode } from '@/lib/google-reviews'
 
 export function useGoogleReviews(enabled: boolean, mode: ReviewMode) {
-  const anchor = useRef<HTMLDivElement>(null)
+  const request = useRef<AbortController>(null)
   const [data, setData] = useState<GoogleReviews | null>(null)
+  const [status, setStatus] = useState<'ready' | 'loading' | 'loaded' | 'unavailable'>('ready')
 
-  useEffect(() => {
-    if (!enabled || !anchor.current) return
+  useEffect(() => () => request.current?.abort(), [])
+
+  async function load() {
+    if (!enabled || request.current) return
     const controller = new AbortController()
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return
-      observer.disconnect()
-      void fetch(`/api/google-reviews?mode=${mode}`, {
+    request.current = controller
+    setStatus('loading')
+    try {
+      const response = await fetch(`/api/google-reviews?mode=${mode}`, {
         method: 'POST', cache: 'no-store', signal: controller.signal,
-      }).then(async (response) => {
-        if (response.ok) {
-          const result = await response.json()
-          if (!controller.signal.aborted) setData(result.data ?? null)
-        }
-      }).catch(() => {})
-    })
-    observer.observe(anchor.current)
-    return () => {
-      observer.disconnect()
-      controller.abort()
+      })
+      const result = response.ok ? await response.json() : null
+      if (controller.signal.aborted) return
+      setData(result?.data ?? null)
+      setStatus(result?.data ? 'loaded' : 'unavailable')
+    } catch {
+      if (!controller.signal.aborted) setStatus('unavailable')
     }
-  }, [enabled, mode])
+  }
 
-  return { anchor, data }
+  return { data, status, load }
 }
 
 const linkStyle = 'font-semibold underline underline-offset-4 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4'
@@ -92,8 +91,30 @@ export function GoogleRating({ data, reviewsUrl, light = false }: {
 }
 
 export function ProductGoogleRating({ config }: { config: GoogleReviewsConfig }) {
-  const { anchor, data } = useGoogleReviews(config.enabled, 'rating')
-  return <div ref={anchor}><GoogleRating data={data} reviewsUrl={config.reviewsUrl} /></div>
+  const reviews = useGoogleReviews(config.enabled, 'rating')
+  return (
+    <div>
+      <GoogleRating data={reviews.data} reviewsUrl={config.reviewsUrl} />
+      {config.enabled && <LoadGoogleReviews reviews={reviews} label="Show Google rating" />}
+    </div>
+  )
+}
+
+export function LoadGoogleReviews({ reviews, label }: {
+  reviews: ReturnType<typeof useGoogleReviews>
+  label: string
+}) {
+  return (
+    <div className="text-sm">
+      <button type="button" className={linkStyle} disabled={reviews.status !== 'ready'} onClick={reviews.load}>
+        {reviews.status === 'loaded' ? 'Google data loaded' : label}
+      </button>
+      <span role="status">
+        {reviews.status === 'loading' && ' Loading from Google Maps…'}
+        {reviews.status === 'unavailable' && ' Data is unavailable here. Open Google Maps to view reviews.'}
+      </span>
+    </div>
+  )
 }
 
 function ReviewCard({ review }: { review: GoogleReview }) {
@@ -144,7 +165,11 @@ function ReviewCard({ review }: { review: GoogleReview }) {
   )
 }
 
-export function GoogleReviewSection({ data, config }: { data: GoogleReviews | null; config: GoogleReviewsConfig }) {
+export function GoogleReviewSection({ data, config, children }: {
+  data: GoogleReviews | null
+  config: GoogleReviewsConfig
+  children?: ReactNode
+}) {
   const row = useRef<HTMLDivElement>(null)
   const rowId = useId()
   const reviewCount = data?.reviews.length ?? 0
@@ -184,6 +209,7 @@ export function GoogleReviewSection({ data, config }: { data: GoogleReviews | nu
         </h2>
         <p className="mb-4 mt-3 text-gray-700">Discover what customers say about their experience with DORIS.</p>
         <GoogleRating data={data} reviewsUrl={config.reviewsUrl} />
+        {children}
         {!!data?.reviews.length && (
           <>
             <div className="mb-3 mt-5 flex flex-wrap items-center justify-between gap-3">

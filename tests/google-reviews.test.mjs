@@ -17,11 +17,13 @@ const redis = (...args) => run('docker', ['exec', 'doris-geo016-redis-test', 're
 const env = {
   VERCEL_ENV: 'production',
   GOOGLE_REVIEWS_ENABLED: 'true',
-  GOOGLE_REVIEWS_AUTH: 'api-key',
-  GOOGLE_PLACES_API_KEY: 'synthetic-test-key',
+  GOOGLE_REVIEWS_WIF_PROVIDER: 'projects/411057803533/locations/global/workloadIdentityPools/doris-vercel/providers/vercel-production',
+  GOOGLE_REVIEWS_SERVICE_ACCOUNT: 'doris-website-reviews@doris-website-reviews.iam.gserviceaccount.com',
+  GOOGLE_REVIEWS_QUOTA_PROJECT: 'doris-website-reviews',
   GOOGLE_PLACE_ID: 'ChIJEXujjFc3pjsRbtBMgOW6Uw0',
-  GOOGLE_WRITE_REVIEW_URL: 'https://g.page/r/test-fixture/review',
+  GOOGLE_WRITE_REVIEW_URL: 'https://g.page/r/CW7QTIDlulMNEAE/review',
 }
+const oidcToken = 'fixture.header.signature'
 const place = {
   rating: 4.2,
   userRatingCount: 12,
@@ -51,44 +53,85 @@ test('keeps original language, source order and mixed rating values', () => {
   assert.equal(parsePlace({ ...place, rating: 9 }, 'reviews'), null)
 })
 
-test('preview, disabled settings and an unapproved authentication mode never reach the counter', async () => {
+test('preview, development, disabled settings and invalid identity never reach the counter', async () => {
   const denyReserve = () => assert.fail('counter was called')
   for (const settings of [
     { ...env, VERCEL_ENV: 'preview' },
     { ...env, VERCEL_ENV: undefined },
     { ...env, GOOGLE_REVIEWS_ENABLED: 'false' },
-    { ...env, GOOGLE_REVIEWS_AUTH: undefined },
+    { ...env, GOOGLE_REVIEWS_WIF_PROVIDER: undefined },
+    { ...env, GOOGLE_REVIEWS_QUOTA_PROJECT: 'another-project' },
+    { ...env, VERCEL_ENV: 'development' },
     { ...env, GOOGLE_PLACE_ID: 'different-place' },
   ]) {
-    assert.equal(await loadGoogleReviews('reviews', { env: settings, reserve: denyReserve }), null)
+    assert.equal(await loadGoogleReviews('reviews', { env: settings, oidcToken, reserve: denyReserve }), null)
   }
+  assert.equal(await loadGoogleReviews('reviews', { env, reserve: denyReserve }), null)
+  assert.equal(await loadGoogleReviews('reviews', { env, oidcToken: 'invalid', reserve: denyReserve }), null)
   assert.equal(getGoogleReviewsConfig({ ...env, GOOGLE_WRITE_REVIEW_URL: 'https://example.com/' }).writeUrl, undefined)
 })
 
 test('quota exhaustion and counter outage fail closed before Google', async () => {
   for (const reserve of [async () => false, async () => { throw Error('offline') }]) {
-    assert.equal(await loadGoogleReviews('reviews', { env, reserve, fetcher: () => assert.fail('unexpected fetch') }), null)
+    assert.equal(await loadGoogleReviews('reviews', { env, oidcToken, reserve, fetcher: () => assert.fail('unexpected fetch') }), null)
   }
   assert.equal(await reserveGoogleReviewAttempt({}), false)
   assert.equal(await reserveGoogleReviewAttempt({ GOOGLE_REVIEWS_REDIS_URL: 'https://example.com', GOOGLE_REVIEWS_REDIS_TOKEN: 'fixture' }), false)
 })
 
-test('Google errors return fallback without retry and the summary mask excludes reviews', async () => {
-  for (const status of [403, 429, 500]) {
-    let calls = 0
-    const result = await loadGoogleReviews('rating', {
-      env,
-      reserve: async () => true,
-      fetcher: async (url, request) => {
-        calls++
-        assert.match(url, /places\.googleapis\.com\/v1\/places\/ChIJEX/)
-        assert.doesNotMatch(request.headers['X-Goog-FieldMask'], /reviews/)
-        assert.equal(request.cache, 'no-store')
-        return new Response(null, { status })
-      },
+function mockGoogle(calls, { rejectHost, status = 403 } = {}) {
+  return async (url, request) => {
+    const host = new URL(url).hostname
+    calls.push(host)
+    assert.equal(request.cache, 'no-store')
+    assert.equal(request.redirect, 'error')
+    if (host === rejectHost) return new Response(null, { status })
+    if (host === 'sts.googleapis.com') {
+      assert.equal(request.body.get('subject_token'), oidcToken)
+      assert.equal(request.body.get('audience'), `//iam.googleapis.com/${env.GOOGLE_REVIEWS_WIF_PROVIDER}`)
+      return Response.json({ access_token: 'fixture-federated-access' })
+    }
+    if (host === 'iamcredentials.googleapis.com') {
+      assert.match(url, /doris-website-reviews\.iam\.gserviceaccount\.com:generateAccessToken$/)
+      assert.equal(request.headers.Authorization, 'Bearer fixture-federated-access')
+      assert.deepEqual(JSON.parse(request.body), {
+        lifetime: '600s',
+        scope: ['https://www.googleapis.com/auth/maps-platform.places.details'],
+      })
+      return Response.json({ accessToken: 'fixture-places-access' })
+    }
+    assert.match(url, /places\.googleapis\.com\/v1\/places\/ChIJEX/)
+    assert.equal(request.headers.Authorization, 'Bearer fixture-places-access')
+    assert.equal(request.headers['X-Goog-User-Project'], 'doris-website-reviews')
+    assert.equal(request.headers['X-Goog-Api-Key'], undefined)
+    calls.push(request.headers['X-Goog-FieldMask'])
+    return Response.json(place)
+  }
+}
+
+test('OIDC reserves first, exchanges tokens and uses the approved masks', async () => {
+  for (const mode of ['rating', 'reviews']) {
+    const calls = []
+    const result = await loadGoogleReviews(mode, {
+      env, oidcToken, reserve: async () => Boolean(calls.push('reserve')), fetcher: mockGoogle(calls),
     })
-    assert.equal(result, null)
-    assert.equal(calls, 1)
+    assert.deepEqual(calls.slice(0, 4), ['reserve', 'sts.googleapis.com', 'iamcredentials.googleapis.com', 'places.googleapis.com'])
+    assert.equal(calls[4].includes('reviews.'), mode === 'reviews')
+    assert.equal(result?.rating, 4.2)
+    assert.equal(result?.reviews.length, mode === 'reviews' ? 2 : 0)
+  }
+})
+
+test('STS, IAM and Places errors fall back without retry', async () => {
+  const hosts = ['sts.googleapis.com', 'iamcredentials.googleapis.com', 'places.googleapis.com']
+  for (const [index, rejectHost] of hosts.entries()) {
+    for (const status of [403, 429, 500]) {
+      const calls = []
+      assert.equal(await loadGoogleReviews('rating', {
+        env, oidcToken, reserve: async () => true, fetcher: mockGoogle(calls, { rejectHost, status }),
+      }), null)
+      assert.deepEqual(calls, hosts.slice(0, index + 1))
+    }
   }
 })
 
