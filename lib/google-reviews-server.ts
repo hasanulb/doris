@@ -1,0 +1,106 @@
+import {
+  dorisGooglePlaceId,
+  dorisGoogleReviewsUrl,
+  isGoogleUrl,
+  type GoogleReview,
+  type GoogleReviews,
+  type GoogleReviewsConfig,
+  type ReviewMode,
+} from './google-reviews'
+
+const mapHosts = ['www.google.com', 'maps.google.com', 'maps.app.goo.gl', 'g.page']
+const avatarHosts = ['lh3.googleusercontent.com', 'lh4.googleusercontent.com', 'lh5.googleusercontent.com', 'lh6.googleusercontent.com']
+const ratingFields = 'rating,userRatingCount,attributions.provider,attributions.providerUri'
+const reviewFields = [
+  ratingFields, 'reviews.rating', 'reviews.originalText', 'reviews.publishTime',
+  'reviews.googleMapsUri', 'reviews.authorAttribution',
+].join(',')
+
+export function getGoogleReviewsConfig(env = process.env): GoogleReviewsConfig {
+  const writeUrl = env.GOOGLE_WRITE_REVIEW_URL
+  return {
+    enabled: env.VERCEL_ENV === 'production' && env.GOOGLE_REVIEWS_ENABLED === 'true' &&
+      env.GOOGLE_PLACE_ID === dorisGooglePlaceId && isGoogleUrl(writeUrl, mapHosts),
+    reviewsUrl: env.GOOGLE_REVIEWS_URL === dorisGoogleReviewsUrl ? env.GOOGLE_REVIEWS_URL : dorisGoogleReviewsUrl,
+    writeUrl: isGoogleUrl(writeUrl, mapHosts) ? writeUrl : undefined,
+  }
+}
+
+function record(value: unknown): Record<string, unknown> {
+  return value && typeof value === 'object' ? value as Record<string, unknown> : {}
+}
+
+function string(value: unknown) {
+  return typeof value === 'string' && value.trim() ? value : undefined
+}
+
+function isRating(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 1 && value <= 5
+}
+
+export function parsePlace(value: unknown, mode: ReviewMode): GoogleReviews | null {
+  const place = record(value)
+  if (!isRating(place.rating) || typeof place.userRatingCount !== 'number' ||
+    !Number.isSafeInteger(place.userRatingCount) || place.userRatingCount < 1) return null
+
+  const reviews = mode === 'reviews' && Array.isArray(place.reviews) ?
+    place.reviews.slice(0, 5).flatMap((item: unknown): GoogleReview[] => {
+      const review = record(item)
+      const original = record(review.originalText)
+      const author = record(review.authorAttribution)
+      const name = string(author.displayName)
+      if (!isRating(review.rating) || !isGoogleUrl(review.googleMapsUri, mapHosts) || !name) return []
+      const language = string(original.languageCode)
+      const date = string(review.publishTime)
+      return [{
+        rating: review.rating,
+        text: string(original.text),
+        language: language && /^[a-z]{2,8}(?:-[a-z0-9]{1,8})*$/i.test(language) ? language : undefined,
+        date: date && Number.isFinite(Date.parse(date)) ? date : undefined,
+        source: review.googleMapsUri,
+        author: {
+          name,
+          profile: isGoogleUrl(author.uri, mapHosts) ? author.uri : undefined,
+          avatar: isGoogleUrl(author.photoUri, avatarHosts) ? author.photoUri : undefined,
+        },
+      }]
+    }) : []
+  const attributions = Array.isArray(place.attributions) ?
+    place.attributions.flatMap((value: unknown) => {
+      const item = record(value)
+      const name = string(item.provider)
+      const url = string(item.providerUri)
+      return name ? [{ name, url: url && /^https:\/\//i.test(url) ? url : undefined }] : []
+    }) : []
+  return { rating: place.rating, count: place.userRatingCount, reviews, attributions }
+}
+
+type Dependencies = {
+  env?: NodeJS.ProcessEnv
+  reserve: () => Promise<boolean>
+  fetcher?: typeof fetch
+}
+
+export async function loadGoogleReviews(mode: ReviewMode, {
+  env = process.env,
+  reserve,
+  fetcher = fetch,
+}: Dependencies): Promise<GoogleReviews | null> {
+  const key = env.GOOGLE_PLACES_API_KEY
+  if (!getGoogleReviewsConfig(env).enabled || env.GOOGLE_REVIEWS_AUTH !== 'api-key' || !key) return null
+  try {
+    if (!await reserve()) return null
+    const response = await fetcher(`https://places.googleapis.com/v1/places/${dorisGooglePlaceId}`, {
+      headers: {
+        'X-Goog-Api-Key': key,
+        'X-Goog-FieldMask': mode === 'rating' ? ratingFields : reviewFields,
+      },
+      cache: 'no-store',
+      redirect: 'error',
+      signal: AbortSignal.timeout(2500),
+    })
+    return response.ok ? parsePlace(await response.json(), mode) : null
+  } catch {
+    return null
+  }
+}

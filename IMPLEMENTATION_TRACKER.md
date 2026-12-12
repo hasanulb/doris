@@ -26,6 +26,14 @@
 | GEO-004 + GEO-011 + GEO-025 · Easy Clean product page | Released to Production in `7b7387d`. Live verification passed for all five approved layer descriptions in outside-to-inside order and the visible **36 kg listed weight**. No antibacterial or antimicrobial claims were found in visible copy, metadata, image alt text, or structured data. [PR #10](https://github.com/hasanulb/doris/pull/10) · [Live Easy Clean page](https://www.dorisglobal.com/products/easy-clean-tank) |
 | Cool Tank · Temporary reference photo | Released to Production in `0383c70`. Verified that the existing DORIS 4 Layer 1000 L photo loads and the caption “Reference photo of the DORIS 4 Layer 1000 L tank.” is visible on both the product page and its catalog card. The catalog card links to the Cool Tank page. [PR #11](https://github.com/hasanulb/doris/pull/11) · [Live Cool Tank page](https://www.dorisglobal.com/products/cool-tank) · [Live catalog](https://www.dorisglobal.com/products) |
 
+## GEO-016 · Google Reviews
+
+- Local implementation is on `codex/geo-016-google-reviews`, based on `e642fd1`. It adds the homepage strip and review cards, compact product and contact indicators, and the Google Reviews footer link. All surfaces use links when live data is unavailable.
+- Live retrieval is disabled. Vercel Development, Preview, and Production have the confirmed candidate Place ID, Maps profile link, 900 monthly request limit, and disabled flag as non-secret configuration. The owner-confirmed write link, approved credential and durable counter connection are pending.
+- The server quota uses one atomic Redis operation before every Google attempt. Limits are 900 attempts per Google billing month and five in a rolling minute, shared across instances. An unavailable counter blocks upstream requests.
+- Local validation passed lint, the production build, six fixture and Redis tests, and checks for the 12 sitemap canonicals. Synthetic English and Malayalam fixtures verified the three, two, and one card layouts and keyboard controls. The clean local build showed only Google links and preserved enquiry validation and analytics preferences.
+- Release blockers include the official write-review link, confirmation that the old key was deleted, approval of secure authentication and counter provisioning, verification of the commercial hosting plan and billing eligibility, and approval of the privacy and terms wording. Preview and Production require separate approval. [Privacy and Terms of Use drafts](docs/GEO-016-privacy-and-terms-draft.md)
+
 ## Pending and deferred
 
 | Item | Status and next dependency |
