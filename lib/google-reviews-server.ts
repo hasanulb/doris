@@ -28,6 +28,21 @@ export function getGoogleReviewsConfig(env = process.env): GoogleReviewsConfig {
   }
 }
 
+export async function isGoogleReviewsVisitorAllowed(check: () => Promise<{
+  isHuman?: boolean
+  isBot?: boolean
+  isVerifiedBot?: boolean
+  bypassed?: boolean
+}>) {
+  try {
+    const result = await check()
+    return result.isHuman === true && result.isBot === false &&
+      result.isVerifiedBot !== true && result.bypassed !== true
+  } catch {
+    return false
+  }
+}
+
 function record(value: unknown): Record<string, unknown> {
   return value && typeof value === 'object' ? value as Record<string, unknown> : {}
 }

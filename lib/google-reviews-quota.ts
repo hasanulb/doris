@@ -7,26 +7,39 @@ const billingMonth = new Intl.DateTimeFormat('en-US', {
 })
 
 export const reserveGoogleReviewAttemptScript = `
+local checkpoint = redis.call('GET', KEYS[3])
+if not checkpoint then return 0 end
+local activeMonth, savedCount = string.match(checkpoint, '^(%d%d%d%d%-%d%d):(%d+)$')
+local requestedMonth = ARGV[3]
+if not activeMonth or activeMonth > requestedMonth then return 0 end
+local currentCount = redis.call('GET', KEYS[1])
+if activeMonth == requestedMonth then
+  if not currentCount or tonumber(currentCount) ~= tonumber(savedCount) then return 0 end
+elseif currentCount then
+  return 0
+end
 local nowParts = redis.call('TIME')
 local now = tonumber(nowParts[1]) * 1000000 + tonumber(nowParts[2])
-local monthCount = tonumber(redis.call('GET', KEYS[1]) or '0')
+local monthCount = tonumber(currentCount or '0')
 if monthCount >= tonumber(ARGV[1]) then return 0 end
 redis.call('ZREMRANGEBYSCORE', KEYS[2], '-inf', now - 60000000)
 if redis.call('ZCARD', KEYS[2]) >= 5 then return 0 end
-redis.call('INCR', KEYS[1])
+local nextCount = redis.call('INCR', KEYS[1])
 redis.call('EXPIRE', KEYS[1], 3456000)
 redis.call('ZADD', KEYS[2], now, ARGV[2])
 redis.call('EXPIRE', KEYS[2], 60)
+redis.call('SET', KEYS[3], requestedMonth .. ':' .. nextCount)
 return 1
 `
 
 export function reviewQuotaCommand(date: Date, limit: number, attemptId: string) {
   const parts = Object.fromEntries(billingMonth.formatToParts(date).map(({ type, value }) => [type, value]))
   const prefix = '{doris-geo016:places}'
+  const month = `${parts.year}-${parts.month}`
   return [
-    'EVAL', reserveGoogleReviewAttemptScript, 2,
-    `${prefix}:month:${parts.year}-${parts.month}`, `${prefix}:minute`,
-    limit, attemptId,
+    'EVAL', reserveGoogleReviewAttemptScript, 3,
+    `${prefix}:month:${month}`, `${prefix}:minute`, `${prefix}:checkpoint:v1`,
+    limit, attemptId, month,
   ]
 }
 

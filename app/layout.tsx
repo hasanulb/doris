@@ -1,3 +1,4 @@
+import { BotIdClient } from 'botid/client'
 import type { Metadata } from 'next'
 import './globals.css'
 
@@ -5,6 +6,7 @@ import { AnalyticsConsent } from '@/components/analytics-consent'
 import { CallFloat } from '@/components/call-float'
 import { WhatsAppFloat } from '@/components/whatsapp-float'
 import { dorisGtmId } from '@/lib/analytics'
+import { getGoogleReviewsConfig } from '@/lib/google-reviews-server'
 import { products } from '@/lib/products'
 
 export const metadata: Metadata = {
@@ -47,6 +49,9 @@ export default function RootLayout({
 
   return (
     <html lang="en">
+      {getGoogleReviewsConfig().enabled && (
+        <head><BotIdClient protect={[{ path: '/api/google-reviews', method: 'POST' }]} /></head>
+      )}
       <body className="font-sans antialiased">
         {children}
         <div className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-50 flex flex-col items-end gap-3">

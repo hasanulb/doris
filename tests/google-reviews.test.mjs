@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url'
 import { promisify } from 'node:util'
 
 const compiled = process.env.GEO016_TEST_BUILD
-const { getGoogleReviewsConfig, loadGoogleReviews, parsePlace } =
+const { getGoogleReviewsConfig, isGoogleReviewsVisitorAllowed, loadGoogleReviews, parsePlace } =
   (await import(pathToFileURL(join(compiled, 'google-reviews-server.js')).href)).default
 const { reviewQuotaCommand, reserveGoogleReviewAttempt } =
   (await import(pathToFileURL(join(compiled, 'google-reviews-quota.js')).href)).default
@@ -135,17 +135,33 @@ test('STS, IAM and Places errors fall back without retry', async () => {
   }
 })
 
+test('bot protection allows a real visitor and fails closed on a bot, bypass or outage', async () => {
+  const human = { isHuman: true, isBot: false, isVerifiedBot: false, bypassed: false }
+  assert.equal(await isGoogleReviewsVisitorAllowed(async () => human), true)
+  for (const classification of [
+    { ...human, isBot: true },
+    { ...human, isVerifiedBot: true },
+    { ...human, bypassed: true },
+    { isHuman: true },
+  ]) {
+    assert.equal(await isGoogleReviewsVisitorAllowed(async () => classification), false)
+  }
+  assert.equal(await isGoogleReviewsVisitorAllowed(async () => { throw Error('unavailable') }), false)
+})
+
 test('Redis atomically admits five concurrent requests and enforces the combined monthly limit', async () => {
   const date = new Date('2027-01-10T12:00:00Z')
   const command = reviewQuotaCommand(date, 900, 'unused')
-  await redis('DEL', command[3], command[4])
+  await redis('DEL', command[3], command[4], command[5])
   await redis('SET', command[3], 895)
+  await redis('SET', command[5], '2027-01:895')
   const results = await Promise.all(Array.from({ length: 20 }, (_, i) => redis(...reviewQuotaCommand(date, 900, `attempt-${i}`))))
   assert.equal(results.filter((result) => result === '1').length, 5)
   assert.equal(await redis('GET', command[3]), '900')
   await redis('DEL', command[4])
   assert.equal(await redis(...reviewQuotaCommand(date, 900, 'after-minute')), '0')
-  await redis('DEL', command[3])
+  await redis('SET', command[3], 0)
+  await redis('SET', command[5], '2027-01:0')
   const minuteResults = await Promise.all(Array.from({ length: 12 }, (_, i) => redis(...reviewQuotaCommand(date, 900, `rate-${i}`))))
   assert.equal(minuteResults.filter((result) => result === '1').length, 5)
   assert.equal(await redis('GET', command[3]), '5')
@@ -157,9 +173,28 @@ test('monthly counter rolls over at Pacific midnight while the rolling limit is 
   assert.match(before[3], /2027-02$/)
   assert.match(after[3], /2027-03$/)
   assert.equal(before[4], after[4])
-  await redis('DEL', before[3], after[3], before[4])
+  await redis('DEL', before[3], after[3], before[4], before[5])
   await redis('SET', before[3], 900)
+  await redis('SET', before[5], '2027-02:900')
   assert.equal(await redis(...before), '0')
   assert.equal(await redis(...after), '1')
   assert.equal(await redis('GET', after[3]), '1')
+  assert.equal(await redis('GET', after[5]), '2027-03:1')
+  assert.equal(await redis(...before), '0')
+})
+
+test('missing or inconsistent recovery state blocks attempts without resetting the month', async () => {
+  const command = reviewQuotaCommand(new Date('2027-04-15T12:00:00Z'), 900, 'recovery')
+  const month = command[3]
+  const checkpoint = command[5]
+  await redis('DEL', month, command[4], checkpoint)
+  assert.equal(await redis(...command), '0')
+  await redis('SET', checkpoint, '2027-04:2')
+  assert.equal(await redis(...command), '0')
+  await redis('SET', month, 1)
+  assert.equal(await redis(...command), '0')
+  await redis('SET', month, 2)
+  assert.equal(await redis(...command), '1')
+  assert.equal(await redis('GET', month), '3')
+  assert.equal(await redis('GET', checkpoint), '2027-04:3')
 })

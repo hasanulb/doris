@@ -1,5 +1,7 @@
+import { checkBotId } from 'botid/server'
+
 import { reserveGoogleReviewAttempt } from '@/lib/google-reviews-quota'
-import { loadGoogleReviews } from '@/lib/google-reviews-server'
+import { getGoogleReviewsConfig, isGoogleReviewsVisitorAllowed, loadGoogleReviews } from '@/lib/google-reviews-server'
 
 export const runtime = 'nodejs'
 
@@ -15,6 +17,12 @@ export async function POST(request: Request) {
   }
   if (mode !== 'rating' && mode !== 'reviews') {
     return Response.json({ data: null }, { status: 400, headers })
+  }
+  if (!getGoogleReviewsConfig().enabled) {
+    return Response.json({ data: null }, { headers })
+  }
+  if (!await isGoogleReviewsVisitorAllowed(() => checkBotId({ advancedOptions: { checkLevel: 'basic' } }))) {
+    return Response.json({ data: null }, { status: 403, headers })
   }
   const data = await loadGoogleReviews(mode, {
     oidcToken: request.headers.get('x-vercel-oidc-token'),

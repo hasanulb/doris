@@ -125,6 +125,11 @@ export function SiteFooter({ reviewsUrl = dorisGoogleReviewsUrl, writeReviewUrl 
                   Privacy Notice
                 </a>
               </li>
+              <li>
+                <a href="/privacy#google-reviews-terms" className="hover:text-white transition">
+                  Google Reviews Terms
+                </a>
+              </li>
             </ul>
           </div>
           <div>
