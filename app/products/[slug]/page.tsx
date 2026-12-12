@@ -28,6 +28,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   const { slug } = await params
   const product = getProductBySlug(slug)
   if (!product) notFound()
+  const { feature } = product
 
   return (
     <main className="max-w-7xl mx-auto px-6 lg:px-8 pt-28 pb-12">
@@ -97,6 +98,40 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           )}
         </div>
       </div>
+
+      {feature && (
+        <section
+          aria-labelledby="product-feature-heading"
+          className="mt-12 grid items-center gap-8 rounded-2xl border border-primary/10 bg-white p-6 md:grid-cols-2 lg:p-8"
+        >
+          <div>
+            <h2 id="product-feature-heading" className="text-2xl font-bold text-secondary">
+              {feature.title}
+            </h2>
+            <p className="mt-3 leading-relaxed text-gray-700">{feature.description}</p>
+            <ol className="mt-5 list-decimal space-y-3 pl-6 marker:font-semibold marker:text-secondary">
+              {feature.steps.map(({ name, purpose }) => (
+                <li key={name}>
+                  <strong className="block text-secondary">{name}</strong>
+                  <p className="text-gray-700">{purpose}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <figure className="rounded-xl bg-slate-50 p-3 sm:p-4">
+            <Image
+              src={feature.illustration.src}
+              alt={feature.illustration.alt}
+              width={feature.illustration.width}
+              height={feature.illustration.height}
+              className="mx-auto h-auto w-full max-w-md"
+            />
+            <figcaption className="mt-2 text-center text-sm text-gray-600">
+              {feature.illustration.caption}
+            </figcaption>
+          </figure>
+        </section>
+      )}
 
       <div className="mt-12 space-y-8">
         <div className="flex items-center justify-between gap-4 flex-wrap">

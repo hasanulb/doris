@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="348" viewBox="0 0 480 348" role="img" aria-labelledby="title description">
+  <title id="title">Easy Clean gravity-assisted flushing</title>
+  <desc id="description">Heavy particles settle through the water and follow the curved tank base toward the dedicated bottom drain.</desc>
+  <defs>
+    <clipPath id="tank">
+      <path d="M120 222V76c0-33 27-52 66-52h108c39 0 66 19 66 52v146c0 34-50 58-120 72-70-14-120-38-120-72Z"/>
+    </clipPath>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="m0 0 10 5-10 5Z" fill="#805329"/>
+    </marker>
+  </defs>
+  <rect x="199" y="16" width="82" height="20" rx="6" fill="#dbeafe" stroke="#30465a" stroke-width="4"/>
+  <g clip-path="url(#tank)">
+    <rect x="116" y="24" width="248" height="273" fill="#fff"/>
+    <path d="M116 93c43-12 82-12 124 0s80 12 124 0v204H116Z" fill="#b6e5f5"/>
+    <g fill="none" stroke="#805329" stroke-width="2.6" marker-end="url(#arrow)">
+      <path d="M166 156v63" stroke-dasharray="5 5"/>
+      <path d="M240 156v63" stroke-dasharray="5 5"/>
+      <path d="M314 156v63" stroke-dasharray="5 5"/>
+      <path d="M154 237c16 17 42 27 72 34"/>
+      <path d="M326 237c-16 17-42 27-72 34"/>
+    </g>
+    <g fill="#996332">
+      <circle cx="176" cy="228" r="3"/>
+      <circle cx="196" cy="246" r="3.5"/>
+      <circle cx="208" cy="232" r="2.5"/>
+      <circle cx="225" cy="250" r="3"/>
+      <circle cx="241" cy="278" r="4"/>
+      <circle cx="254" cy="245" r="3"/>
+      <circle cx="272" cy="233" r="2.5"/>
+      <circle cx="282" cy="252" r="3.5"/>
+      <circle cx="303" cy="238" r="3"/>
+    </g>
+  </g>
+  <path d="M120 222V76c0-33 27-52 66-52h108c39 0 66 19 66 52v146c0 34-50 58-120 72-70-14-120-38-120-72Z" fill="none" stroke="#30465a" stroke-width="4"/>
+  <path d="M240 293v24" stroke="#30465a" stroke-width="14"/>
+  <path d="M230 304h20" stroke="#187857" stroke-width="5" stroke-linecap="round"/>
+  <path d="M236 324v13m8-13v13" stroke="#805329" stroke-width="2.5" stroke-dasharray="4 4"/>
+  <g fill="none" stroke="#475569" stroke-width="1.5">
+    <path d="M44 257h69l18-13"/>
+    <path d="M255 309h27"/>
+  </g>
+  <g fill="#234157" font-family="system-ui, sans-serif" font-weight="600" font-size="18">
+    <text x="240" y="124" text-anchor="middle" font-size="21">Stored water</text>
+    <text x="240" y="147" text-anchor="middle" fill="#70471f">Sediment settles</text>
+    <text x="43" y="233">Curved<tspan x="43" dy="20">base</tspan></text>
+    <text x="289" y="314">Bottom drain</text>
+  </g>
+</svg>
