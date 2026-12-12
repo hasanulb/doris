@@ -3,7 +3,7 @@
 ## Gates
 
 1. Keep `GOOGLE_REVIEWS_ENABLED=false` in all environments. The public read and write links target the same Doris Water Tanks listing. Management confirmed deletion of the previously exposed API key.
-2. Provision one DORIS-owned Upstash Redis Free database in US East (Virginia), or the nearest free region available to Vercel's `iad1` functions. Verify the free plan and no paid upgrade. Run isolated hosted counter tests and delete only the test namespace. Evaluate Free inactivity risk before activation.
+2. The DORIS-owned `doris-website-reviews` database was provisioned on Upstash Free in Google Cloud Virginia (`us-east4`), near Vercel's `iad1` functions. No payment method was added. Evaluate Free inactivity risk before activation.
 3. Verify effective project billing, India eligibility, shared allowance and alert recipients. Approve the [privacy and Terms of Use amendments](GEO-016-privacy-and-terms-draft.md) before publication. Establish a project-specific abuse control for `POST /api/google-reviews` before public activation. Confirm cost and browser fallback before enabling any metered WAF rule.
 4. Obtain separate approval for the limited credentialed test and any required temporary deployment. Keep the public review feature disabled until a separate Production release and activation approval.
 
@@ -27,14 +27,16 @@
 | `GOOGLE_REVIEWS_WIF_PROVIDER` | Production | `projects/411057803533/locations/global/workloadIdentityPools/doris-vercel/providers/vercel-production` |
 | `GOOGLE_REVIEWS_SERVICE_ACCOUNT` | Production | Dedicated service account email above |
 | `GOOGLE_REVIEWS_QUOTA_PROJECT` | Production | `doris-website-reviews` |
-| `GOOGLE_REVIEWS_REDIS_URL` | Production | Approved hosted Redis REST endpoint, pending provisioning |
-| `GOOGLE_REVIEWS_REDIS_TOKEN` | Production | Sensitive server-only token, pending provisioning |
+| `GOOGLE_REVIEWS_REDIS_URL` | Production only | Hosted Redis HTTPS REST endpoint, configured |
+| `GOOGLE_REVIEWS_REDIS_TOKEN` | Production only | Vercel Secret, configured |
 
 ## Counter and cost
 
 One atomic Redis script reserves each attempt before the Google request. It enforces a maximum of 900 combined attempts per calendar month measured in Pacific time and five attempts in any rolling 60-second window. Google HTTP errors also count. Counter errors reject the request. No Places call is retried. There is no review polling, shared response cache or content storage.
 
-Upstash Redis Free lists up to 500,000 commands/month. Its terms treat a Free resource as inactive after one week without requests and permit deletion. Schedule provisioning near the test, document recovery, and preserve the active month count in any recovery before reactivation. No background keepalive is planned. Redis contains only counters and random attempt identifiers. A same-origin check filters normal browser traffic but is not client authentication. Denied and abusive traffic can still consume Redis commands.
+Upstash Redis Free lists up to 500,000 commands/month. Adding a payment method would move Free resources to paid billing. Its terms treat a Free resource as inactive after one week without requests and permit deletion. Before reactivation after a restore, verify the active monthly count against Google usage. If the count cannot be verified, keep fetching disabled for the rest of that billing month. No background keepalive is planned. Redis contains only counters and random attempt identifiers. A same-origin check filters normal browser traffic but is not client authentication. Denied and abusive traffic can still consume Redis commands.
+
+Hosted QA used a separate Redis key namespace. Two independent hosted consoles shared the monthly count. The Lua test admitted five of eight attempts starting at 895, stopped at 900, blocked the new month until rolling entries aged out, and verified expiry of 40 days (monthly key) and 60 seconds (rolling key). Cleanup returned zero matching test keys. The existing local tests cover Redis failure handling. The approved Production environment entries were saved without redeploying or running the Production application against the database.
 
 ## Proposed credentialed test for separate approval
 
