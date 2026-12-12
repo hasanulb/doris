@@ -4,12 +4,13 @@ import { useEffect, useState } from 'react'
 
 import { Menu, X } from 'lucide-react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 type NavLink = { name: string; href: string }
 
 const navLinks: NavLink[] = [
-  { name: 'Home', href: '#home' },
+  { name: 'Home', href: '/' },
   { name: 'About', href: '#about' },
   { name: 'Products', href: '/products' },
   { name: 'Features', href: '#features' },
@@ -30,10 +31,11 @@ export function SiteHeader() {
 
   const homePrefix = pathname === '/' ? '' : '/'
 
-  const resolvedLinks = navLinks.map((l) => {
-    if (!l.href.startsWith('#')) return l
-    return { ...l, href: `${homePrefix}${l.href}` }
-  })
+  const resolvedLinks = navLinks.map(({ name, href }) => ({
+    name,
+    href: href.startsWith('#') ? `${homePrefix}${href}` : href,
+    NavItem: href === '/' ? Link : 'a',
+  }))
 
   return (
     <nav
@@ -45,7 +47,7 @@ export function SiteHeader() {
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          <a href={`${homePrefix}#home`} className="flex items-center gap-3 group">
+          <Link href="/" className="flex items-center gap-3 group">
             <Image
               src="/Doris Logo.png"
               alt="DORIS"
@@ -56,17 +58,17 @@ export function SiteHeader() {
                 scrolled ? 'h-5 md:h-7' : 'h-7 md:h-9'
               }`}
             />
-          </a>
+          </Link>
 
           <div className="hidden md:flex items-center gap-8">
-            {resolvedLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
+            {resolvedLinks.map(({ name, href, NavItem }) => (
+              <NavItem
+                key={name}
+                href={href}
                 className="text-sm font-medium text-gray-700 hover:text-primary transition-colors relative after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-0 after:bg-primary after:transition-all hover:after:w-full"
               >
-                {link.name}
-              </a>
+                {name}
+              </NavItem>
             ))}
             <a
               href={`${homePrefix}#contact`}
@@ -91,15 +93,15 @@ export function SiteHeader() {
 
         {mobileMenuOpen && (
           <div className="md:hidden mt-4 pb-4 border-t border-gray-200 animate-in fade-in slide-in-from-top-2">
-            {resolvedLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
+            {resolvedLinks.map(({ name, href, NavItem }) => (
+              <NavItem
+                key={name}
+                href={href}
                 className="block py-3 text-gray-700 hover:text-primary font-medium"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                {link.name}
-              </a>
+                {name}
+              </NavItem>
             ))}
             <a
               href={`${homePrefix}#contact`}

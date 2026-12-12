@@ -13,7 +13,16 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog'
 
+const directLinkProducts = new Set([
+  'black-2-layer-tank',
+  'blue-2-layer-tank',
+  'four-layer-foam-tank',
+  'septic-tank',
+  'capsule-tank',
+])
+
 export function ProductCard({ product }: { product: Product }) {
+  const productHref = `/products/${product.slug}`
   const availableOptions =
     product.variants ?? product.capacities?.map((capacity) => `${capacity} L`)
 
@@ -45,7 +54,7 @@ export function ProductCard({ product }: { product: Product }) {
   if (!availableOptions?.length || !product.heroImageDimensions) {
     return (
       <Link
-        href={`/products/${product.slug}`}
+        href={productHref}
         className="group overflow-hidden rounded-2xl border border-primary/10 bg-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
       >
         {cardContent}
@@ -63,24 +72,35 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <Dialog>
-      <DialogTrigger asChild>
-        <button
-          type="button"
-          aria-label={`View specifications for ${product.name}`}
-          className="group h-full w-full cursor-pointer overflow-hidden rounded-2xl border border-primary/10 bg-white text-left shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-        >
-          {cardContent}
-          <span className="inline-flex items-center gap-2 px-6 pb-6 text-sm font-semibold text-primary transition-colors group-hover:text-secondary">
-            View specs
-            <span
-              aria-hidden="true"
-              className="transition-transform group-hover:translate-x-0.5"
-            >
-              →
+      <div className="group flex flex-col overflow-hidden rounded-2xl border border-primary/10 bg-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
+        <DialogTrigger asChild>
+          <button
+            type="button"
+            aria-label={`View specifications for ${product.name}`}
+            className="flex w-full flex-1 cursor-pointer flex-col text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
+          >
+            <div className="w-full">{cardContent}</div>
+            <span className="mt-auto inline-flex items-center gap-2 px-6 pb-6 text-sm font-semibold text-primary transition-colors group-hover:text-secondary">
+              View specs
+              <span
+                aria-hidden="true"
+                className="transition-transform group-hover:translate-x-0.5"
+              >
+                →
+              </span>
             </span>
-          </span>
-        </button>
-      </DialogTrigger>
+          </button>
+        </DialogTrigger>
+        {directLinkProducts.has(product.slug) && (
+          <Link
+            href={productHref}
+            aria-label={`View product page for ${product.name}`}
+            className="mx-6 mb-6 w-fit text-sm font-semibold text-primary underline underline-offset-4 hover:text-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          >
+            View product page
+          </Link>
+        )}
+      </div>
 
       <DialogContent className="max-h-[90vh] overflow-y-auto border-0 p-0 sm:max-w-4xl">
         <div className="grid md:grid-cols-[1.1fr_0.9fr]">
@@ -132,7 +152,7 @@ export function ProductCard({ product }: { product: Product }) {
             </div>
 
             <Link
-              href={`/products/${product.slug}`}
+              href={productHref}
               className="mt-8 inline-flex w-fit items-center gap-2 font-semibold text-primary hover:text-secondary"
             >
               See full specifications
