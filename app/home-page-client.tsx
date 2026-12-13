@@ -128,7 +128,7 @@ export default function Home({ reviewsConfig, sampleReviews }: { reviewsConfig: 
 	            <h2 className="text-4xl lg:text-5xl font-bold text-secondary mb-4">Why Choose Us?</h2>
 	          </div>
 	          
-	          <div id="gallery" className="grid scroll-mt-28 lg:grid-cols-3 gap-4 lg:gap-6">
+	          <div className="grid lg:grid-cols-3 gap-4 lg:gap-6">
 	            {[
 	              {
 	                pose: 'hoppy-pointing',
@@ -227,13 +227,18 @@ export default function Home({ reviewsConfig, sampleReviews }: { reviewsConfig: 
 
       <section id="gallery" className="scroll-mt-24 bg-[#f5f8f8] py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="mb-12 text-center">
-            <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-primary">
-              DORIS Gallery
-            </p>
-            <h2 className="text-4xl font-bold text-secondary lg:text-5xl">
-              Built for Every Need
-            </h2>
+          <div className="geo030-gallery-heading mb-12">
+            <div className="geo030-section-mascot">
+              <Image src="/geo-030/hoppy-pointing.webp" alt="" fill sizes="88px" />
+            </div>
+            <div>
+              <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-primary">
+                DORIS Gallery
+              </p>
+              <h2 className="text-4xl font-bold text-secondary lg:text-5xl">
+                Built for Every Need
+              </h2>
+            </div>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -288,7 +293,12 @@ export default function Home({ reviewsConfig, sampleReviews }: { reviewsConfig: 
 		              />
 		            </div>
 	            <div className="space-y-6">
-	              <h2 className="text-4xl lg:text-5xl font-bold text-secondary">About Us</h2>
+	              <div className="geo030-about-heading">
+                <h2 className="text-4xl lg:text-5xl font-bold text-secondary">About Us</h2>
+                <div className="geo030-section-mascot">
+                  <Image src="/geo-030/hoppy-seated.webp" alt="" fill sizes="88px" />
+                </div>
+              </div>
 	              <p className="text-lg text-gray-600 leading-relaxed">
 				  Doris is a rapidly growing commercial enterprise and a trusted global supplier of high-quality polymer water tanks. With a strong presence in India and expanding reach worldwide, we are committed to delivering reliable, safe, and innovative water storage solutions for residential, commercial, and industrial needs.
 

@@ -84,3 +84,18 @@
   mix-blend-mode: multiply;
 }
 .geo030-feature-art img { object-fit: contain; object-position: center; }
+
+.geo030-gallery-heading,
+.geo030-about-heading {
+  display: flex;
+  align-items: center;
+  gap: clamp(.75rem, 3vw, 2rem);
+}
+.geo030-gallery-heading { justify-content: center; }
+.geo030-section-mascot {
+  position: relative;
+  flex: 0 0 clamp(3.5rem, 8vw, 5.5rem);
+  height: clamp(4.75rem, 9vw, 7rem);
+  mix-blend-mode: multiply;
+}
+.geo030-section-mascot img { object-fit: contain; }
