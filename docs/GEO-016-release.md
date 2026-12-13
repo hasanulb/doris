@@ -2,7 +2,7 @@
 
 ## Gates
 
-1. Keep `GOOGLE_REVIEWS_ENABLED=false` in all environments. The public read and write links target the same Doris Water Tanks listing. Management confirmed deletion of the previously exposed API key.
+1. Keep `GOOGLE_REVIEWS_ENABLED=false` for Preview and Development. Enable it only in an approved, verified Production release. The public read and write links target the same Doris Water Tanks listing. Management confirmed deletion of the previously exposed API key.
 2. The DORIS-owned `doris-website-reviews` database was provisioned on Upstash Free in Google Cloud Virginia (`us-east4`), near Vercel's `iad1` functions. No payment method was added. Evaluate Free inactivity risk before activation.
 3. Use the global pricing baseline until Google confirms India SKU eligibility. Publish the approved privacy wording and Google Reviews Terms at `/privacy` and verify both with live fetching still disabled.
 4. Verify the exact release commit in protected Preview before merging. Record the known-good deployment and the notice-only Production deployment. Enable review fetching only in Production after verifying the notices and Redis checkpoint. If activation fails, roll back to the verified notice-only deployment and reset the Production flag.
@@ -23,7 +23,8 @@
 | `GOOGLE_REVIEWS_URL` | All | `https://www.google.com/maps?cid=960316640422842478` |
 | `GOOGLE_WRITE_REVIEW_URL` | All | `https://g.page/r/CW7QTIDlulMNEAE/review` |
 | `GOOGLE_REVIEWS_MONTHLY_LIMIT` | All | `900` |
-| `GOOGLE_REVIEWS_ENABLED` | All | `false` |
+| `GOOGLE_REVIEWS_ENABLED` | Production only | `true` after notice verification |
+| `GOOGLE_REVIEWS_ENABLED` | Preview and Development | `false` |
 | `GOOGLE_REVIEWS_WIF_PROVIDER` | Production | `projects/411057803533/locations/global/workloadIdentityPools/doris-vercel/providers/vercel-production` |
 | `GOOGLE_REVIEWS_SERVICE_ACCOUNT` | Production | Dedicated service account email above |
 | `GOOGLE_REVIEWS_QUOTA_PROJECT` | Production | `doris-website-reviews` |
@@ -77,7 +78,7 @@ The retry deployment and temporary source were removed. The diagnostic URL retur
 
 ## Rollback
 
-- Set `GOOGLE_REVIEWS_ENABLED=false` for Production and redeploy the approved commit to return to link-only mode.
+- If an activation check fails, set the Production-only `GOOGLE_REVIEWS_ENABLED` entry back to `false` and roll back to the [verified notice-only deployment of `fcfa428`](https://vercel.com/bmartbuildcollp-8606s-projects/doris/9mjSqhTZcroMcrbd7mNohMdtDi9A). Verify both notices and the fallback links.
 - For immediate site rollback, promote the known-good [Vercel deployment for `e642fd1`](https://vercel.com/bmartbuildcollp-8606s-projects/doris/JB4gMyucUnk43sMosBSyrc3PG7oz). Revert the feature separately in Git after approval so a future deployment does not reintroduce it.
 - Check homepage, product and enquiry flows. Verify the Places endpoint makes no Google requests. Disable the dedicated WIF provider or remove its impersonation binding if emergency credential revocation is needed, and remember that already issued access tokens may remain valid until expiry. Retain the counters for the current billing window.
 
