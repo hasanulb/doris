@@ -26,12 +26,40 @@ const tankRangeProducts = [
 
 const galleryImages = [
   {
-    src: '/gallery/WhatsApp Image 2026-08-27 at 15.26.08.jpeg',
-    alt: 'DORIS Pure white water tank with a family on a lawn, Malayalam campaign poster listing food-grade LLDPE and UV resistance',
+    src: '/gallery/doris-premium-3-layer-5000-litre.webp',
+    alt: 'White DORIS Premium 3 Layer 5,000 litre water tank on a concrete base beside a Kerala home, with a 10-year guarantee label',
   },
   {
-    src: '/gallery/WhatsApp Image 2026-08-27 at 15.26.31.jpeg',
-    alt: 'Blue, white and black DORIS water tanks in water, Malayalam campaign poster',
+    src: '/gallery/doris-easy-clean-5-layer-poster.webp',
+    alt: 'DORIS Easy Clean 5 layer tank on a steel stand with a bottom drain, installed on a rooftop',
+  },
+  {
+    src: '/gallery/doris-septic-tank-d3-built-below.webp',
+    alt: 'Cut-away view of a red DORIS D-3 septic tank installed underground on a gravel bed beside a modern house',
+  },
+  {
+    src: '/gallery/doris-self-clean-tank-on-stand.webp',
+    alt: 'White DORIS Self Clean 5 layer water tank on a green support stand with a ladder',
+  },
+  {
+    src: '/gallery/doris-lldpe-water-tank-modern-construction.webp',
+    alt: 'White DORIS LLDPE water tank outside a modern house, poster for architects and builders',
+  },
+  {
+    src: '/gallery/doris-septic-tank-quality.webp',
+    alt: 'Red DORIS D-3 septic tank on engineering drawings, poster about underground durability',
+  },
+  {
+    src: '/gallery/doris-premium-3-layer-3000-5000-litre.webp',
+    alt: 'A crane lifting a 5,000 litre DORIS Premium 3 Layer tank onto a Kerala rooftop as a family watches, Malayalam poster',
+  },
+  {
+    src: '/gallery/doris-septic-tank-d3-installation.webp',
+    alt: 'DORIS D-3 septic tank installed underground below restroom doors, with inlet and outlet pipes',
+  },
+  {
+    src: '/gallery/doris-septic-tank-flush-your-worries.webp',
+    alt: 'Red DORIS D-3 septic tank with the headline Flush Your Worries',
   },
   {
     src: '/gallery/WhatsApp Image 2026-08-27 at 15.28.06.jpeg',
@@ -166,10 +194,10 @@ export default function Home({ reviewsConfig, sampleReviews }: { reviewsConfig: 
               },
               {
                 pose: 'hoppy-thumbs-up',
-                title: '10-year guarantee',
-                description: 'DORIS tanks come with a 10-year guarantee. Ask DORIS for the terms that apply to the tank you choose.',
-                href: '#contact',
-                link: 'Ask about the guarantee',
+                title: '10-year warranty',
+                description: 'The Easy Clean tank body is covered for 10 years from purchase against manufacturing defects. Ask DORIS for the terms on other tanks.',
+                href: '/products/easy-clean-tank#warranty',
+                link: 'Read the warranty terms',
               },
             ].map((feature) => (
               <a key={feature.title} href={feature.href} className="feature-item group">
@@ -254,7 +282,7 @@ export default function Home({ reviewsConfig, sampleReviews }: { reviewsConfig: 
             ).map((image) => (
               <figure
                 key={image.src}
-                className="group h-72 overflow-hidden rounded-2xl border border-primary/10 bg-white p-4 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                className="group aspect-[4/5] overflow-hidden rounded-2xl border border-primary/10 bg-white p-2 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
                 <div className="relative h-full">
                   <Image
@@ -262,7 +290,8 @@ export default function Home({ reviewsConfig, sampleReviews }: { reviewsConfig: 
                     alt={image.alt}
                     fill
                     loading="lazy"
-                    className="object-contain transition-transform duration-300 group-hover:scale-105"
+                    sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+                    className="rounded-xl object-contain transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 </div>
               </figure>
@@ -306,12 +335,15 @@ export default function Home({ reviewsConfig, sampleReviews }: { reviewsConfig: 
               </div>
             </div>
             <p className="mt-5 text-lg leading-relaxed text-gray-600">
-              DORIS manufactures polymer water tanks and septic tanks at its factory in Manjeri, Malappuram, Kerala. The range
+              Established in 2021, DORIS manufactures polymer water tanks and septic tanks at its factory in Manjeri,
+              Malappuram, Kerala. The range
               covers overhead water tanks with two to five wall layers, insulated and capsule tanks, and single-moulded septic
               tanks for homes, businesses and industry.
             </p>
             <dl className="geo030-facts">
-              <div><dt>Factory</dt><dd>Manjeri, Malappuram, Kerala, India</dd></div>
+              <div><dt>Established</dt><dd>2021</dd></div>
+              <div><dt>Company</dt><dd>Bmart Buildco LLP</dd></div>
+              <div><dt>Factory</dt><dd>SIDCO Industrial Estate, Manjeri, Malappuram, Kerala 676121, India</dd></div>
               <div><dt>Products</dt><dd>Water tanks from 500 L to 5,000 L and septic tanks from 15 to 80 flushes</dd></div>
               <div><dt>Material</dt><dd>OPaLene LLDPE T3804, a food-contact grade polyethylene</dd></div>
               <div>
