@@ -1,0 +1,79 @@
+import assert from 'node:assert/strict'
+import { join } from 'node:path'
+import { test } from 'node:test'
+import { pathToFileURL } from 'node:url'
+
+// Compile lib/analytics.ts first, as described in docs/GEO-016-release.md:
+// node node_modules/typescript/bin/tsc lib/analytics.ts --module commonjs --target ES2022 --outDir $env:GEO037_TEST_BUILD --skipLibCheck --strict
+const compiled = process.env.GEO037_TEST_BUILD
+const { contactMethods, contactPlacements, enquiryDistricts, getContactEventPayload, getLandingAttribution } =
+  (await import(pathToFileURL(join(compiled, 'analytics.js')).href)).default
+
+const slugs = ['easy-clean-tank', 'cool-tank']
+const event = (method, placement, district) => ({ method, placement, district })
+
+test('builds fixed payloads for each page type', () => {
+  assert.deepEqual(getContactEventPayload(event('phone', 'header'), '/', slugs), {
+    event: 'doris_contact_click',
+    doris_contact_method: 'phone',
+    doris_contact_placement: 'header',
+    doris_page_type: 'home',
+    doris_product: '(none)',
+    doris_enquiry_district: '(not set)',
+  })
+  assert.equal(getContactEventPayload(event('phone', 'products_cta'), '/products', slugs).doris_page_type, 'products')
+
+  const product = getContactEventPayload(event('enquiry_link', 'product_hero'), '/products/easy-clean-tank', slugs)
+  assert.equal(product.doris_page_type, 'product')
+  assert.equal(product.doris_product, 'easy-clean-tank')
+})
+
+test('the form event carries only the allow-listed district', () => {
+  const payload = getContactEventPayload(event('whatsapp_form', 'contact_form', 'kozhikode'), '/', slugs)
+  assert.equal(payload.doris_enquiry_district, 'kozhikode')
+  assert.equal(getContactEventPayload(event('whatsapp_form', 'contact_form', 'Manjeri'), '/', slugs), null)
+  assert.equal(getContactEventPayload(event('whatsapp_form', 'contact_form'), '/', slugs), null)
+})
+
+test('unknown methods, placements and districts drop the whole event', () => {
+  assert.equal(getContactEventPayload(event('tel:+919876543210', 'header'), '/', slugs), null)
+  assert.equal(getContactEventPayload(event('phone', 'sidebar'), '/', slugs), null)
+  assert.equal(getContactEventPayload(event(undefined, undefined), '/', slugs), null)
+  assert.equal(getContactEventPayload(event({ toString: () => 'phone' }, 'header'), '/', slugs), null)
+})
+
+test('district is ignored for methods other than the form', () => {
+  const payload = getContactEventPayload(event('phone', 'footer', 'kannur'), '/', slugs)
+  assert.equal(payload.doris_enquiry_district, '(not set)')
+  assert.equal(getContactEventPayload(event('email', 'footer', 'Test Town'), '/', slugs).doris_enquiry_district, '(not set)')
+})
+
+test('unknown pages and product slugs return null', () => {
+  assert.equal(getContactEventPayload(event('phone', 'footer'), '/products/unknown-tank', slugs), null)
+  assert.equal(getContactEventPayload(event('phone', 'footer'), '/products/', slugs), null)
+  assert.equal(getContactEventPayload(event('phone', 'footer'), '/terms', slugs), null)
+  assert.equal(getContactEventPayload(event('email', 'footer'), '/privacy', slugs), null)
+})
+
+test('payload values never contain contact details or URLs', () => {
+  for (const method of contactMethods) {
+    for (const placement of contactPlacements) {
+      for (const district of enquiryDistricts) {
+        const payload = getContactEventPayload(event(method, placement, district), '/products/cool-tank', slugs)
+        const serialised = JSON.stringify(payload)
+        for (const forbidden of ['wa.me', 'tel:', 'mailto:', '?', 'http']) {
+          assert.ok(!serialised.includes(forbidden), `${serialised} contains ${forbidden}`)
+        }
+      }
+    }
+  }
+})
+
+test('campaign names accept gbp and still reject unlisted campaigns', () => {
+  const gbp = getLandingAttribution('?utm_source=google&utm_medium=organic&utm_campaign=gbp', '')
+  assert.equal(gbp.doris_campaign_name, 'gbp')
+  assert.equal(gbp.doris_campaign_source, 'google')
+  assert.equal(gbp.doris_campaign_medium, 'organic')
+  const other = getLandingAttribution('?utm_source=google&utm_medium=organic&utm_campaign=winter-sale', '')
+  assert.equal(other.doris_campaign_name, '(not set)')
+})

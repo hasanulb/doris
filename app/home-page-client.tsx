@@ -10,6 +10,7 @@ import { ProductCard } from '@/components/product-card'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 import { GoogleRating, GoogleReviewSection, LoadGoogleReviews, useGoogleReviews } from '@/components/google-reviews'
+import { isEnquiryDistrict, type EnquiryDistrict } from '@/lib/analytics'
 import type { GoogleReviews, GoogleReviewsConfig } from '@/lib/google-reviews'
 import { products, type Product } from '@/lib/products'
 import { dorisContact } from '@/lib/product-structured-data'
@@ -64,11 +65,21 @@ const galleryImages = [
   },
 ]
 
+const districtOptions: { value: EnquiryDistrict, label: string }[] = [
+  { value: 'malappuram', label: 'Malappuram' },
+  { value: 'kozhikode', label: 'Kozhikode' },
+  { value: 'kannur', label: 'Kannur' },
+  { value: 'kasaragod', label: 'Kasaragod' },
+  { value: 'other_kerala', label: 'Other district in Kerala' },
+  { value: 'outside_kerala', label: 'Outside Kerala' },
+]
+
 export default function Home({ reviewsConfig, sampleReviews }: { reviewsConfig: GoogleReviewsConfig; sampleReviews?: GoogleReviews }) {
   const reviews = useGoogleReviews(reviewsConfig.enabled || !!sampleReviews, 'reviews', sampleReviews)
   const { data: googleReviews } = reviews
   const [enquiryName, setEnquiryName] = useState('')
   const [enquiryPhone, setEnquiryPhone] = useState('')
+  const [enquiryDistrict, setEnquiryDistrict] = useState('')
   const [enquiryPlace, setEnquiryPlace] = useState('')
   const [enquiryMessage, setEnquiryMessage] = useState('')
   const [enquiryStatus, setEnquiryStatus] = useState<'idle' | 'error' | 'sent'>(
@@ -83,22 +94,31 @@ export default function Home({ reviewsConfig, sampleReviews }: { reviewsConfig: 
     const place = enquiryPlace.trim()
     const phone = enquiryPhone.trim()
     const message = enquiryMessage.trim()
+    const district = enquiryDistrict
 
-    if (!name || !place || phone.replace(/\D/g, '').length < 10) {
+    if (!name || !isEnquiryDistrict(district) || !place || phone.replace(/\D/g, '').length < 10) {
       setEnquiryStatus('error')
       return
     }
 
     // The details go only into the WhatsApp message to DORIS: never into analytics or the page URL.
+    // Analytics receives only the allow-listed district value chosen below, never the typed town.
+    const districtLabel = districtOptions.find(({ value }) => value === district)?.label ?? district
     const text = [
       'Hi DORIS, I would like to enquire about a tank.',
       '',
       `Name: ${name}`,
-      `Place: ${place}`,
+      `Town: ${place}`,
+      `District: ${districtLabel}`,
       `Phone: ${phone}`,
       ...(message ? ['', `Requirement: ${message}`] : []),
     ].join('\n')
     const whatsappUrl = `https://wa.me/${dorisContact.phoneE164.replace('+', '')}?text=${encodeURIComponent(text)}`
+    // GEO-037: means "WhatsApp opened with an enquiry". The site cannot confirm the visitor pressed send.
+    // The consent component pushes it only with analytics consent, and only these fixed values.
+    window.dispatchEvent(new CustomEvent('doris:contact', {
+      detail: { method: 'whatsapp_form', placement: 'contact_form', district },
+    }))
     const opened = window.open(whatsappUrl, '_blank')
     if (opened) {
       opened.opener = null
@@ -316,9 +336,9 @@ export default function Home({ reviewsConfig, sampleReviews }: { reviewsConfig: 
               <div>
                 <dt>Contact</dt>
                 <dd>
-                  <a href="tel:+919562845000" className="underline-offset-4 hover:underline">+91 95628 45000</a>
+                  <a data-doris-contact="phone" data-doris-placement="about" href="tel:+919562845000" className="underline-offset-4 hover:underline">+91 95628 45000</a>
                   {' · '}
-                  <a href="mailto:info@dorisglobal.com" className="underline-offset-4 hover:underline">info@dorisglobal.com</a>
+                  <a data-doris-contact="email" data-doris-placement="about" href="mailto:info@dorisglobal.com" className="underline-offset-4 hover:underline">info@dorisglobal.com</a>
                 </dd>
               </div>
             </dl>
@@ -370,17 +390,35 @@ export default function Home({ reviewsConfig, sampleReviews }: { reviewsConfig: 
               </label>
             </div>
 
-            <label className="space-y-2 block mt-4">
-              <span className="text-sm font-semibold text-white/90">Place</span>
-              <input
-                value={enquiryPlace}
-                onChange={(e) => setEnquiryPlace(e.target.value)}
-                placeholder="Your town or city"
-                className="w-full px-4 py-3 rounded-xl bg-white text-secondary placeholder:text-gray-500 border border-white/30 focus:outline-none focus:ring-4 focus:ring-white/25"
-                autoComplete="address-level2"
-                required
-              />
-            </label>
+            <div className="grid md:grid-cols-2 gap-4 mt-4">
+              <label className="space-y-2">
+                <span className="text-sm font-semibold text-white/90">District</span>
+                <select
+                  name="district"
+                  value={enquiryDistrict}
+                  onChange={(e) => setEnquiryDistrict(e.target.value)}
+                  className="w-full px-4 py-3 rounded-xl bg-white text-secondary border border-white/30 focus:outline-none focus:ring-4 focus:ring-white/25"
+                  required
+                >
+                  <option value="" disabled>Select your district</option>
+                  {districtOptions.map(({ value, label }) => (
+                    <option key={value} value={value}>{label}</option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="space-y-2">
+                <span className="text-sm font-semibold text-white/90">Town or area</span>
+                <input
+                  value={enquiryPlace}
+                  onChange={(e) => setEnquiryPlace(e.target.value)}
+                  placeholder="Your town or area"
+                  className="w-full px-4 py-3 rounded-xl bg-white text-secondary placeholder:text-gray-500 border border-white/30 focus:outline-none focus:ring-4 focus:ring-white/25"
+                  autoComplete="address-level2"
+                  required
+                />
+              </label>
+            </div>
 
             <label className="space-y-2 block mt-4">
               <span className="text-sm font-semibold text-white/90">
@@ -397,7 +435,7 @@ export default function Home({ reviewsConfig, sampleReviews }: { reviewsConfig: 
             <div aria-live="polite">
               {enquiryStatus === 'error' && (
                 <p className="mt-3 text-sm text-white/90">
-                  Please fill in your name, place and a phone number with at least 10 digits.
+                  Please fill in your name, district, town and a phone number with at least 10 digits.
                 </p>
               )}
               {enquiryStatus === 'sent' && (
@@ -417,6 +455,7 @@ export default function Home({ reviewsConfig, sampleReviews }: { reviewsConfig: 
               <p className="text-sm text-white/80">
                 Or email{' '}
                 <a
+                  data-doris-contact="email" data-doris-placement="contact_form"
                   href="mailto:info@dorisglobal.com"
                   className="underline underline-offset-4 hover:text-white"
                 >

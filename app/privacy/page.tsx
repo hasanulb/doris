@@ -19,12 +19,13 @@ export default function PrivacyPage() {
           <p>
             If you choose <strong>Allow Analytics</strong>, DORIS uses Google Analytics 4 and Vercel
             Web Analytics to understand which pages visitors use and how they find the website. This
-            can include page visits and approved traffic-source or campaign information. Google
-            Analytics may store analytics cookies.
+            can include page visits, approved traffic-source or campaign information, and which contact
+            option was selected (for example WhatsApp, phone or email), together with the district
+            chosen in the enquiry form. Google Analytics may store analytics cookies.
           </p>
           <p>
-            Our analytics configuration excludes information entered in enquiry forms and contact-link
-            values. Advertising consent remains off.
+            Our analytics configuration excludes your name, phone number, town and message, and the
+            contents of contact links. Advertising consent remains off.
           </p>
           <p>
             You can choose <strong>Decline</strong> or change your choice at any time using{' '}

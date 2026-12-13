@@ -45,6 +45,7 @@ export default function RootLayout({
     '/products': 'Products | DORIS',
     ...Object.fromEntries(products.map(({ slug, name }) => [`/products/${slug}`, name])),
   }
+  const productSlugs = products.map(({ slug }) => slug)
 
   return (
     <html lang="en">
@@ -61,6 +62,7 @@ export default function RootLayout({
           <AnalyticsConsent
             gtmId={gtmId}
             pages={analyticsPages}
+            productSlugs={productSlugs}
             vercelAnalytics={vercelAnalytics}
           />
         )}

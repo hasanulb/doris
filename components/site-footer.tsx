@@ -33,6 +33,7 @@ export function SiteFooter({ reviewsUrl = dorisGoogleReviewsUrl, writeReviewUrl 
 
             <div className="mt-4 flex items-center gap-6 text-sm">
   <a
+    data-doris-contact="phone" data-doris-placement="footer"
     href="tel:+919562845000"
     className="inline-flex items-center gap-2 text-white/80 hover:text-white transition"
     aria-label="Call 9562845000"
@@ -42,6 +43,7 @@ export function SiteFooter({ reviewsUrl = dorisGoogleReviewsUrl, writeReviewUrl 
   </a>
 
   <a
+    data-doris-contact="email" data-doris-placement="footer"
     href="mailto:info@dorisglobal.com"
     className="inline-flex items-center gap-2 text-white/80 hover:text-white transition"
     aria-label="Email info@dorisglobal.com"
@@ -109,13 +111,13 @@ export function SiteFooter({ reviewsUrl = dorisGoogleReviewsUrl, writeReviewUrl 
               </li>
               {/* eslint-enable @next/next/no-html-link-for-pages */}
               <li>
-                <a href={reviewsUrl} rel="noreferrer" className="hover:text-white transition">
+                <a data-doris-contact="google_reviews" data-doris-placement="footer" href={reviewsUrl} rel="noreferrer" className="hover:text-white transition">
                   Google Reviews
                 </a>
               </li>
               {writeReviewUrl && (
                 <li>
-                  <a href={writeReviewUrl} rel="noreferrer" className="hover:text-white transition">
+                  <a data-doris-contact="google_write_review" data-doris-placement="footer" href={writeReviewUrl} rel="noreferrer" className="hover:text-white transition">
                     Share your experience
                   </a>
                 </li>

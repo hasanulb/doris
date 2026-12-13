@@ -215,10 +215,10 @@ export default function ProductsPage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link href="/#contact" className="geo031-button !border-[#a9e5d8] !bg-[#a9e5d8] !text-[#102a30] hover:!bg-[#d1f6ed]">
+            <Link data-doris-contact="enquiry_link" data-doris-placement="products_cta" href="/#contact" className="geo031-button !border-[#a9e5d8] !bg-[#a9e5d8] !text-[#102a30] hover:!bg-[#d1f6ed]">
               Send an enquiry
             </Link>
-            <a href={`tel:${dorisContact.phoneE164}`} className="geo031-button !border-[#a3b6bd] !bg-transparent hover:!bg-[#25414b]">
+            <a data-doris-contact="phone" data-doris-placement="products_cta" href={`tel:${dorisContact.phoneE164}`} className="geo031-button !border-[#a3b6bd] !bg-transparent hover:!bg-[#25414b]">
               Call DORIS
             </a>
           </div>

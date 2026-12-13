@@ -43,7 +43,7 @@ const campaignSources = new Set([
   'dealer',
 ])
 const campaignMedia = new Set(['organic', 'referral', 'social', 'paid_social', 'cpc', 'email', 'offline'])
-const campaignNames = new Set(['geo-2027'])
+const campaignNames = new Set(['geo-2027', 'gbp'])
 const paidGoogleParameters = ['gclid', 'gbraid', 'wbraid', 'dclid']
 
 function singleValue(params: URLSearchParams, key: string) {
@@ -84,5 +84,83 @@ export function getLandingAttribution(search: string, referrer: string) {
     doris_campaign_source: manual?.source ?? referral?.source ?? '(direct)',
     doris_campaign_medium: manual?.medium ?? referral?.medium ?? '(none)',
     doris_campaign_name: manual && campaign && campaignNames.has(campaign) ? campaign : '(not set)',
+  }
+}
+
+// GEO-037: contact clicks carry only these fixed values. Anything else drops the whole event,
+// so no name, phone number, town, message, link, link text or URL can reach the dataLayer.
+export const contactMethods = [
+  'whatsapp_form',
+  'whatsapp_chat',
+  'phone',
+  'email',
+  'enquiry_link',
+  'google_reviews',
+  'google_write_review',
+] as const
+export const contactPlacements = [
+  'header',
+  'floating',
+  'about',
+  'contact_form',
+  'product_hero',
+  'product_cta',
+  'products_cta',
+  'reviews',
+  'footer',
+] as const
+export const enquiryDistricts = [
+  'malappuram',
+  'kozhikode',
+  'kannur',
+  'kasaragod',
+  'other_kerala',
+  'outside_kerala',
+] as const
+
+export type ContactMethod = (typeof contactMethods)[number]
+export type ContactPlacement = (typeof contactPlacements)[number]
+export type EnquiryDistrict = (typeof enquiryDistricts)[number]
+
+function isListed<T extends string>(list: readonly T[], value: unknown): value is T {
+  return typeof value === 'string' && (list as readonly string[]).includes(value)
+}
+
+export function isEnquiryDistrict(value: unknown): value is EnquiryDistrict {
+  return isListed(enquiryDistricts, value)
+}
+
+export function getContactEventPayload(
+  { method, placement, district }: { method?: unknown, placement?: unknown, district?: unknown },
+  pathname: string,
+  productSlugs: readonly string[],
+) {
+  if (!isListed(contactMethods, method) || !isListed(contactPlacements, placement)) return null
+
+  // Only pages that get a doris_page_view, so GTM's page context always matches the event.
+  let pageType: 'home' | 'products' | 'product'
+  let product = '(none)'
+  if (pathname === '/') pageType = 'home'
+  else if (pathname === '/products') pageType = 'products'
+  else {
+    const slug = pathname.startsWith('/products/') ? pathname.slice('/products/'.length) : undefined
+    if (!slug || !productSlugs.includes(slug)) return null
+    pageType = 'product'
+    product = slug
+  }
+
+  let enquiryDistrict = '(not set)'
+  if (method === 'whatsapp_form') {
+    if (!isEnquiryDistrict(district)) return null
+    enquiryDistrict = district
+  }
+
+  return {
+    event: 'doris_contact_click',
+    doris_contact_method: method,
+    doris_contact_placement: placement,
+    doris_page_type: pageType,
+    doris_product: product,
+    doris_enquiry_district: enquiryDistrict,
   }
 }
