@@ -198,13 +198,6 @@ export default function Home({ reviewsConfig }: { reviewsConfig: GoogleReviewsCo
         </div>
       </section>
 
-      <div className="border-b border-primary/10 bg-white">
-        <div className="mx-auto max-w-7xl px-6 py-4 lg:px-8">
-          <GoogleRating data={googleReviews} reviewsUrl={reviewsConfig.reviewsUrl} />
-          {reviewsConfig.enabled && <LoadGoogleReviews reviews={reviews} label="Show Google rating and reviews" />}
-        </div>
-      </div>
-
       {/* Features Section */}
 	      <section id="features" className="py-20 bg-white">
 	        <div className="max-w-7xl mx-auto px-6 lg:px-8">
