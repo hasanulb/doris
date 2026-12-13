@@ -1,0 +1,146 @@
+.geo031-products {
+  --p-surface: #f5f5f7;
+  --p-ink: #1d1d1f;
+  --p-muted: #515154;
+  --p-teal: #00584e;
+  --p-teal-soft: #e3f3ef;
+  --p-line: #e2e6e5;
+  font-family: system-ui, sans-serif;
+  color: var(--p-ink);
+}
+
+.geo031-shell { width: min(100% - 2.5rem, 76rem); margin-inline: auto; }
+
+.geo031-eyebrow {
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--p-teal);
+}
+
+.geo031-display {
+  font-size: clamp(2.5rem, 5.6vw, 4.75rem);
+  line-height: 1.02;
+  letter-spacing: -.045em;
+  font-weight: 650;
+}
+
+.geo031-title {
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -.035em;
+  font-weight: 650;
+}
+
+.geo031-lead { font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.55; color: var(--p-muted); }
+
+.geo031-hero {
+  background:
+    radial-gradient(60rem 30rem at 85% 10%, #dff2ec 0%, transparent 60%),
+    linear-gradient(180deg, var(--p-surface), #fff);
+}
+
+.geo031-section { padding-block: clamp(3.5rem, 7vw, 6rem); }
+.geo031-section-alt { background: var(--p-surface); }
+
+/* Hoppy artwork has a white background, so it is multiplied onto light surfaces only. */
+.geo031-hoppy-art { mix-blend-mode: multiply; }
+
+.geo031-bubble {
+  position: relative;
+  border: 1px solid var(--p-line);
+  border-radius: 1.25rem;
+  background: #fff;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 18px 40px -24px rgb(0 60 52 / .35);
+}
+
+.geo031-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--p-line);
+  border-radius: 1.5rem;
+  background: #fff;
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.geo031-card:hover {
+  transform: translateY(-4px);
+  border-color: #bfdcd5;
+  box-shadow: 0 30px 60px -30px rgb(0 60 52 / .35);
+}
+.geo031-card:focus-visible { outline: 3px solid var(--p-teal); outline-offset: 4px; }
+
+.geo031-card-media,
+.geo031-media {
+  position: relative;
+  background: radial-gradient(circle at 50% 40%, #fff 0%, var(--p-surface) 70%);
+}
+.geo031-card-media img,
+.geo031-media img { mix-blend-mode: multiply; }
+
+.geo031-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--p-teal-soft);
+  color: var(--p-teal);
+  padding: .3rem .75rem;
+  font-size: .8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.geo031-panel {
+  border: 1px solid var(--p-line);
+  border-radius: 1.5rem;
+  background: #fff;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.geo031-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .72rem 1.2rem;
+  border: 1px solid var(--p-teal);
+  border-radius: 999px;
+  background: var(--p-teal);
+  color: #fff;
+  font-weight: 650;
+  transition: background-color .2s ease, color .2s ease;
+}
+.geo031-button:hover { background: #003e37; color: #fff; }
+.geo031-button:focus-visible { outline: 3px solid var(--p-teal); outline-offset: 3px; }
+.geo031-button-secondary { background: #fff; color: var(--p-teal); border-color: var(--p-line); }
+.geo031-button-secondary:hover { background: var(--p-teal-soft); color: var(--p-teal); }
+
+.geo031-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .9375rem; }
+.geo031-table th {
+  background: var(--p-surface);
+  color: var(--p-ink);
+  font-weight: 650;
+  text-align: left;
+  padding: .8rem 1rem;
+  border-bottom: 1px solid var(--p-line);
+  white-space: nowrap;
+}
+.geo031-table td { padding: .8rem 1rem; border-bottom: 1px solid var(--p-line); color: #3a3a3c; vertical-align: top; }
+.geo031-table tbody tr:last-child td { border-bottom: 0; }
+.geo031-table tbody tr:hover td { background: #fafbfb; }
+
+.geo031-faq summary { cursor: pointer; list-style: none; }
+.geo031-faq summary::-webkit-details-marker { display: none; }
+.geo031-faq summary::after { content: '+'; float: right; font-weight: 400; font-size: 1.4rem; line-height: 1; color: var(--p-teal); }
+.geo031-faq[open] summary::after { content: '−'; }
+
+.geo031-cta { background: linear-gradient(120deg, #00584e, #0b2029); color: #f4fbf9; }
+
+@media (prefers-reduced-motion: reduce) {
+  .geo031-products * { transition: none !important; }
+  .geo031-card:hover { transform: none; }
+}
