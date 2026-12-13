@@ -12,6 +12,7 @@ import { SiteHeader } from '@/components/site-header'
 import { GoogleRating, GoogleReviewSection, LoadGoogleReviews, useGoogleReviews } from '@/components/google-reviews'
 import type { GoogleReviews, GoogleReviewsConfig } from '@/lib/google-reviews'
 import { products, type Product } from '@/lib/products'
+import { dorisContact } from '@/lib/product-structured-data'
 
 const tankRangeProducts = [
   'overhead-water-tank',
@@ -68,6 +69,7 @@ export default function Home({ reviewsConfig, sampleReviews }: { reviewsConfig: 
   const { data: googleReviews } = reviews
   const [enquiryName, setEnquiryName] = useState('')
   const [enquiryPhone, setEnquiryPhone] = useState('')
+  const [enquiryPlace, setEnquiryPlace] = useState('')
   const [enquiryMessage, setEnquiryMessage] = useState('')
   const [enquiryStatus, setEnquiryStatus] = useState<'idle' | 'error' | 'sent'>(
     'idle'
@@ -78,18 +80,31 @@ export default function Home({ reviewsConfig, sampleReviews }: { reviewsConfig: 
     setEnquiryStatus('idle')
 
     const name = enquiryName.trim()
+    const place = enquiryPlace.trim()
     const phone = enquiryPhone.trim()
     const message = enquiryMessage.trim()
 
-    if (!name || !phone || !message) {
+    if (!name || !place || phone.replace(/\D/g, '').length < 10) {
       setEnquiryStatus('error')
       return
     }
 
-    const subject = `Tank enquiry from ${name}`
-    const body = `Name: ${name}\nPhone: ${phone}\n\nMessage:\n${message}`
-    const mailto = `mailto:info@dorisglobal.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-    window.location.href = mailto
+    // The details go only into the WhatsApp message to DORIS: never into analytics or the page URL.
+    const text = [
+      'Hi DORIS, I would like to enquire about a tank.',
+      '',
+      `Name: ${name}`,
+      `Place: ${place}`,
+      `Phone: ${phone}`,
+      ...(message ? ['', `Requirement: ${message}`] : []),
+    ].join('\n')
+    const whatsappUrl = `https://wa.me/${dorisContact.phoneE164.replace('+', '')}?text=${encodeURIComponent(text)}`
+    const opened = window.open(whatsappUrl, '_blank')
+    if (opened) {
+      opened.opener = null
+    } else {
+      window.location.href = whatsappUrl
+    }
     setEnquiryStatus('sent')
   }
 
@@ -316,7 +331,7 @@ export default function Home({ reviewsConfig, sampleReviews }: { reviewsConfig: 
         <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
           <h2 className="text-4xl lg:text-5xl font-bold mb-6">Enquire About a Tank</h2>
           <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
-            Share your requirement and we’ll get back with the right tank and specifications.
+            Send your details to DORIS on WhatsApp and we’ll get back with the right tank and specifications.
           </p>
 
           <div className="mb-6 flex justify-center">
@@ -347,6 +362,7 @@ export default function Home({ reviewsConfig, sampleReviews }: { reviewsConfig: 
                   onChange={(e) => setEnquiryPhone(e.target.value)}
                   placeholder="Phone number"
                   className="w-full px-4 py-3 rounded-xl bg-white text-secondary placeholder:text-gray-500 border border-white/30 focus:outline-none focus:ring-4 focus:ring-white/25"
+                  type="tel"
                   inputMode="tel"
                   autoComplete="tel"
                   required
@@ -355,33 +371,48 @@ export default function Home({ reviewsConfig, sampleReviews }: { reviewsConfig: 
             </div>
 
             <label className="space-y-2 block mt-4">
-              <span className="text-sm font-semibold text-white/90">Message</span>
-              <textarea
-                value={enquiryMessage}
-                onChange={(e) => setEnquiryMessage(e.target.value)}
-                placeholder="Tell us capacity, installation (overhead/underground), location, and any preferences…"
-                className="w-full px-4 py-3 rounded-xl bg-white text-secondary placeholder:text-gray-500 border border-white/30 focus:outline-none focus:ring-4 focus:ring-white/25 min-h-[120px] resize-y"
+              <span className="text-sm font-semibold text-white/90">Place</span>
+              <input
+                value={enquiryPlace}
+                onChange={(e) => setEnquiryPlace(e.target.value)}
+                placeholder="Your town or city"
+                className="w-full px-4 py-3 rounded-xl bg-white text-secondary placeholder:text-gray-500 border border-white/30 focus:outline-none focus:ring-4 focus:ring-white/25"
+                autoComplete="address-level2"
                 required
               />
             </label>
 
-            {enquiryStatus === 'error' && (
-              <p className="mt-3 text-sm text-white/90">
-                Please fill in name, phone number, and message.
-              </p>
-            )}
-            {enquiryStatus === 'sent' && (
-              <p className="mt-3 text-sm text-white/90">
-                Your email app should open with the enquiry details.
-              </p>
-            )}
+            <label className="space-y-2 block mt-4">
+              <span className="text-sm font-semibold text-white/90">
+                Requirement <span className="font-normal text-white/70">(optional)</span>
+              </span>
+              <textarea
+                value={enquiryMessage}
+                onChange={(e) => setEnquiryMessage(e.target.value)}
+                placeholder="Tell us the capacity, installation (overhead/underground) and any preferences…"
+                className="w-full px-4 py-3 rounded-xl bg-white text-secondary placeholder:text-gray-500 border border-white/30 focus:outline-none focus:ring-4 focus:ring-white/25 min-h-[120px] resize-y"
+              />
+            </label>
+
+            <div aria-live="polite">
+              {enquiryStatus === 'error' && (
+                <p className="mt-3 text-sm text-white/90">
+                  Please fill in your name, place and a phone number with at least 10 digits.
+                </p>
+              )}
+              {enquiryStatus === 'sent' && (
+                <p className="mt-3 text-sm text-white/90">
+                  WhatsApp should now open with your enquiry. Tap send in WhatsApp to deliver it to DORIS.
+                </p>
+              )}
+            </div>
 
             <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
               <button
                 type="submit"
                 className="px-8 py-4 bg-white text-primary rounded-full font-semibold hover:bg-gray-100 transition-all hover:shadow-lg hover:scale-[1.02] active:scale-[0.99]"
               >
-                Send Enquiry
+                Send on WhatsApp
               </button>
               <p className="text-sm text-white/80">
                 Or email{' '}
