@@ -61,38 +61,6 @@ const galleryImages = [
     src: '/gallery/doris-septic-tank-flush-your-worries.webp',
     alt: 'Red DORIS D-3 septic tank with the headline Flush Your Worries',
   },
-  {
-    src: '/gallery/WhatsApp Image 2026-08-27 at 15.28.06.jpeg',
-    alt: 'Blue DORIS water tank beside a crescent moon made of water, Eid Mubarak greeting',
-  },
-  {
-    src: '/gallery/WhatsApp Image 2026-08-27 at 15.29.42.jpeg',
-    alt: 'White DORIS Pure water tank on a rooftop stand with the Indian flag, Republic Day greeting',
-  },
-  {
-    src: '/gallery/WhatsApp Image 2026-08-27 at 15.29.44.jpeg',
-    alt: 'White DORIS water tank on a stone platform beside a pot of pongal, Pongal greeting',
-  },
-  {
-    src: '/gallery/WhatsApp Image 2026-08-27 at 15.29.45.jpeg',
-    alt: 'White DORIS Pure water tank under New Year fireworks, Happy New Year greeting',
-  },
-  {
-    src: '/gallery/WhatsApp Image 2026-08-27 at 15.30.26.jpeg',
-    alt: 'White DORIS water tank with bunny ears and flowers, Easter greeting',
-  },
-  {
-    src: '/gallery/WhatsApp Image 2026-08-27 at 15.31.42.jpeg',
-    alt: 'Silhouette of a mother and child on a DORIS tank, Malayalam Mother’s Day greeting',
-  },
-  {
-    src: '/gallery/WhatsApp Image 2026-08-27 at 15.32.13.jpeg',
-    alt: 'Family silhouette seen inside an open DORIS tank, International Day of Families greeting',
-  },
-  {
-    src: '/gallery/WhatsApp Image 2026-08-27 at 15.32.45.jpeg',
-    alt: 'White DORIS Cool Tank with a no-smoking sign, Malayalam Anti Tobacco Day poster',
-  },
 ]
 
 export default function Home({ reviewsConfig, sampleReviews }: { reviewsConfig: GoogleReviewsConfig; sampleReviews?: GoogleReviews }) {
@@ -101,7 +69,6 @@ export default function Home({ reviewsConfig, sampleReviews }: { reviewsConfig: 
   const [enquiryName, setEnquiryName] = useState('')
   const [enquiryPhone, setEnquiryPhone] = useState('')
   const [enquiryMessage, setEnquiryMessage] = useState('')
-  const [showAllGalleryImages, setShowAllGalleryImages] = useState(false)
   const [enquiryStatus, setEnquiryStatus] = useState<'idle' | 'error' | 'sent'>(
     'idle'
   )
@@ -276,10 +243,7 @@ export default function Home({ reviewsConfig, sampleReviews }: { reviewsConfig: 
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {(showAllGalleryImages
-              ? galleryImages
-              : galleryImages.slice(0, 9)
-            ).map((image) => (
+            {galleryImages.map((image) => (
               <figure
                 key={image.src}
                 className="group aspect-[4/5] overflow-hidden rounded-2xl border border-primary/10 bg-white p-2 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
@@ -298,18 +262,6 @@ export default function Home({ reviewsConfig, sampleReviews }: { reviewsConfig: 
             ))}
           </div>
 
-          {galleryImages.length > 9 && (
-            <div className="mt-10 text-center">
-              <button
-                type="button"
-                onClick={() => setShowAllGalleryImages((current) => !current)}
-                aria-expanded={showAllGalleryImages}
-                className="rounded-full bg-primary px-8 py-3 font-semibold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:bg-secondary hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-              >
-                {showAllGalleryImages ? 'Show Less' : 'More Images'}
-              </button>
-            </div>
-          )}
         </div>
       </section>
 
