@@ -63,7 +63,8 @@
 
   The same lint, build, sitemap, canonical and static-file checks passed. [Protected Preview](https://doris-git-codex-geo-032-p-4aa1bb-bmartbuildcollp-8606s-projects.vercel.app)
 - **Both Previews are protected.** Anonymous access redirected to Vercel sign-in with `X-Robots-Tag: noindex`. Google Reviews stays link-only in Preview because fetching requires `VERCEL_ENV === 'production'`.
-- **Copy changes awaiting Management approval.** The PRs remove or reword claims the available evidence does not support: anti-microbial and anti-bacterial claims, "cancer free", "supports a strong immune system", "eliminate harmful bacteria and viruses", "FDA approved", and "leading global brand". "FDA approved" becomes the resin supplier's stated compliance.
+- **Copy changes approved by DORIS Management on December 13, 2026.** The PRs remove or reword claims the available evidence does not support: anti-microbial and anti-bacterial claims, "cancer free", "supports a strong immune system", "eliminate harmful bacteria and viruses", "FDA approved", and "leading global brand". "FDA approved" becomes the resin supplier's stated compliance.
+- **Product facts confirmed by DORIS Management on December 13, 2026.** OPaLene LLDPE T3804 is used for every product, septic tanks included. Only UGS 1 to UGS 4 are available, so `9cc2d29` removed the UGS 5 dimension row from PR #20, and the fix was merged into PR #21 as `99a6d2f`. The website factory address matches the Google Business Profile.
 - **Release.** Merging and Production deployment need separate approval. The rollback target is the current Production deployment of `af99a95`.
 
 ## Pending and deferred
@@ -71,8 +72,7 @@
 | Item | Status and next dependency |
 | --- | --- |
 | Permanent Cool Tank photo | **Supplied by DORIS Management on December 13, 2026, in draft review.** [PR #20](https://github.com/hasanulb/doris/pull/20) replaces the labeled DORIS 4 Layer reference photo, which stays live until that PR is approved and released. |
-| GEO-031 and GEO-032 release | Draft PRs [#20](https://github.com/hasanulb/doris/pull/20) and [#21](https://github.com/hasanulb/doris/pull/21) await Management review of the reworded claims, then merge approval in order. |
-| Product facts to confirm | Confirm that OPaLene LLDPE T3804 is used for every product, including septic tanks. Supply the UGS 5 flush capacity: its dimensions are listed but no capacity is published. Confirm that the Manjeri factory address on the website matches the Google Business Profile exactly. |
+| GEO-031 and GEO-032 release | Claims and product facts approved on December 13, 2026. Draft PRs [#20](https://github.com/hasanulb/doris/pull/20) and [#21](https://github.com/hasanulb/doris/pull/21) await merge approval, in that order. |
 | ISO 9001:2015 recertification | The LMS certificate IN121459A recertification date was February 10, 2026, and renewal is in progress. The new pages make no ISO claim, but the tank photos and three gallery posters show ISO marks. Record the renewed certificate when it is issued. |
 | Page-level Search Console review | Planning candidate. Verify indexing status and Google-selected canonicals for the 12 sitemap URLs. Sitemap discovery is the last recorded Search Console result. |
 | Next growth brief | Awaiting prioritized scope from the Digital Growth Manager and implementation approval from management. Candidate areas include verified product information and structured data, local business visibility, AI crawler accessibility, and genuine customer reviews. PRs #20 and #21 cover the product information, structured data and homepage areas. |
