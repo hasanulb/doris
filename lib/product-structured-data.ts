@@ -172,6 +172,13 @@ export function getHomeJsonLd(googleMapsUrl: string) {
           'DORIS manufactures multi-layer polyethylene water tanks and septic tanks in Manjeri, Malappuram, Kerala, India.',
         sameAs: [googleMapsUrl],
         hasMap: googleMapsUrl,
+        location: {
+          '@type': 'Place',
+          name: 'Doris Water Tanks',
+          address: organization.address,
+          geo: { '@type': 'GeoCoordinates', latitude: 11.1144567, longitude: 76.1187673 },
+          hasMap: googleMapsUrl,
+        },
         areaServed: { '@type': 'Country', name: 'India' },
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
