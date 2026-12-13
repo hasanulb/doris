@@ -1,13 +1,15 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowRight, Shield, Droplet, Award } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
+import Link from 'next/link'
 
+import { HoppyTip } from '@/components/hoppy-tip'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 import { GoogleRating, GoogleReviewSection, LoadGoogleReviews, useGoogleReviews } from '@/components/google-reviews'
-import type { GoogleReviewsConfig } from '@/lib/google-reviews'
+import type { GoogleReviews, GoogleReviewsConfig } from '@/lib/google-reviews'
 import { products, type Product } from '@/lib/products'
 
 const tankRangeProducts = [
@@ -61,8 +63,8 @@ const galleryImages = [
   },
 ]
 
-export default function Home({ reviewsConfig }: { reviewsConfig: GoogleReviewsConfig }) {
-  const reviews = useGoogleReviews(reviewsConfig.enabled, 'reviews')
+export default function Home({ reviewsConfig, sampleReviews }: { reviewsConfig: GoogleReviewsConfig; sampleReviews?: GoogleReviews }) {
+  const reviews = useGoogleReviews(reviewsConfig.enabled || !!sampleReviews, 'reviews', sampleReviews)
   const { data: googleReviews } = reviews
   const [enquiryName, setEnquiryName] = useState('')
   const [enquiryPhone, setEnquiryPhone] = useState('')
@@ -93,110 +95,31 @@ export default function Home({ reviewsConfig }: { reviewsConfig: GoogleReviewsCo
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden scroll-smooth flex flex-col">
+    <div className="geo030-home min-h-screen bg-background text-foreground overflow-x-hidden flex flex-col">
       <SiteHeader />
 
       <main className="flex-1">
-        {/* Hero Section */}
-        <section
-          id="home"
-          className="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-b from-accent/20 to-background pt-20"
-        >
-        {/* Animated Background Elements */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute w-96 h-96 top-20 -left-20 bg-primary/10 rounded-full blur-3xl animate-pulse" style={{ animationDuration: '8s' }}></div>
-          <div className="absolute w-80 h-80 bottom-40 right-10 bg-accent/15 rounded-full blur-3xl animate-pulse" style={{ animationDuration: '10s' }}></div>
-          <div className="absolute w-64 h-64 top-1/2 left-1/3 bg-primary/5 rounded-full blur-3xl animate-pulse" style={{ animationDuration: '12s' }}></div>
-        </div>
-        
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-32 relative z-10 w-full">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6 animate-fade-in">
-	              <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/80 rounded-full border border-primary/20 shadow-sm">
-	                <span className="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
-	                <span className="text-sm font-medium text-primary">An ISO 9001:2015 Company</span>
-	              </div>
-	              
-				  <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-secondary leading-[1.1] tracking-tight">
-  DORIS<br />
-  <span className="text-gradient">Water Storage</span><br />
-  Tanks
-</h1>
-	              
-	              <p className="text-lg text-gray-600 leading-relaxed max-w-lg">
-	                Explore the DORIS range, including Easy Clean, Overhead Tanks, and DORIS Pure (anti-microbial).
-	              </p>
-              
-	              <div className="flex flex-wrap gap-4 pt-4">
-	                <a 
-	                  href="#products"
-	                  className="px-8 py-4 bg-primary text-white rounded-full font-semibold shadow-lg hover:shadow-xl hover:bg-secondary transition-all flex items-center gap-2 hover:scale-105 active:scale-95"
-	                >
-	                  Explore Products
-	                  <ArrowRight className="w-5 h-5" />
-	                </a>
-	                <a 
-	                  href="/brochure/doris-brochure.pdf"
-	                  download="DORIS_Brochure.pdf"
-	                  className="px-8 py-4 bg-white text-secondary border-2 border-secondary/20 rounded-full font-semibold hover:border-primary hover:text-primary transition-all"
-	                >
-	                  Download Brochure
-	                </a>
-	              </div>
-	              
-	              <div className="pt-8 flex items-center gap-8">
-	                <Image
-	                  src="/brand/10-years-guarantee.png"
-	                  alt="10 Years Guarantee"
-	                  width={520}
-	                  height={520}
-	                  loading="eager"
-	                  className="w-20 h-20 rounded-2xl shadow-sm border border-gray-200 bg-white object-cover"
-	                />
-	                <div>
-	                  <p className="font-bold text-secondary">10 Years</p>
-	                  <p className="text-sm text-gray-500">Guarantee</p>
-	                </div>
+        <section id="home" className="geo030-hero">
+          <div className="geo030-shell geo030-hero-grid">
+            <div>
+              <h1><span>DORIS</span> <span>Water Storage</span> <span>Tanks</span></h1>
+              <p>Engineered for everyday life.</p>
+              <div className="geo030-actions">
+                <a className="geo030-button" href="#products">
+                  Explore products <ArrowRight aria-hidden="true" size={18} />
+                </a>
+                <a className="geo030-button geo030-button-secondary" href="/brochure/doris-brochure.pdf" download="DORIS_Brochure.pdf">
+                  Download brochure
+                </a>
               </div>
             </div>
-            
-	            <div className="relative animate-float-in">
-	              <Image
-	                src="/brochure/cover.png"
-	                alt="DORIS water tank range"
-	                width={1800}
-	                height={1590}
-	                loading="eager"
-	                className="rounded-3xl shadow-2xl w-full object-cover h-[500px]"
-	              />
-              
-              <div className="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl animate-bounce" style={{ animationDuration: '3s' }}>
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
-                    <Shield className="w-6 h-6 text-green-600" />
-	                  </div>
-	                  <div>
-	                    <p className="font-bold text-secondary">ISO 9001:2015</p>
-	                    <p className="text-xs text-gray-500">Company</p>
-	                  </div>
-	                </div>
-	              </div>
-              
-              <div className="absolute -top-6 -right-6 bg-white p-4 rounded-2xl shadow-xl animate-bounce" style={{ animationDuration: '4s' }}>
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
-                    <Award className="w-6 h-6 text-primary" />
-	                  </div>
-	                  <div>
-	                    <p className="font-bold text-secondary">10 Years</p>
-	                    <p className="text-xs text-gray-500">Guarantee</p>
-	                  </div>
-	                </div>
-	              </div>
-            </div>
+            <figure className="geo030-hero-art">
+              <Image src="/geo-030/hoppy-doris-factory.webp"
+                alt="Illustration of Hoppy walking beside a DORIS worker through a factory lined with water tanks"
+                fill sizes="(max-width: 767px) 100vw, (max-width: 1250px) 50vw, 630px" preload />
+            </figure>
           </div>
-        </div>
-      </section>
+        </section>
 
       {/* Features Section */}
 	      <section id="features" className="py-20 bg-white">
@@ -205,33 +128,35 @@ export default function Home({ reviewsConfig }: { reviewsConfig: GoogleReviewsCo
 	            <h2 className="text-4xl lg:text-5xl font-bold text-secondary mb-4">Why Choose Us?</h2>
 	          </div>
 	          
-	          <div id="gallery" className="grid scroll-mt-28 md:grid-cols-3 gap-8">
+	          <div className="grid lg:grid-cols-3 gap-4 lg:gap-6">
 	            {[
 	              {
-	                icon: <Shield className="w-8 h-8" />,
-	                title: 'ISO 9001:2015 Company',
-	                description: 'Quality-driven processes and standards'
+	                pose: 'hoppy-pointing',
+	                title: 'Manufacturing and quality',
+	                description: 'Learn about the DORIS tank range and the specifications for each model.'
 	              },
 	              {
-	                icon: <Droplet className="w-8 h-8" />,
-	                title: '100% Virgin LLDPE Material',
-	                description: 'Anti-microbial range'
+	                pose: 'hoppy-measuring',
+	                title: 'Materials and construction',
+	                description: 'Compare the layer configurations and construction details listed for each tank.'
 	              },
 	              {
-	                icon: <Award className="w-8 h-8" />,
+	                pose: 'hoppy-thumbs-up',
 	                title: '10-Year Guarantee',
 	                description: 'Confidence-backed durability'
 	              }
-	            ].map((feature, i) => (
+	            ].map((feature) => (
               <div 
-                key={i}
-                className="p-8 bg-gradient-to-br from-background to-white rounded-2xl border border-primary/10 hover:shadow-lg transition-all hover:-translate-y-2 duration-300 feature-item"
+                key={feature.title}
+                className="feature-item"
               >
-                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4 feature-icon text-primary transition-all">
-                  {feature.icon}
+                <div className="geo030-feature-art">
+                  <Image src={`/geo-030/${feature.pose}.webp`} alt="" fill sizes="96px" />
                 </div>
-                <h3 className="text-xl font-semibold text-secondary mb-3">{feature.title}</h3>
-                <p className="text-gray-600 leading-relaxed">{feature.description}</p>
+                <div>
+                  <h3 className="mb-1.5 text-lg font-semibold text-secondary">{feature.title}</h3>
+                  <p className="text-sm leading-relaxed text-gray-600">{feature.description}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -279,19 +204,41 @@ export default function Home({ reviewsConfig }: { reviewsConfig: GoogleReviewsCo
 	      </section>
 
       {/* Gallery Section */}
-      <GoogleReviewSection data={googleReviews} config={reviewsConfig}>
-        {reviewsConfig.enabled && <LoadGoogleReviews reviews={reviews} label="Show Google reviews" />}
+      <section className="geo030-innovation" aria-labelledby="geo030-easy-clean">
+        <div className="geo030-shell geo030-innovation-grid">
+          <div>
+            <h2 id="geo030-easy-clean">A dedicated drain for routine flushing</h2>
+            <p>The Easy Clean tank pairs a curved base with a dedicated bottom drain for routine sediment flushing.</p>
+            <Link className="geo030-button" href="/products/easy-clean-tank">Explore Easy Clean</Link>
+          </div>
+          <HoppyTip image="/geo-030/hoppy-with-hose.webp" title="Hoppy’s tip">
+            See the Easy Clean diagram for the flow path from the curved base to the bottom drain.
+          </HoppyTip>
+        </div>
+      </section>
+
+      <GoogleReviewSection data={googleReviews} config={reviewsConfig} headingArtwork={
+        <Image src="/geo-030/hoppy-seated.webp" alt="" width={335} height={440}
+          sizes="(min-width: 1024px) 112px, 64px" className="geo030-review-mascot" />
+      }>
+        {sampleReviews && <p className="mb-2 text-sm text-gray-700">Preview only · Sample reviews and rating</p>}
+        {(reviewsConfig.enabled || sampleReviews) && <LoadGoogleReviews reviews={reviews} label="Show Google reviews" />}
       </GoogleReviewSection>
 
       <section id="gallery" className="scroll-mt-24 bg-[#f5f8f8] py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="mb-12 text-center">
-            <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-primary">
-              DORIS Gallery
-            </p>
-            <h2 className="text-4xl font-bold text-secondary lg:text-5xl">
-              Built for Every Need
-            </h2>
+          <div className="geo030-gallery-heading mb-12">
+            <div className="geo030-section-mascot">
+              <Image src="/geo-030/hoppy-pointing.webp" alt="" fill sizes="88px" />
+            </div>
+            <div>
+              <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-primary">
+                DORIS Gallery
+              </p>
+              <h2 className="text-4xl font-bold text-secondary lg:text-5xl">
+                Built for Every Need
+              </h2>
+            </div>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -346,7 +293,12 @@ export default function Home({ reviewsConfig }: { reviewsConfig: GoogleReviewsCo
 		              />
 		            </div>
 	            <div className="space-y-6">
-	              <h2 className="text-4xl lg:text-5xl font-bold text-secondary">About Us</h2>
+	              <div className="geo030-about-heading">
+                <h2 className="text-4xl lg:text-5xl font-bold text-secondary">About Us</h2>
+                <div className="geo030-section-mascot">
+                  <Image src="/geo-030/hoppy-seated.webp" alt="" fill sizes="88px" />
+                </div>
+              </div>
 	              <p className="text-lg text-gray-600 leading-relaxed">
 				  Doris is a rapidly growing commercial enterprise and a trusted global supplier of high-quality polymer water tanks. With a strong presence in India and expanding reach worldwide, we are committed to delivering reliable, safe, and innovative water storage solutions for residential, commercial, and industrial needs.
 

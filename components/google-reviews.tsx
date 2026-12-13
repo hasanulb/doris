@@ -6,7 +6,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 
 import type { GoogleReview, GoogleReviews, GoogleReviewsConfig, ReviewMode } from '@/lib/google-reviews'
 
-export function useGoogleReviews(enabled: boolean, mode: ReviewMode) {
+export function useGoogleReviews(enabled: boolean, mode: ReviewMode, sample?: GoogleReviews) {
   const request = useRef<AbortController>(null)
   const [data, setData] = useState<GoogleReviews | null>(null)
   const [status, setStatus] = useState<'ready' | 'loading' | 'loaded' | 'unavailable'>('ready')
@@ -15,6 +15,11 @@ export function useGoogleReviews(enabled: boolean, mode: ReviewMode) {
 
   async function load() {
     if (!enabled || request.current) return
+    if (sample) {
+      setData(sample)
+      setStatus('loaded')
+      return
+    }
     const controller = new AbortController()
     request.current = controller
     setStatus('loading')
@@ -166,17 +171,18 @@ function ReviewCard({ review }: { review: GoogleReview }) {
           </button>}
         </div>
       )}
-      <a href={review.source} rel="noreferrer" className={`mt-auto self-start pt-4 text-sm ${linkStyle}`}>
+      {review.source && <a href={review.source} rel="noreferrer" className={`mt-auto self-start pt-4 text-sm ${linkStyle}`}>
         Read on Google Maps<span className="sr-only">, review by {review.author.name}</span>
-      </a>
+      </a>}
     </article>
   )
 }
 
-export function GoogleReviewSection({ data, config, children }: {
+export function GoogleReviewSection({ data, config, children, headingArtwork }: {
   data: GoogleReviews | null
   config: GoogleReviewsConfig
   children?: ReactNode
+  headingArtwork?: ReactNode
 }) {
   const row = useRef<HTMLDivElement>(null)
   const rowId = useId()
@@ -212,10 +218,13 @@ export function GoogleReviewSection({ data, config, children }: {
   return (
     <section className="px-4 py-12 sm:px-6 lg:py-16" aria-labelledby="google-reviews-heading">
       <div className="mx-auto max-w-7xl rounded-2xl border border-secondary/15 bg-[#f5f8f8] px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
-        <h2 id="google-reviews-heading" className="text-center text-3xl font-bold text-secondary lg:text-4xl">
-          Trusted by our customers
-        </h2>
-        <p className="mb-4 mt-3 text-center text-gray-700">Discover what customers say about their experience with DORIS.</p>
+        <div className="relative">
+          {headingArtwork}
+          <h2 id="google-reviews-heading" className="text-center text-3xl font-bold text-secondary lg:text-4xl">
+            Trusted by our customers
+          </h2>
+          <p className="mb-4 mt-3 text-center text-gray-700">Discover what customers say about their experience with DORIS.</p>
+        </div>
         {data && <GoogleRating data={data} reviewsUrl={config.reviewsUrl} showLink={false} centered />}
         {children && <div className="mt-3 text-center">{children}</div>}
         {!!data?.reviews.length && (
