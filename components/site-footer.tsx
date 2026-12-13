@@ -136,8 +136,8 @@ export function SiteFooter({ reviewsUrl = dorisGoogleReviewsUrl, writeReviewUrl 
             <ul className="space-y-2 text-white/70 text-sm" aria-label="Contact">
             <li>
               <iframe
-                title="DORIS location"
-                src="https://www.google.com/maps?q=DORIS%20Global&output=embed"
+                title="Map showing Doris Water Tanks in Manjeri, Kerala"
+                src="https://maps.google.com/maps?cid=960316640422842478&output=embed"
                 className="w-full h-40 md:h-44 rounded-lg border border-white/20"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
