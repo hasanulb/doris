@@ -22,7 +22,6 @@ test('builds fixed payloads for each page type', () => {
     doris_enquiry_district: '(not set)',
   })
   assert.equal(getContactEventPayload(event('phone', 'products_cta'), '/products', slugs).doris_page_type, 'products')
-  assert.equal(getContactEventPayload(event('email', 'footer'), '/privacy', slugs).doris_page_type, 'privacy')
 
   const product = getContactEventPayload(event('enquiry_link', 'product_hero'), '/products/easy-clean-tank', slugs)
   assert.equal(product.doris_page_type, 'product')
@@ -53,6 +52,7 @@ test('unknown pages and product slugs return null', () => {
   assert.equal(getContactEventPayload(event('phone', 'footer'), '/products/unknown-tank', slugs), null)
   assert.equal(getContactEventPayload(event('phone', 'footer'), '/products/', slugs), null)
   assert.equal(getContactEventPayload(event('phone', 'footer'), '/terms', slugs), null)
+  assert.equal(getContactEventPayload(event('email', 'footer'), '/privacy', slugs), null)
 })
 
 test('payload values never contain contact details or URLs', () => {

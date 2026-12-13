@@ -137,11 +137,11 @@ export function getContactEventPayload(
 ) {
   if (!isListed(contactMethods, method) || !isListed(contactPlacements, placement)) return null
 
-  let pageType: 'home' | 'products' | 'product' | 'privacy'
+  // Only pages that get a doris_page_view, so GTM's page context always matches the event.
+  let pageType: 'home' | 'products' | 'product'
   let product = '(none)'
   if (pathname === '/') pageType = 'home'
   else if (pathname === '/products') pageType = 'products'
-  else if (pathname === '/privacy') pageType = 'privacy'
   else {
     const slug = pathname.startsWith('/products/') ? pathname.slice('/products/'.length) : undefined
     if (!slug || !productSlugs.includes(slug)) return null

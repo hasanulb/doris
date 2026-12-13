@@ -11,7 +11,7 @@ The website change pushes one `doris_contact_click` event to the `dataLayer` whe
   event: 'doris_contact_click',
   doris_contact_method: 'phone',          // allow-listed values only
   doris_contact_placement: 'product_hero',
-  doris_page_type: 'product',             // home | products | product | privacy
+  doris_page_type: 'product',             // home | products | product
   doris_product: 'easy-clean-tank',       // product slug, or '(none)'
   doris_enquiry_district: '(not set)'     // district only for whatsapp_form
 }
@@ -21,7 +21,7 @@ The website change pushes one `doris_contact_click` event to the `dataLayer` whe
 | --- | --- |
 | `doris_contact_method` | `whatsapp_form`, `whatsapp_chat`, `phone`, `email`, `enquiry_link`, `google_reviews`, `google_write_review` |
 | `doris_contact_placement` | `header`, `floating`, `about`, `contact_form`, `product_hero`, `product_cta`, `products_cta`, `reviews`, `footer` |
-| `doris_page_type` | `home`, `products`, `product`, `privacy` |
+| `doris_page_type` | `home`, `products`, `product` (contact clicks on other pages, including `/privacy`, push nothing, matching the `doris_page_view` scope) |
 | `doris_product` | a slug from `lib/products.ts`, or `(none)` |
 | `doris_enquiry_district` | `malappuram`, `kozhikode`, `kannur`, `kasaragod`, `other_kerala`, `outside_kerala`, or `(not set)` |
 
