@@ -16,6 +16,8 @@ const organization = {
   '@id': `${siteOrigin}/#organization`,
   name: 'DORIS',
   alternateName: 'Doris Water Tanks',
+  legalName: 'Bmart Buildco LLP',
+  foundingDate: '2021',
   url: `${siteOrigin}/`,
   logo: absoluteUrl('/Doris Logo.png'),
   telephone: dorisContact.phoneE164,
@@ -97,6 +99,7 @@ export function getProductJsonLd(product: Product) {
         '@type': 'Product',
         '@id': `${url}#product`,
         name: product.name,
+        ...(product.alternateName ? { alternateName: product.alternateName } : {}),
         description: product.description,
         url,
         image: absoluteUrl(product.heroImage),
@@ -157,4 +160,33 @@ export function getCatalogJsonLd(products: Product[]) {
 /** Serialises JSON-LD safely for an inline script element. */
 export function jsonLdScript(data: unknown) {
   return { __html: JSON.stringify(data).replace(/</g, '\\u003c') }
+}
+
+export function getHomeJsonLd(googleMapsUrl: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        ...organization,
+        description:
+          'DORIS manufactures multi-layer polyethylene water tanks and septic tanks in Manjeri, Malappuram, Kerala, India.',
+        sameAs: [googleMapsUrl],
+        hasMap: googleMapsUrl,
+        areaServed: { '@type': 'Country', name: 'India' },
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'DORIS water tanks and septic tanks',
+          url: `${siteOrigin}/products`,
+        },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${siteOrigin}/#website`,
+        name: 'DORIS',
+        url: `${siteOrigin}/`,
+        inLanguage: 'en-IN',
+        publisher: { '@id': organization['@id'] },
+      },
+    ],
+  }
 }

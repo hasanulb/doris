@@ -107,6 +107,9 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             <div className={product.highlights?.length ? 'order-first lg:order-none' : undefined}>
               <p className="geo031-eyebrow">{product.typeLabel} · DORIS</p>
               <h1 className="geo031-title mt-3">{product.name}</h1>
+              {product.alternateName && (
+                <p className="mt-2 text-[#515154]">Also sold as the {product.alternateName}</p>
+              )}
               {product.highlights?.length ? (
                 <ul className="mt-5 flex flex-wrap gap-2" aria-label="Highlights">
                   {product.highlights.map((highlight) => (
@@ -304,6 +307,39 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           <ProductMaterialSection />
         </div>
       </section>
+
+      {product.warranty && (
+        <section id="warranty" aria-labelledby="warranty-heading" className="geo031-section scroll-mt-28">
+          <div className="geo031-shell grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+            <div>
+              <p className="geo031-eyebrow">Warranty</p>
+              <h2 id="warranty-heading" className="geo031-title mt-2">10-year limited warranty</h2>
+              <p className="geo031-lead mt-4">{product.warranty.summary}</p>
+              <dl className="mt-8 space-y-3">
+                {product.warranty.sections.map(({ title, text }) => (
+                  <div key={title} className="rounded-2xl border border-[#e2e6e5] p-5">
+                    <dt className="font-semibold">{title}</dt>
+                    <dd className="mt-1 leading-relaxed text-[#515154]">{text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <figure className="geo031-panel !bg-[#f5f5f7] !p-3 lg:sticky lg:top-28">
+              <Image
+                src={product.warranty.card.src}
+                alt={product.warranty.card.alt}
+                width={product.warranty.card.width}
+                height={product.warranty.card.height}
+                sizes="(min-width: 1024px) 560px, 100vw"
+                className="h-auto w-full rounded-2xl"
+              />
+              <figcaption className="px-2 pb-1 pt-3 text-sm text-[#6e6e73]">
+                The DORIS warranty and guarantee card supplied with the tank.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+      )}
 
       <section aria-labelledby="faq-heading" className="geo031-section geo031-section-alt">
         <div className="geo031-shell grid gap-10 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">

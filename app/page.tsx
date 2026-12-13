@@ -1,11 +1,14 @@
 import type { Metadata } from 'next'
 import './geo030.css'
+import './products/products.css'
 
 import HomePage from './home-page-client'
 import { getGoogleReviewsConfig } from '@/lib/google-reviews-server'
+import { getHomeJsonLd, jsonLdScript } from '@/lib/product-structured-data'
 
 export const metadata: Metadata = {
-  description: 'DORIS water storage tanks. Explore the DORIS range, including Easy Clean, overhead water tanks and septic tanks.',
+  description:
+    'DORIS makes 2 to 5-layer polyethylene water tanks from 500 L to 5,000 L and septic tanks in Manjeri, Kerala. Explore Easy Clean, Cool Tank, overhead and septic tanks.',
   alternates: { canonical: '/' },
 }
 
@@ -17,5 +20,11 @@ export default async function Page({
   const sampleReviews = localSample || previewSample
     ? (await import('@/lib/local-review-sample')).localReviewSample
     : undefined
-  return <HomePage reviewsConfig={getGoogleReviewsConfig()} sampleReviews={sampleReviews} />
+  const reviewsConfig = getGoogleReviewsConfig()
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(getHomeJsonLd(reviewsConfig.reviewsUrl))} />
+      <HomePage reviewsConfig={reviewsConfig} sampleReviews={sampleReviews} />
+    </>
+  )
 }

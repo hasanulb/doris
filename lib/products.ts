@@ -26,6 +26,13 @@ export type Product = {
   bestFor: string[]
   hoppyTip: { pose: HoppyPose; title: string; text: string }
   faqs?: ProductFaq[]
+  /** Also known as, e.g. the name used on posters. Used in copy and structured data. */
+  alternateName?: string
+  warranty?: {
+    summary: string
+    sections: Array<{ title: string; text: string }>
+    card: { src: string; alt: string; width: number; height: number }
+  }
   feature?: {
     title: string
     description: string
@@ -286,7 +293,7 @@ export const products: Product[] = [
     shortDescription:
       'Five-layer water tank with a curved base and a dedicated bottom drain for routine flushing.',
     description:
-      'The DORIS Easy Clean combines five-layer construction with a curved base and a dedicated bottom drain. The two light-blocking layers are designed to limit sunlight entering the tank, while the curved base guides settled sediment toward the drain for routine flushing.',
+      'The DORIS Easy Clean combines five-layer construction with a curved base and a dedicated bottom drain. The two light-blocking layers are designed to limit sunlight entering the tank, while the curved base guides settled sediment toward the drain for routine flushing. It is supplied with a dedicated support stand and carries a 10-year limited warranty on the tank body.',
     pageMetadata: {
       title: 'DORIS Easy Clean 5-Layer Water Tank | 1,000 L',
       description:
@@ -297,12 +304,23 @@ export const products: Product[] = [
       'Areas where sand or sediment collects in stored water',
       'Owners who want routine flushing through a dedicated bottom drain',
     ],
+    alternateName: 'DORIS Self Clean 5 Layer Water Tank',
     hoppyTip: {
       pose: 'hoppy-with-hose',
       title: 'Flush little and often',
       text: 'Open the bottom drain during routine maintenance so loose sediment flows out before it builds up.',
     },
     faqs: [
+      {
+        question: 'Does the Easy Clean tank come with a stand?',
+        answer:
+          'Yes. The Easy Clean, also sold as the DORIS Self Clean tank, is supplied with a dedicated support stand. Inspect the stand regularly for rust, and repaint it with an anti-corrosion paint at least once every three years.',
+      },
+      {
+        question: 'What does the Easy Clean warranty cover?',
+        answer:
+          'The tank body has a 10-year limited warranty against manufacturing defects from the date of purchase, subject to the terms on the warranty card. Damage from stand failure, misuse, accidental impact, chemicals, fire, unauthorised modifications, natural disasters or lack of maintenance is not covered.',
+      },
       {
         question: 'How does the Easy Clean bottom drain work?',
         answer:
@@ -337,10 +355,47 @@ export const products: Product[] = [
     },
     brochureSource,
     heroImage: '/products/doris-easy-clean-5-layer.webp',
-    heroImageAlt: 'White DORIS Easy Clean 5 Layer tank with a curved base and bottom drain, shown on a steel stand',
+    heroImageAlt: 'White DORIS Easy Clean 5 Layer tank with a curved base and bottom drain, on its support stand',
     heroImageDimensions: { width: 1086, height: 1448 },
     capacities: [1000],
-    merits: [],
+    merits: [
+      'Curved base and dedicated bottom drain for routine sediment flushing.',
+      'Two light-blocking layers within a five-layer wall.',
+      'Supplied with a dedicated support stand.',
+      '10-year limited warranty on the tank body against manufacturing defects.',
+    ],
+    warranty: {
+      summary:
+        'The DORIS Easy Clean (Self Clean) LLDPE water tank is covered by a limited warranty for 10 years from the date of purchase against manufacturing defects in the tank body, subject to the terms on the warranty card.',
+      sections: [
+        {
+          title: 'Stand care',
+          text: 'Inspect the support stand regularly for rust or damage and treat any rust promptly. Repaint it with a suitable anti-corrosion paint at least once every three years, and keep it on a firm, level surface.',
+        },
+        {
+          title: 'Use and maintenance',
+          text: 'Use the tank only for water storage and keep the lid closed. Clean and inspect it periodically, connect plumbing without excessive force, and do not drill or modify the tank without authorisation.',
+        },
+        {
+          title: 'Not covered',
+          text: 'Damage caused by improper use, stand failure, misuse, accidental impact, chemicals, fire, unauthorised modifications, natural disasters or lack of maintenance.',
+        },
+        {
+          title: 'Making a claim',
+          text: 'Contact an authorised DORIS dealer or DORIS customer support with the original purchase invoice, the warranty card, the product details and clear photos of the issue. DORIS may inspect the tank before approving a claim.',
+        },
+        {
+          title: 'Good to know',
+          text: 'The Easy Clean design reduces cleaning effort but does not replace periodic inspection and maintenance. The warranty depends on following the recommended use and maintenance.',
+        },
+      ],
+      card: {
+        src: '/products/doris-self-clean-warranty-card.webp',
+        alt: 'DORIS Self Clean LLDPE water tank 10-year warranty and guarantee card, front and back',
+        width: 1200,
+        height: 890,
+      },
+    },
     specs: [
       {
         type: 'ordered',
