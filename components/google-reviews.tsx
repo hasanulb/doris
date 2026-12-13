@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { ChevronLeft, ChevronRight, Star } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Star, UserRound } from 'lucide-react'
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 
 import type { GoogleReview, GoogleReviews, GoogleReviewsConfig, ReviewMode } from '@/lib/google-reviews'
@@ -69,13 +69,15 @@ function Attribution({ data }: { data: GoogleReviews }) {
   )
 }
 
-export function GoogleRating({ data, reviewsUrl, light = false }: {
+export function GoogleRating({ data, reviewsUrl, light = false, showLink = true, centered = false }: {
   data: GoogleReviews | null
   reviewsUrl: string
   light?: boolean
+  showLink?: boolean
+  centered?: boolean
 }) {
   return (
-    <div className={`flex min-h-7 flex-wrap items-center gap-x-3 gap-y-1 text-sm ${light ? 'text-white' : 'text-secondary'}`}>
+    <div className={`flex min-h-7 flex-wrap items-center gap-x-3 gap-y-1 text-sm ${centered ? 'justify-center' : ''} ${light ? 'text-white' : 'text-secondary'}`}>
       {data && (
         <>
           <Attribution data={data} />
@@ -85,7 +87,7 @@ export function GoogleRating({ data, reviewsUrl, light = false }: {
           <span>({data.count.toLocaleString('en-IN')} reviews)</span>
         </>
       )}
-      <a href={reviewsUrl} className={linkStyle} rel="noreferrer">View our Google reviews</a>
+      {showLink && <a href={reviewsUrl} className={linkStyle} rel="noreferrer">View our Google reviews</a>}
     </div>
   )
 }
@@ -123,24 +125,30 @@ function ReviewCard({ review }: { review: GoogleReview }) {
   const text = review.text ?? ''
   const long = text.length > 240
   return (
-    <article className="box-border w-full shrink-0 snap-start rounded-2xl border border-primary/15 bg-white p-5 text-secondary md:w-[calc((100%_-_1rem)/2)] lg:w-[calc((100%_-_2rem)/3)]">
+    <article className="relative box-border flex w-full shrink-0 snap-start flex-col rounded-xl border border-primary/15 bg-white p-5 text-secondary md:w-[calc((100%_-_1rem)/2)] lg:w-[calc((100%_-_2rem)/3)]">
       <div className="flex items-center gap-3">
-        {review.author.avatar && (
+        {review.author.avatar ? (
           <Image src={review.author.avatar} alt="" width={36} height={36} unoptimized
             referrerPolicy="no-referrer" className="size-9 shrink-0 rounded-full" />
+        ) : (
+          <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-secondary/10">
+            <UserRound className="size-4" />
+          </span>
         )}
-        <p className="break-words font-semibold [overflow-wrap:anywhere]">
-          {review.author.profile ?
-            <a href={review.author.profile} className={linkStyle} rel="noreferrer">{review.author.name}</a> :
-            review.author.name}
-        </p>
+        <div className="min-w-0">
+          <p className="font-semibold [overflow-wrap:anywhere]">
+            {review.author.profile ?
+              <a href={review.author.profile} className={linkStyle} rel="noreferrer">{review.author.name}</a> :
+              review.author.name}
+          </p>
+          {review.date && <time dateTime={review.date} className="text-sm text-gray-600">
+            {new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'Asia/Kolkata' }).format(new Date(review.date))}
+          </time>}
+        </div>
       </div>
-      <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+      <div className="mt-4 flex items-center gap-2 text-sm">
         <Stars rating={review.rating} />
-        <span>{review.rating} out of 5</span>
-        {review.date && <time dateTime={review.date} className="text-gray-600">
-          {new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'Asia/Kolkata' }).format(new Date(review.date))}
-        </time>}
+        <span className="sr-only">{review.rating} out of 5</span>
       </div>
       {text && (
         <div className="mt-3">
@@ -158,7 +166,7 @@ function ReviewCard({ review }: { review: GoogleReview }) {
           </button>}
         </div>
       )}
-      <a href={review.source} rel="noreferrer" className={`mt-4 inline-block text-sm ${linkStyle}`}>
+      <a href={review.source} rel="noreferrer" className={`mt-auto self-start pt-4 text-sm ${linkStyle}`}>
         Read on Google Maps<span className="sr-only">, review by {review.author.name}</span>
       </a>
     </article>
@@ -202,17 +210,20 @@ export function GoogleReviewSection({ data, config, children }: {
   }
 
   return (
-    <section className="bg-[#f5f8f8] py-14 lg:py-20" aria-labelledby="google-reviews-heading">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <h2 id="google-reviews-heading" className="text-3xl font-bold text-secondary lg:text-4xl">
+    <section className="px-4 py-12 sm:px-6 lg:py-16" aria-labelledby="google-reviews-heading">
+      <div className="mx-auto max-w-7xl rounded-2xl border border-secondary/15 bg-[#f5f8f8] px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+        <h2 id="google-reviews-heading" className="text-center text-3xl font-bold text-secondary lg:text-4xl">
           Trusted by our customers
         </h2>
-        <p className="mb-4 mt-3 text-gray-700">Discover what customers say about their experience with DORIS.</p>
-        <GoogleRating data={data} reviewsUrl={config.reviewsUrl} />
-        {children}
+        <p className="mb-4 mt-3 text-center text-gray-700">Discover what customers say about their experience with DORIS.</p>
+        {data && <GoogleRating data={data} reviewsUrl={config.reviewsUrl} showLink={false} centered />}
+        {children && <div className="mt-3 text-center">{children}</div>}
         {!!data?.reviews.length && (
           <>
-            <div className="mb-3 mt-5 flex flex-wrap items-center justify-between gap-3">
+            <div id={rowId} ref={row} className="mt-6 flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto pb-2">
+              {data.reviews.map((review, index) => <ReviewCard key={`${review.source}:${index}`} review={review} />)}
+            </div>
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
               <p className="text-sm text-gray-600">Shown in Google’s relevance order.</p>
               {(position.previous || position.next) && (
                 <div className="flex gap-2">
@@ -229,21 +240,18 @@ export function GoogleReviewSection({ data, config, children }: {
                 </div>
               )}
             </div>
-            <div id={rowId} ref={row} className="flex snap-x snap-mandatory items-start gap-4 overflow-x-auto pb-2">
-              {data.reviews.map((review, index) => <ReviewCard key={`${review.source}:${index}`} review={review} />)}
-            </div>
             <a href="https://support.google.com/contributionpolicy/answer/7400114" rel="noreferrer"
-              className={`mt-3 inline-block text-sm text-secondary ${linkStyle}`}>
+              className={`mx-auto mt-3 block w-fit text-sm text-secondary ${linkStyle}`}>
               Google Maps review policy
             </a>
           </>
         )}
-        <div className="mt-5 flex flex-wrap gap-3">
-          <a href={config.reviewsUrl} rel="noreferrer" className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-secondary">
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <a href={config.reviewsUrl} rel="noreferrer" className="rounded-lg bg-secondary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary">
             Read all Google reviews
           </a>
           {config.writeUrl && (
-            <a href={config.writeUrl} rel="noreferrer" className="rounded-full border border-secondary/20 bg-white px-5 py-2.5 text-sm font-semibold text-secondary hover:border-primary">
+            <a href={config.writeUrl} rel="noreferrer" className="rounded-lg border border-secondary/30 bg-transparent px-5 py-2.5 text-sm font-semibold text-secondary hover:border-primary">
               Share your experience
             </a>
           )}
