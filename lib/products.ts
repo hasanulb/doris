@@ -484,7 +484,7 @@ export const products: Product[] = [
     pageMetadata: {
       title: 'DORIS UG Series Underground Septic Tank | 3-Chamber',
       description:
-        'Single-moulded, three-chamber polyethylene septic tank from DORIS, Kerala. Salt-resistant for saline areas. Compare dimensions and manhole sizes for UGS 1 to UGS 5.',
+        'Single-moulded, three-chamber polyethylene septic tank from DORIS, Kerala. Salt-resistant for saline areas. Compare dimensions and manhole sizes for UGS 1 to UGS 4.',
     },
     highlights: ['3 chambers', 'Single moulding', 'Salt-resistant'],
     bestFor: [
@@ -526,7 +526,6 @@ export const products: Product[] = [
             ['UGS 2', 2500, 900, 1030, '400 × 2'],
             ['UGS 3', 2400, 1000, 1200, '400 × 2'],
             ['UGS 4', 2500, 1250, 1500, '600 × 2'],
-            ['UGS 5', 2600, 1350, 1600, '600 × 2'],
           ],
         },
       },
