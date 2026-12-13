@@ -13,8 +13,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.dorisglobal.com'),
   title: 'DORIS | Water Storage Tanks',
   description:
-    'DORIS water storage tanks. An ISO 9001:2015 company with a 10-year guarantee and DORIS Pure anti-microbial range.',
-  generator: 'v0.app',
+    'DORIS makes multi-layer polyethylene water tanks and septic tanks in Manjeri, Kerala. Compare sizes, wall layers, dimensions and material details.',
   icons: {
     icon: [
       {
@@ -26,8 +25,8 @@ export const metadata: Metadata = {
         media: '(prefers-color-scheme: dark)',
       },
       {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
+        url: '/favicon.ico',
+        sizes: 'any',
       },
     ],
     apple: '/apple-icon.png',

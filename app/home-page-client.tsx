@@ -6,6 +6,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { HoppyTip } from '@/components/hoppy-tip'
+import { ProductCard } from '@/components/product-card'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 import { GoogleRating, GoogleReviewSection, LoadGoogleReviews, useGoogleReviews } from '@/components/google-reviews'
@@ -15,6 +16,9 @@ import { products, type Product } from '@/lib/products'
 const tankRangeProducts = [
   'overhead-water-tank',
   'easy-clean-tank',
+  'cool-tank',
+  'four-layer-foam-tank',
+  'capsule-tank',
   'septic-tank-ug-series',
 ]
   .map((slug) => products.find((product) => product.slug === slug))
@@ -23,43 +27,43 @@ const tankRangeProducts = [
 const galleryImages = [
   {
     src: '/gallery/WhatsApp Image 2026-08-27 at 15.26.08.jpeg',
-    alt: 'DORIS gallery image 1',
+    alt: 'DORIS Pure white water tank with a family on a lawn, Malayalam campaign poster listing food-grade LLDPE and UV resistance',
   },
   {
     src: '/gallery/WhatsApp Image 2026-08-27 at 15.26.31.jpeg',
-    alt: 'DORIS gallery image 2',
+    alt: 'Blue, white and black DORIS water tanks in water, Malayalam campaign poster',
   },
   {
     src: '/gallery/WhatsApp Image 2026-08-27 at 15.28.06.jpeg',
-    alt: 'DORIS gallery image 3',
+    alt: 'Blue DORIS water tank beside a crescent moon made of water, Eid Mubarak greeting',
   },
   {
     src: '/gallery/WhatsApp Image 2026-08-27 at 15.29.42.jpeg',
-    alt: 'DORIS gallery image 4',
+    alt: 'White DORIS Pure water tank on a rooftop stand with the Indian flag, Republic Day greeting',
   },
   {
     src: '/gallery/WhatsApp Image 2026-08-27 at 15.29.44.jpeg',
-    alt: 'DORIS gallery image 5',
+    alt: 'White DORIS water tank on a stone platform beside a pot of pongal, Pongal greeting',
   },
   {
     src: '/gallery/WhatsApp Image 2026-08-27 at 15.29.45.jpeg',
-    alt: 'DORIS gallery image 6',
+    alt: 'White DORIS Pure water tank under New Year fireworks, Happy New Year greeting',
   },
   {
     src: '/gallery/WhatsApp Image 2026-08-27 at 15.30.26.jpeg',
-    alt: 'DORIS gallery image 7',
+    alt: 'White DORIS water tank with bunny ears and flowers, Easter greeting',
   },
   {
     src: '/gallery/WhatsApp Image 2026-08-27 at 15.31.42.jpeg',
-    alt: 'DORIS gallery image 8',
+    alt: 'Silhouette of a mother and child on a DORIS tank, Malayalam Mother’s Day greeting',
   },
   {
     src: '/gallery/WhatsApp Image 2026-08-27 at 15.32.13.jpeg',
-    alt: 'DORIS gallery image 9',
+    alt: 'Family silhouette seen inside an open DORIS tank, International Day of Families greeting',
   },
   {
     src: '/gallery/WhatsApp Image 2026-08-27 at 15.32.45.jpeg',
-    alt: 'DORIS gallery image 10',
+    alt: 'White DORIS Cool Tank with a no-smoking sign, Malayalam Anti Tobacco Day poster',
   },
 ]
 
@@ -104,6 +108,14 @@ export default function Home({ reviewsConfig, sampleReviews }: { reviewsConfig: 
             <div>
               <h1><span>DORIS</span> <span>Water Storage</span> <span>Tanks</span></h1>
               <p>Engineered for everyday life.</p>
+              <p className="geo030-hero-lead">
+                Multi-layer polyethylene water tanks and septic tanks, moulded in Manjeri, Kerala from food-contact grade LLDPE.
+              </p>
+              <dl className="geo030-proof">
+                <div><dt>Wall layers</dt><dd>2 to 5</dd></div>
+                <div><dt>Water tanks</dt><dd>500 L to 5,000 L</dd></div>
+                <div><dt>Septic tanks</dt><dd>15 to 80 flushes</dd></div>
+              </dl>
               <div className="geo030-actions">
                 <a className="geo030-button" href="#products">
                   Explore products <ArrowRight aria-hidden="true" size={18} />
@@ -122,86 +134,80 @@ export default function Home({ reviewsConfig, sampleReviews }: { reviewsConfig: 
         </section>
 
       {/* Features Section */}
-	      <section id="features" className="py-20 bg-white">
-	        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-	          <div className="text-center mb-16">
-	            <h2 className="text-4xl lg:text-5xl font-bold text-secondary mb-4">Why Choose Us?</h2>
-	          </div>
-	          
-	          <div className="grid lg:grid-cols-3 gap-4 lg:gap-6">
-	            {[
-	              {
-	                pose: 'hoppy-pointing',
-	                title: 'Manufacturing and quality',
-	                description: 'Learn about the DORIS tank range and the specifications for each model.'
-	              },
-	              {
-	                pose: 'hoppy-measuring',
-	                title: 'Materials and construction',
-	                description: 'Compare the layer configurations and construction details listed for each tank.'
-	              },
-	              {
-	                pose: 'hoppy-thumbs-up',
-	                title: '10-Year Guarantee',
-	                description: 'Confidence-backed durability'
-	              }
-	            ].map((feature) => (
-              <div 
-                key={feature.title}
-                className="feature-item"
-              >
+      <section id="features" className="geo030-why scroll-mt-24" aria-labelledby="features-heading">
+        <div className="geo030-shell">
+          <div className="geo030-section-intro">
+            <p className="geo030-eyebrow">Why DORIS</p>
+            <h2 id="features-heading">Engineered layer by layer.</h2>
+            <p>Every DORIS tank is specified in detail, so you can compare construction, size and material before you buy.</p>
+          </div>
+          <div className="geo030-why-grid">
+            {[
+              {
+                pose: 'hoppy-measuring',
+                title: 'Multi-layer walls',
+                description: 'Choose 2, 3, 4 or 5 layers. Each product page explains what every layer does, from the UV-stabilised outside to the inner layer.',
+                href: '/products#compare',
+                link: 'Compare layers',
+              },
+              {
+                pose: 'hoppy-pointing',
+                title: 'Food-contact grade resin',
+                description: 'Tanks are moulded from OPaLene LLDPE T3804. Its supplier states the grade meets IS 10146:1982 for contact with drinking water.',
+                href: '/products#material',
+                link: 'See the material',
+              },
+              {
+                pose: 'hoppy-with-hose',
+                title: 'Published dimensions',
+                description: 'Sizes list diameter and height, or length and width, so you can check the fit on your roof or site before you order.',
+                href: '/products/overhead-water-tank',
+                link: 'View dimensions',
+              },
+              {
+                pose: 'hoppy-thumbs-up',
+                title: '10-year guarantee',
+                description: 'DORIS tanks come with a 10-year guarantee. Ask DORIS for the terms that apply to the tank you choose.',
+                href: '#contact',
+                link: 'Ask about the guarantee',
+              },
+            ].map((feature) => (
+              <a key={feature.title} href={feature.href} className="feature-item group">
                 <div className="geo030-feature-art">
                   <Image src={`/geo-030/${feature.pose}.webp`} alt="" fill sizes="96px" />
                 </div>
                 <div>
                   <h3 className="mb-1.5 text-lg font-semibold text-secondary">{feature.title}</h3>
                   <p className="text-sm leading-relaxed text-gray-600">{feature.description}</p>
+                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#00584e]">
+                    {feature.link} <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+                  </span>
                 </div>
-              </div>
+              </a>
             ))}
           </div>
         </div>
       </section>
 
       {/* Products Section */}
-	      <section id="products" className="py-20 bg-gradient-to-b from-background to-white">
-	        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-	          <div className="text-center mb-16">
-	            <h2 className="text-4xl lg:text-5xl font-bold text-secondary mb-4">Our Tank Range</h2>
-	          </div>
-	          
-	          <div className="grid md:grid-cols-3 gap-8">
-	            {tankRangeProducts.map((product) => (
-	              <div 
-	                key={product.slug}
-	                className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-3 product-card"
-	              >
-                <div className="relative h-64 overflow-hidden bg-[#f5f8f8] p-4">
-                  <div className="relative h-full">
-                    <Image
-                      src={product.heroImage}
-                      alt={product.name}
-                      fill
-                      loading="eager"
-                      className="object-contain group-hover:scale-105 transition-transform duration-300"
-                    />
-                  </div>
-                </div>
-	                <div className="p-6">
-	                  <h3 className="text-2xl font-bold text-secondary mb-2">{product.name}</h3>
-	                  <p className="text-gray-600 mb-6 leading-relaxed">{product.shortDescription}</p>
-	                  <a
-	                    href={`/products/${product.slug}`}
-	                    className="block w-full text-center py-2 bg-primary text-white rounded-lg hover:bg-secondary transition-colors font-medium"
-	                  >
-	                    View Specs
-	                  </a>
-	                </div>
-	              </div>
-	            ))}
-	          </div>
-	        </div>
-	      </section>
+      <section id="products" className="geo031-products geo030-range scroll-mt-24" aria-labelledby="products-heading">
+        <div className="geo030-shell">
+          <div className="geo030-section-intro geo030-section-intro-row">
+            <div>
+              <p className="geo030-eyebrow">Our tank range</p>
+              <h2 id="products-heading">A tank for every roof and site.</h2>
+            </div>
+            <Link href="/products#compare" className="geo030-button geo030-button-secondary">
+              Compare all {products.length} tanks <ArrowRight aria-hidden="true" size={18} />
+            </Link>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {tankRangeProducts.map((product) => (
+              <ProductCard key={product.slug} product={product} />
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Gallery Section */}
       <section className="geo030-innovation" aria-labelledby="geo030-easy-clean">
@@ -279,41 +285,47 @@ export default function Home({ reviewsConfig, sampleReviews }: { reviewsConfig: 
       </section>
 
       {/* About Section */}
-	      <section id="about" className="py-20 bg-white">
-	        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-		          <div className="grid lg:grid-cols-2 gap-12 items-center">
-		            <div>
-		              <Image
-		                src="/aboutus.jpg"
-		                alt="DORIS facility"
-		                width={1080}
-		                height={1920}
-		                loading="eager"
-		                className="rounded-3xl shadow-xl w-full h-[400px] object-cover object-center"
-		              />
-		            </div>
-	            <div className="space-y-6">
-	              <div className="geo030-about-heading">
-                <h2 className="text-4xl lg:text-5xl font-bold text-secondary">About Us</h2>
-                <div className="geo030-section-mascot">
-                  <Image src="/geo-030/hoppy-seated.webp" alt="" fill sizes="88px" />
-                </div>
+      <section id="about" className="geo030-about scroll-mt-24" aria-labelledby="about-heading">
+        <div className="geo030-shell grid items-center gap-12 lg:grid-cols-2">
+          <Image
+            src="/aboutus.jpg"
+            alt="DORIS factory building with DORIS signage"
+            width={1080}
+            height={1920}
+            loading="lazy"
+            className="h-[420px] w-full rounded-3xl object-cover object-center shadow-xl"
+          />
+          <div>
+            <div className="geo030-about-heading">
+              <div>
+                <p className="geo030-eyebrow">About DORIS</p>
+                <h2 id="about-heading" className="geo030-about-title">Water storage, made in Kerala.</h2>
               </div>
-	              <p className="text-lg text-gray-600 leading-relaxed">
-				  Doris is a rapidly growing commercial enterprise and a trusted global supplier of high-quality polymer water tanks. With a strong presence in India and expanding reach worldwide, we are committed to delivering reliable, safe, and innovative water storage solutions for residential, commercial, and industrial needs.
-
-At Doris, quality and safety are at the core of everything we do. Our polymer water tanks are manufactured using premium-grade, FDA-approved materials, ensuring the highest standards of hygiene and durability. We take extra care to use non-toxic, cancer-free materials, making our tanks one of the healthiest and safest choices for water storage in the market.
-
-Driven by innovation and customer satisfaction, we continuously improve our products to meet global standards. Our mission is to provide long-lasting, eco-friendly, and health-conscious water storage solutions that customers can trust.
-
-As we continue to grow, Doris remains dedicated to maintaining its reputation as a leading brand in polymer water tanks, known for quality, safety, and reliability across India and international markets.
-	              </p>
-	          
-	              
-	            </div>
-	          </div>
-	        </div>
-	      </section>
+              <div className="geo030-section-mascot">
+                <Image src="/geo-030/hoppy-seated.webp" alt="" fill sizes="88px" />
+              </div>
+            </div>
+            <p className="mt-5 text-lg leading-relaxed text-gray-600">
+              DORIS manufactures polymer water tanks and septic tanks at its factory in Manjeri, Malappuram, Kerala. The range
+              covers overhead water tanks with two to five wall layers, insulated and capsule tanks, and single-moulded septic
+              tanks for homes, businesses and industry.
+            </p>
+            <dl className="geo030-facts">
+              <div><dt>Factory</dt><dd>Manjeri, Malappuram, Kerala, India</dd></div>
+              <div><dt>Products</dt><dd>Water tanks from 500 L to 5,000 L and septic tanks from 15 to 80 flushes</dd></div>
+              <div><dt>Material</dt><dd>OPaLene LLDPE T3804, a food-contact grade polyethylene</dd></div>
+              <div>
+                <dt>Contact</dt>
+                <dd>
+                  <a href="tel:+919562845000" className="underline-offset-4 hover:underline">+91 95628 45000</a>
+                  {' · '}
+                  <a href="mailto:info@dorisglobal.com" className="underline-offset-4 hover:underline">info@dorisglobal.com</a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
 
       {/* CTA Section */}
       <section id="contact" className="py-20 bg-gradient-to-r from-primary to-secondary text-white">
