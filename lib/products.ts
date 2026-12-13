@@ -4,13 +4,28 @@ export type ProductSpecTable = {
   rows: Array<(string | number)[]>
 }
 
+export type HoppyPose = 'hoppy-measuring' | 'hoppy-pointing' | 'hoppy-thumbs-up' | 'hoppy-with-hose' | 'hoppy-seated'
+
+export type ProductFaq = { question: string; answer: string }
+
+export type ProductCategory = 'water-tank' | 'septic-tank'
+
 export type Product = {
   slug: string
   name: string
+  category: ProductCategory
+  /** Plain product type, used in eyebrows, comparison tables and structured data. */
+  typeLabel: string
+  layers?: number
+  colour?: string
   shortDescription: string
-  description?: string
-  pageMetadata?: { title: string; description: string }
+  /** Answer-first summary: what it is, who makes it, sizes and the main construction facts. */
+  description: string
+  pageMetadata: { title: string; description: string }
   highlights?: string[]
+  bestFor: string[]
+  hoppyTip: { pose: HoppyPose; title: string; text: string }
+  faqs?: ProductFaq[]
   feature?: {
     title: string
     description: string
@@ -19,52 +34,63 @@ export type Product = {
   }
   brochureSource: string
   heroImage: string
+  heroImageAlt: string
   heroImageCaption?: string
+  heroImageDimensions: { width: number; height: number }
+  capacities?: number[]
+  variants?: string[]
   optionTitle?: string
   optionDescription?: string
   merits: string[]
   specs: Array<
     | { type: 'bullets'; title: string; items: string[] }
-    | { type: 'ordered'; title: string; items: Array<{ name: string; purpose: string }> }
+    | { type: 'ordered'; title: string; note?: string; items: Array<{ name: string; purpose: string }> }
     | { type: 'table'; table: ProductSpecTable }
   >
-} & (
-  | {
-      heroImageDimensions: { width: number; height: number }
-      capacities?: number[]
-      variants?: string[]
-    }
-  | {
-      heroImageDimensions?: undefined
-      capacities?: never
-      variants?: never
-    }
-)
+}
 
 const brochureSource = 'DORIS_Broucher-1.pdf (extracted text)'
 const fourLayerTankImage = '/products/DORIS 4 layer.png'
+
+const standardCapacities = [500, 750, 1000, 1500, 2000, 3000, 5000]
 
 export const products: Product[] = [
   {
     slug: 'overhead-water-tank',
     name: 'Doris Premium 3 Layer - White',
+    category: 'water-tank',
+    typeLabel: 'Overhead water tank',
+    layers: 3,
+    colour: 'White',
     shortDescription:
-      'Healthy, hygienic water tanks with dimension options from 500L to 5000L (plus capsule variants).',
+      'White three-layer overhead water tank in seven capacities from 500 L to 5,000 L, with published diameter and height for every size.',
+    description:
+      'The DORIS Premium 3 Layer is a white, three-layer overhead water tank made by DORIS in Manjeri, Kerala. It comes in seven capacities from 500 L (820 mm diameter, 850 mm high) to 5,000 L (1,850 mm diameter, 2,000 mm high). The tank is moulded from virgin LLDPE and has a UV-stabilised outer layer for rooftop installation.',
+    pageMetadata: {
+      title: 'DORIS Premium 3 Layer White Water Tank | 500 L to 5,000 L',
+      description:
+        'White three-layer overhead water tank from DORIS, Kerala. Compare diameter and height for all seven capacities from 500 L to 5,000 L, plus the LLDPE material details.',
+    },
+    highlights: ['3 layers', '500 L to 5,000 L', 'White'],
+    bestFor: [
+      'Rooftop and overhead water storage for homes',
+      'Apartments and commercial buildings that need larger capacities',
+    ],
+    hoppyTip: {
+      pose: 'hoppy-measuring',
+      title: 'Measure before you order',
+      text: 'Check the diameter and height in the table against your roof or stand, and leave room above the tank to open the lid and connect the pipes.',
+    },
     brochureSource,
     heroImage: '/products/White_3_layer.jpg',
+    heroImageAlt: 'White DORIS Premium 3 Layer overhead water tank',
     heroImageDimensions: { width: 5000, height: 4000 },
-    capacities: [500, 750, 1000, 1500, 2000, 3000, 5000],
+    capacities: standardCapacities,
     merits: [
-      '100% pure, high-quality LLDPE material for durability and longevity.',
-      '100% virgin construction (heavy-duty, premium materials).',
-      'FDA approved.',
-      'Food grade LLDPE.',
-      'Anti-microbial protection.',
-      'Cancer free (free from cancer-causing chemicals).',
-      'Multi-layer protection for clean, fresh and safe water.',
-      'Hygienic design to prevent bacteria growth.',
-      'UV stabilised.',
-      "Plumber's choice.",
+      'Three-layer wall with a UV-stabilised outer layer for outdoor use.',
+      'Moulded from 100% virgin LLDPE.',
+      'Food-contact grade resin. See the material details below.',
+      'Seven capacities with published dimensions, so you can check the fit before ordering.',
     ],
     specs: [
       {
@@ -99,12 +125,34 @@ export const products: Product[] = [
   {
     slug: 'black-2-layer-tank',
     name: 'Doris Premium 2 Layer - Black',
+    category: 'water-tank',
+    typeLabel: 'Overhead water tank',
+    layers: 2,
+    colour: 'Black',
     shortDescription:
-      'Durable two-layer overhead water tank available in capacities from 500L to 5000L.',
+      'Black two-layer overhead water tank in seven capacities from 500 L to 5,000 L.',
+    description:
+      'The DORIS Premium 2 Layer Black is a two-layer overhead water tank made by DORIS in Manjeri, Kerala. It is available in seven capacities from 500 L to 5,000 L. The tank is moulded from virgin LLDPE, with a food-grade inner layer and a UV-stabilised exterior for everyday outdoor storage.',
+    pageMetadata: {
+      title: 'DORIS Premium 2 Layer Black Water Tank | 500 L to 5,000 L',
+      description:
+        'Black two-layer overhead water tank from DORIS, Kerala, in seven capacities from 500 L to 5,000 L. See the construction and the LLDPE material details.',
+    },
+    highlights: ['2 layers', '500 L to 5,000 L', 'Black'],
+    bestFor: [
+      'Everyday overhead water storage for homes',
+      'Buyers who prefer a black tank',
+    ],
+    hoppyTip: {
+      pose: 'hoppy-pointing',
+      title: '2 layers or 3?',
+      text: 'Both are UV-stabilised for outdoor use. The 3 Layer adds a third layer to the wall and lists exact dimensions for each size. Compare them in the product range.',
+    },
     brochureSource,
     heroImage: '/products/Black_2_layer.jpg',
+    heroImageAlt: 'Black DORIS Premium 2 Layer overhead water tank',
     heroImageDimensions: { width: 5000, height: 4000 },
-    capacities: [500, 750, 1000, 1500, 2000, 3000, 5000],
+    capacities: standardCapacities,
     merits: [
       'Two-layer construction for reliable everyday water storage.',
       'Made from high-quality virgin LLDPE material.',
@@ -123,12 +171,34 @@ export const products: Product[] = [
   {
     slug: 'blue-2-layer-tank',
     name: 'Doris Premium 2 Layer - Blue',
+    category: 'water-tank',
+    typeLabel: 'Overhead water tank',
+    layers: 2,
+    colour: 'Blue',
     shortDescription:
-      'Durable two-layer overhead water tank available in capacities from 500L to 5000L.',
+      'Blue two-layer overhead water tank in seven capacities from 500 L to 5,000 L.',
+    description:
+      'The DORIS Premium 2 Layer Blue is a two-layer overhead water tank made by DORIS in Manjeri, Kerala. It is available in seven capacities from 500 L to 5,000 L. The tank is moulded from virgin LLDPE, with a food-grade inner layer and a UV-stabilised exterior for everyday outdoor storage.',
+    pageMetadata: {
+      title: 'DORIS Premium 2 Layer Blue Water Tank | 500 L to 5,000 L',
+      description:
+        'Blue two-layer overhead water tank from DORIS, Kerala, in seven capacities from 500 L to 5,000 L. See the construction and the LLDPE material details.',
+    },
+    highlights: ['2 layers', '500 L to 5,000 L', 'Blue'],
+    bestFor: [
+      'Everyday overhead water storage for homes',
+      'Buyers who prefer a blue tank',
+    ],
+    hoppyTip: {
+      pose: 'hoppy-pointing',
+      title: '2 layers or 3?',
+      text: 'Both are UV-stabilised for outdoor use. The 3 Layer adds a third layer to the wall and lists exact dimensions for each size. Compare them in the product range.',
+    },
     brochureSource,
     heroImage: '/products/Blue_2_layer.jpg',
+    heroImageAlt: 'Blue DORIS Premium 2 Layer overhead water tank',
     heroImageDimensions: { width: 5000, height: 4000 },
-    capacities: [500, 750, 1000, 1500, 2000, 3000, 5000],
+    capacities: standardCapacities,
     merits: [
       'Two-layer construction for reliable everyday water storage.',
       'Made from high-quality virgin LLDPE material.',
@@ -147,26 +217,61 @@ export const products: Product[] = [
   {
     slug: 'cool-tank',
     name: 'Cool Tank',
+    category: 'water-tank',
+    typeLabel: 'Overhead water tank',
+    layers: 4,
+    colour: 'White',
     shortDescription:
-      'Heat-resistant multi-layer tank designed to keep water cool and refreshing in hot conditions.',
+      'Four-layer white water tank with a cooling layer and a black light-blocking layer, designed for hot climates.',
+    description:
+      'The DORIS Cool Tank is a white, four-layer overhead water tank designed for hot conditions. A dedicated cooling layer is designed to limit changes in water temperature. A black layer blocks light, which helps inhibit algae growth, and a UV-stabilised white outer layer faces the sun. DORIS makes it in Manjeri, Kerala.',
+    pageMetadata: {
+      title: 'DORIS Cool Tank | 4-Layer Water Tank for Hot Climates',
+      description:
+        'The DORIS Cool Tank is a white four-layer overhead water tank with a cooling layer, a black light-blocking layer and a UV-stabilised outer layer. See what each layer does.',
+    },
+    highlights: ['4 layers', 'Cooling layer', 'White'],
+    bestFor: [
+      'Rooftops in direct sun, where stored water heats up',
+      'Homes that want a tank that limits light and algae',
+    ],
+    hoppyTip: {
+      pose: 'hoppy-thumbs-up',
+      title: 'Keep the lid closed',
+      text: 'The layers block light only when the tank is sealed. Keep the lid closed and place the tank where you can still reach it for inspection.',
+    },
     brochureSource,
-    heroImage: fourLayerTankImage,
-    heroImageCaption: 'Reference photo of the DORIS 4 Layer 1000 L tank.',
+    heroImage: '/products/doris-cool-tank.webp',
+    heroImageAlt: 'White DORIS Cool Tank with green DORIS branding and the Cool Tank label',
+    heroImageDimensions: { width: 1402, height: 1122 },
     merits: [
-      'Advanced heat-resistant technology helps keep water cool in extreme temperatures.',
-      'Multi-layer insulation reduces temperature fluctuations.',
-      'Helps inhibit algae formation for cleaner water.',
-      'Designed for comfort and freshness all year round.',
+      'Cooling layer designed to limit changes in water temperature in hot conditions.',
+      'Black middle layer blocks light, which helps inhibit algae growth.',
+      'UV-stabilised outer layer made from 100% virgin material.',
+      'White inner layer makes it easier to see the water and inspect the tank.',
     ],
     specs: [
       {
-        type: 'bullets',
-        title: 'Layer Construction',
+        type: 'ordered',
+        title: 'What each of the four layers does',
+        note: 'From the inside out',
         items: [
-          'Anti-Bacterial White Layer (Protect From Bacteria & Clear Visibility of Water)',
-          'Transparent Cooling Layer (Maintain Water Temperature)',
-          'Black Layer (Protect From U.V. Radiation)',
-          '100% Virgin White UV Layer (Protect From Direct Sun Light)',
+          {
+            name: 'White inner layer',
+            purpose: 'Gives a light-coloured interior, so you can see the water clearly.',
+          },
+          {
+            name: 'Cooling layer',
+            purpose: 'A transparent layer designed to help maintain the water temperature.',
+          },
+          {
+            name: 'Black layer',
+            purpose: 'Blocks light and protects against UV radiation.',
+          },
+          {
+            name: 'Virgin white UV layer',
+            purpose: 'Outer layer that protects the tank from direct sunlight.',
+          },
         ],
       },
     ],
@@ -174,6 +279,10 @@ export const products: Product[] = [
   {
     slug: 'easy-clean-tank',
     name: 'DORIS Easy Clean 5-Layer Water Tank',
+    category: 'water-tank',
+    typeLabel: 'Overhead water tank',
+    layers: 5,
+    colour: 'White',
     shortDescription:
       'Five-layer water tank with a curved base and a dedicated bottom drain for routine flushing.',
     description:
@@ -184,6 +293,22 @@ export const products: Product[] = [
         'Explore the white DORIS Easy Clean 1,000 L water tank. See the purpose of each of its five layers, the 36 kg listed weight, and how the bottom drain supports routine flushing.',
     },
     highlights: ['1,000 L capacity', '36 kg listed weight', 'White'],
+    bestFor: [
+      'Areas where sand or sediment collects in stored water',
+      'Owners who want routine flushing through a dedicated bottom drain',
+    ],
+    hoppyTip: {
+      pose: 'hoppy-with-hose',
+      title: 'Flush little and often',
+      text: 'Open the bottom drain during routine maintenance so loose sediment flows out before it builds up.',
+    },
+    faqs: [
+      {
+        question: 'How does the Easy Clean bottom drain work?',
+        answer:
+          'Heavier particles such as sand settle to the bottom. The curved base guides them toward the drain at its lowest point, and water flowing out through the drain carries loose sediment with it.',
+      },
+    ],
     feature: {
       title: 'How Easy Clean works',
       description:
@@ -211,14 +336,16 @@ export const products: Product[] = [
       },
     },
     brochureSource,
-    heroImage: '/products/Doris SelfClean.png',
-    heroImageDimensions: { width: 860, height: 504 },
+    heroImage: '/products/doris-easy-clean-5-layer.webp',
+    heroImageAlt: 'White DORIS Easy Clean 5 Layer tank with a curved base and bottom drain, shown on a steel stand',
+    heroImageDimensions: { width: 1086, height: 1448 },
     capacities: [1000],
     merits: [],
     specs: [
       {
         type: 'ordered',
         title: 'What each of the five layers does',
+        note: 'From the outside in',
         items: [
           {
             name: 'UV-stabilized white polyethylene',
@@ -247,19 +374,39 @@ export const products: Product[] = [
   {
     slug: 'four-layer-foam-tank',
     name: 'Doris Premium 4 Layer Foam tank - White',
+    category: 'water-tank',
+    typeLabel: 'Insulated water tank',
+    layers: 4,
+    colour: 'White',
     shortDescription:
-      'Advanced 4-layer foam tank designed to support healthier living and long-lasting performance.',
+      'White four-layer water tank with 50 mm PUF insulation, in 1,000 L and 1,500 L capacities.',
     description:
-      'DORIS PUF insulated water tanks are engineered to handle extreme conditions. The thick 50 mm PUF insulation helps maintain water temperature by reducing heat transfer. These tanks can effectively withstand temperatures ranging from –40°C to +80°C, ensuring your water stays cooler in summer and protected from freezing in winter. This makes them one of the best water tank choices for both residential and commercial needs.',
+      'The DORIS Premium 4 Layer Foam tank is a white, insulated water tank with 50 mm of PUF (polyurethane foam) insulation that reduces heat transfer through the wall. DORIS lists an operating range of –40°C to +80°C, so stored water stays cooler in summer and is protected from freezing in winter. It is available in 1,000 L and 1,500 L.',
+    pageMetadata: {
+      title: 'DORIS 4 Layer Foam Insulated Water Tank | 50 mm PUF',
+      description:
+        'White DORIS water tank with 50 mm PUF insulation and a listed –40°C to +80°C operating range, in 1,000 L and 1,500 L. See the construction and material details.',
+    },
+    highlights: ['4 layers', '50 mm PUF insulation', '1,000 L and 1,500 L'],
+    bestFor: [
+      'Very hot rooftops where water heats up during the day',
+      'Locations that need protection from temperature extremes',
+    ],
+    hoppyTip: {
+      pose: 'hoppy-measuring',
+      title: 'Insulation adds thickness',
+      text: 'The 50 mm foam layer makes the wall thicker, so confirm the outside dimensions with DORIS before you plan the space.',
+    },
     brochureSource,
     heroImage: fourLayerTankImage,
+    heroImageAlt: 'White DORIS 4 Layer water tank',
     heroImageDimensions: { width: 860, height: 504 },
     capacities: [1000, 1500],
     merits: [
-      "Foam's antimicrobial properties help eliminate harmful bacteria and viruses.",
-      'Supports a strong immune system (as described in brochure).',
+      '50 mm PUF insulation reduces heat transfer through the tank wall.',
+      'Listed operating range of –40°C to +80°C.',
       'Corrosion-resistant materials for long-lasting performance.',
-      'Delivers pure, cool, and healthy water every day.',
+      'High-strength UV protection on the outer surface.',
     ],
     specs: [
       {
@@ -276,23 +423,39 @@ export const products: Product[] = [
   {
     slug: 'septic-tank',
     name: 'Doris Premium Heavy Duty Septic Tanks - D Series',
+    category: 'septic-tank',
+    typeLabel: 'Septic tank',
     shortDescription:
-      'Cost-effective septic tanks with durable design, uniform thickness, and elegant finish.',
+      'Heavy-duty septic tanks in three sizes, from 15–20 to 35–45 flushes, with uniform wall thickness and two 400 mm manholes.',
+    description:
+      'The DORIS D Series is a heavy-duty polyethylene septic tank made by DORIS in Manjeri, Kerala. It comes in three sizes rated by daily flushes: D3 (15–20 flushes, 2,150 mm long, 700 mm diameter), D2 (25–35 flushes) and D1 (35–45 flushes, 2,500 mm long, 850 mm diameter). Every model has two 400 mm manholes.',
+    pageMetadata: {
+      title: 'DORIS D Series Heavy Duty Septic Tank | 15 to 45 Flushes',
+      description:
+        'DORIS D Series polyethylene septic tanks in three sizes, from 15–20 to 35–45 flushes. Compare length, diameter and manhole sizes for each model.',
+    },
+    highlights: ['3 sizes', '15 to 45 flushes', '2 manholes'],
+    bestFor: [
+      'Homes and buildings without a sewer connection',
+      'Sites that need a compact cylindrical tank with two manholes',
+    ],
+    hoppyTip: {
+      pose: 'hoppy-pointing',
+      title: 'Size it by flushes',
+      text: 'Count the toilet flushes your building uses in a day and pick the model whose range covers it. If you are between sizes, ask DORIS before you order.',
+    },
     brochureSource,
     heroImage: '/products/Septic_D_Series.jpg',
+    heroImageAlt: 'DORIS D Series heavy-duty septic tank',
     heroImageDimensions: { width: 6000, height: 4000 },
-    variants: [
-      '15–20 flushes (D3)',
-      '25–35 flushes (D2)',
-      '35–45 flushes (D1)',
-    ],
+    variants: ['15–20 flushes (D3)', '25–35 flushes (D2)', '35–45 flushes (D1)'],
     optionTitle: 'Available models',
     optionDescription: 'Available in the following flush capacities',
     merits: [
-      'Cost-effective solution.',
-      'Remarkable durability.',
-      'Uniform thickness.',
-      'Elegant design.',
+      'Cost-effective alternative for septic installations.',
+      'Heavy-duty, durable construction.',
+      'Uniform wall thickness.',
+      'Two 400 mm manholes on every model.',
     ],
     specs: [
       {
@@ -312,12 +475,30 @@ export const products: Product[] = [
   {
     slug: 'septic-tank-ug-series',
     name: 'Doris Premium Septic Tank - UG Series',
+    category: 'septic-tank',
+    typeLabel: 'Underground septic tank',
     shortDescription:
       'Single-moulded polyethylene septic tank with a three-chamber design for reliable underground waste processing.',
     description:
       'As the name suggests, DORIS Polyethylene Septic Tanks are made of polyethylene in a single moulding. The unique size and 3 chamber design of DORIS Polyethylene Septic Tanks play a very important role in processing waste. There are two manholes provided for convenience. The high wall thickness withstands the load and pressure of the earth to a great extent. Being lightweight, it is very easy to transport and install. These septic tanks are made from salt-resistant, non-degradable plastic. Hence, they are more suitable in saline areas. All that has to be done when fitting the tank is to connect the drain line to the inlet and the outlet to the soak pit. Cover the manholes with the lids provided and the tank is ready to use.',
+    pageMetadata: {
+      title: 'DORIS UG Series Underground Septic Tank | 3-Chamber',
+      description:
+        'Single-moulded, three-chamber polyethylene septic tank from DORIS, Kerala. Salt-resistant for saline areas. Compare dimensions and manhole sizes for UGS 1 to UGS 5.',
+    },
+    highlights: ['3 chambers', 'Single moulding', 'Salt-resistant'],
+    bestFor: [
+      'Underground installation at homes and buildings without a sewer connection',
+      'Coastal and saline areas',
+    ],
+    hoppyTip: {
+      pose: 'hoppy-pointing',
+      title: 'Installation in two connections',
+      text: 'Connect the drain line to the inlet and the outlet to the soak pit, then cover both manholes with the lids provided.',
+    },
     brochureSource,
     heroImage: '/products/Septc tank UGS.png',
+    heroImageAlt: 'DORIS UG Series three-chamber underground septic tank',
     heroImageDimensions: { width: 382, height: 224 },
     variants: [
       '25–30 flushes (UGS 1)',
@@ -339,13 +520,7 @@ export const products: Product[] = [
         type: 'table',
         table: {
           title: 'UG-Series Dimensions',
-          columns: [
-            'Model',
-            'Length (mm)',
-            'Width (mm)',
-            'Height (mm)',
-            'Manhole (mm)',
-          ],
+          columns: ['Model', 'Length (mm)', 'Width (mm)', 'Height (mm)', 'Manhole (mm)'],
           rows: [
             ['UGS 1', 2020, 890, 1020, '400 × 2'],
             ['UGS 2', 2500, 900, 1030, '400 × 2'],
@@ -360,14 +535,36 @@ export const products: Product[] = [
   {
     slug: 'capsule-tank',
     name: 'Doris Premium Capsule 3 Layer - White',
+    category: 'water-tank',
+    typeLabel: 'Capsule water tank',
+    layers: 3,
+    colour: 'White',
     shortDescription:
-      'Compact, strong, and reliable tank with space-saving design and superior leak protection.',
+      'Compact white three-layer capsule tank in 1,000 L and 1,500 L, for spaces with limited height.',
+    description:
+      'The DORIS Premium Capsule is a white, three-layer horizontal water tank made by DORIS in Manjeri, Kerala. It is available in 1,000 L (1,500 mm long, 920 mm wide, 1,035 mm high) and 1,500 L (1,720 mm long, 1,000 mm wide, 1,160 mm high). The capsule shape suits spaces with limited height, and the tank is moulded from 100% virgin material.',
+    pageMetadata: {
+      title: 'DORIS Premium Capsule 3 Layer Water Tank | 1,000 L and 1,500 L',
+      description:
+        'Compact white three-layer capsule water tank from DORIS, Kerala, in 1,000 L and 1,500 L. Compare length, width and height for spaces with limited headroom.',
+    },
+    highlights: ['3 layers', '1,000 L and 1,500 L', 'Low height'],
+    bestFor: [
+      'Lofts, ceilings and stands with limited headroom',
+      'Residential and industrial storage',
+    ],
+    hoppyTip: {
+      pose: 'hoppy-measuring',
+      title: 'Short on headroom?',
+      text: 'The 1,000 L capsule stands 1,035 mm high, compared with 1,180 mm for the 1,000 L round 3 Layer tank.',
+    },
     brochureSource,
     heroImage: '/products/capsule_white.jpg',
+    heroImageAlt: 'White DORIS Premium Capsule 3 Layer water tank',
     heroImageDimensions: { width: 6000, height: 4000 },
     capacities: [1000, 1500],
     merits: [
-      'Space-saving design.',
+      'Space-saving horizontal design.',
       'Superior leak protection.',
       'Impact resistance.',
       'Made from 100% virgin material.',
@@ -392,3 +589,32 @@ export const products: Product[] = [
 export function getProductBySlug(slug: string) {
   return products.find((p) => p.slug === slug)
 }
+
+export function formatLitres(litres: number) {
+  return `${litres.toLocaleString('en-IN')} L`
+}
+
+/** Sizes as shown on cards and in the comparison table, e.g. "500 L to 5,000 L" or "3 models". */
+export function sizeSummary(product: Product) {
+  if (product.capacities?.length) {
+    const sorted = [...product.capacities].sort((a, b) => a - b)
+    if (sorted.length === 1) return formatLitres(sorted[0])
+    if (sorted.length === 2) return `${formatLitres(sorted[0])} and ${formatLitres(sorted[1])}`
+    return `${formatLitres(sorted[0])} to ${formatLitres(sorted[sorted.length - 1])}`
+  }
+  if (product.variants?.length) return product.variants.join(', ')
+  return 'Ask DORIS for sizes'
+}
+
+export const productCategories: Array<{ id: ProductCategory; title: string; description: string }> = [
+  {
+    id: 'water-tank',
+    title: 'Water tanks',
+    description: 'Overhead, insulated and capsule tanks for storing drinking and household water.',
+  },
+  {
+    id: 'septic-tank',
+    title: 'Septic tanks',
+    description: 'Moulded polyethylene septic tanks sized by the number of daily flushes.',
+  },
+]
