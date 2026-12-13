@@ -5,7 +5,13 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 
-import { analyticsOrigin, dorisGa4Id, getApprovedReferrer, getLandingAttribution } from '@/lib/analytics'
+import {
+  analyticsOrigin,
+  dorisGa4Id,
+  getApprovedReferrer,
+  getContactEventPayload,
+  getLandingAttribution,
+} from '@/lib/analytics'
 
 type Consent = 'granted' | 'declined'
 type Pages = Readonly<Record<string, string>>
@@ -14,6 +20,7 @@ const consentKey = 'doris.analytics-consent'
 const consentEvent = 'doris:analytics-consent'
 const gaDisabledKey = `ga-disable-${dorisGa4Id}` as const
 const gtmScriptId = 'doris-gtm'
+const contactEvent = 'doris:contact'
 
 type AnalyticsWindow = Window & {
   dataLayer?: Record<string, unknown>[]
@@ -101,10 +108,12 @@ function canTrackWithVercel(pages: Pages) {
 export function AnalyticsConsent({
   gtmId,
   pages,
+  productSlugs,
   vercelAnalytics,
 }: {
   gtmId?: string
   pages: Pages
+  productSlugs: readonly string[]
   vercelAnalytics: boolean
 }) {
   const consent = useSyncExternalStore(subscribeToConsent, readConsent, () => undefined)
@@ -165,6 +174,44 @@ export function AnalyticsConsent({
 
     dataLayer.push({ ...context, event: 'doris_page_view' })
   }, [consent, gtmId, pages, pathname])
+
+  useEffect(() => {
+    if (!gtmId) return
+
+    // GEO-037: same gate as doris_page_view. Only fixed allow-listed values are pushed; the
+    // payload never includes hrefs, link text, form text or URLs, and navigation is never delayed.
+    function pushContact(detail: { method?: unknown, placement?: unknown, district?: unknown }) {
+      if (readConsent() !== 'granted' || !document.getElementById(gtmScriptId)) return
+
+      const payload = getContactEventPayload(detail, window.location.pathname, productSlugs)
+      if (!payload) return
+
+      const analyticsWindow = window as AnalyticsWindow
+      const dataLayer = analyticsWindow.dataLayer ??= []
+      dataLayer.push(payload)
+    }
+
+    function onClick(event: MouseEvent) {
+      const link = event.target instanceof Element ? event.target.closest('a[data-doris-contact]') : null
+      if (!(link instanceof HTMLElement)) return
+
+      pushContact({ method: link.dataset.dorisContact, placement: link.dataset.dorisPlacement })
+    }
+
+    function onContact(event: Event) {
+      const detail = event instanceof CustomEvent && typeof event.detail === 'object' && event.detail
+        ? event.detail as Record<string, unknown>
+        : {}
+      pushContact({ method: detail.method, placement: detail.placement, district: detail.district })
+    }
+
+    document.addEventListener('click', onClick, true)
+    window.addEventListener(contactEvent, onContact)
+    return () => {
+      document.removeEventListener('click', onClick, true)
+      window.removeEventListener(contactEvent, onContact)
+    }
+  }, [gtmId, productSlugs])
 
   const filterVercelPageView = useCallback((event: BeforeSendEvent): BeforeSendEvent | null => {
     if (event.type !== 'pageview' || readConsent() !== 'granted' || !canTrackWithVercel(pages)) return null

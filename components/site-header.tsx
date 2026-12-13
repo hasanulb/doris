@@ -71,6 +71,7 @@ export function SiteHeader() {
               </NavItem>
             ))}
             <a
+              data-doris-contact="enquiry_link" data-doris-placement="header"
               href={`${homePrefix}#contact`}
               className="px-6 py-2.5 bg-primary text-white rounded-full text-sm font-medium hover:bg-secondary transition-all hover:shadow-lg hover:scale-105"
             >
@@ -104,6 +105,7 @@ export function SiteHeader() {
               </NavItem>
             ))}
             <a
+              data-doris-contact="enquiry_link" data-doris-placement="header"
               href={`${homePrefix}#contact`}
               className="block py-3 text-primary font-semibold"
               onClick={() => setMobileMenuOpen(false)}

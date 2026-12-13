@@ -132,8 +132,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               </dl>
 
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link className="geo031-button" href="/#contact">Enquire about this tank</Link>
-                <a className="geo031-button geo031-button-secondary" href={`tel:${dorisContact.phoneE164}`}>
+                <Link data-doris-contact="enquiry_link" data-doris-placement="product_hero" className="geo031-button" href="/#contact">Enquire about this tank</Link>
+                <a data-doris-contact="phone" data-doris-placement="product_hero" className="geo031-button geo031-button-secondary" href={`tel:${dorisContact.phoneE164}`}>
                   Call {dorisContact.phoneDisplay}
                 </a>
                 <a className="geo031-button geo031-button-secondary" href="/brochure/doris-brochure.pdf" download="DORIS_Brochure.pdf">
@@ -385,7 +385,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link href="/#contact" className="geo031-button !border-[#a9e5d8] !bg-[#a9e5d8] !text-[#102a30] hover:!bg-[#d1f6ed]">
+            <Link data-doris-contact="enquiry_link" data-doris-placement="product_cta" href="/#contact" className="geo031-button !border-[#a9e5d8] !bg-[#a9e5d8] !text-[#102a30] hover:!bg-[#d1f6ed]">
               Send an enquiry
             </Link>
             <Link href="/products" className="geo031-button !border-[#a3b6bd] !bg-transparent hover:!bg-[#25414b]">

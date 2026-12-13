@@ -13,6 +13,7 @@ export function WhatsAppFloat({
 
   return (
     <a
+      data-doris-contact="whatsapp_chat" data-doris-placement="floating"
       href={url}
       target="_blank"
       rel="noreferrer noopener"

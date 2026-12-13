@@ -92,7 +92,7 @@ export function GoogleRating({ data, reviewsUrl, light = false, showLink = true,
           <span>({data.count.toLocaleString('en-IN')} reviews)</span>
         </>
       )}
-      {showLink && <a href={reviewsUrl} className={linkStyle} rel="noreferrer">View our Google reviews</a>}
+      {showLink && <a data-doris-contact="google_reviews" data-doris-placement="reviews" href={reviewsUrl} className={linkStyle} rel="noreferrer">View our Google reviews</a>}
     </div>
   )
 }
@@ -256,11 +256,11 @@ export function GoogleReviewSection({ data, config, children, headingArtwork }: 
           </>
         )}
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <a href={config.reviewsUrl} rel="noreferrer" className="rounded-lg bg-secondary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary">
+          <a data-doris-contact="google_reviews" data-doris-placement="reviews" href={config.reviewsUrl} rel="noreferrer" className="rounded-lg bg-secondary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary">
             Read all Google reviews
           </a>
           {config.writeUrl && (
-            <a href={config.writeUrl} rel="noreferrer" className="rounded-lg border border-secondary/30 bg-transparent px-5 py-2.5 text-sm font-semibold text-secondary hover:border-primary">
+            <a data-doris-contact="google_write_review" data-doris-placement="reviews" href={config.writeUrl} rel="noreferrer" className="rounded-lg border border-secondary/30 bg-transparent px-5 py-2.5 text-sm font-semibold text-secondary hover:border-primary">
               Share your experience
             </a>
           )}

@@ -1,0 +1,69 @@
+# GEO-037 · GTM and GA4 configuration for contact events
+
+**Status:** documentation only. Nothing here has been applied. Publishing the GTM container or changing the GA4 property needs separate approval from DORIS Management.
+
+The website change pushes one `doris_contact_click` event to the `dataLayer` when a visitor uses a contact option. It is pushed only with analytics consent `granted` and after the GTM script has loaded, so it follows the same consent gate as `doris_page_view`. Until the container below is published, these events go nowhere.
+
+## Event the website pushes
+
+```js
+{
+  event: 'doris_contact_click',
+  doris_contact_method: 'phone',          // allow-listed values only
+  doris_contact_placement: 'product_hero',
+  doris_page_type: 'product',             // home | products | product | privacy
+  doris_product: 'easy-clean-tank',       // product slug, or '(none)'
+  doris_enquiry_district: '(not set)'     // district only for whatsapp_form
+}
+```
+
+| Parameter | Allowed values |
+| --- | --- |
+| `doris_contact_method` | `whatsapp_form`, `whatsapp_chat`, `phone`, `email`, `enquiry_link`, `google_reviews`, `google_write_review` |
+| `doris_contact_placement` | `header`, `floating`, `about`, `contact_form`, `product_hero`, `product_cta`, `products_cta`, `reviews`, `footer` |
+| `doris_page_type` | `home`, `products`, `product`, `privacy` |
+| `doris_product` | a slug from `lib/products.ts`, or `(none)` |
+| `doris_enquiry_district` | `malappuram`, `kozhikode`, `kannur`, `kasaragod`, `other_kerala`, `outside_kerala`, or `(not set)` |
+
+The event never carries a name, phone number, town, message, link `href`, link text, query string or URL. `whatsapp_form` means WhatsApp opened with the enquiry: the site cannot confirm that the visitor pressed send.
+
+## GTM (container `GTM-PNRXJQFT`, current recorded version 4)
+
+1. **Data Layer Variables** (Data Layer Version 2, no default value):
+   - `DLV - doris_contact_method` → `doris_contact_method`
+   - `DLV - doris_contact_placement` → `doris_contact_placement`
+   - `DLV - doris_page_type` → `doris_page_type`
+   - `DLV - doris_product` → `doris_product`
+   - `DLV - doris_enquiry_district` → `doris_enquiry_district`
+2. **Trigger:** Custom Event, event name `doris_contact_click` (exact match), all custom events.
+3. **Tag:** a Google Analytics: GA4 Event tag.
+   - Event name: `doris_contact_click`.
+   - Event parameters: the five parameters above, each mapped to its variable.
+   - **Copy the existing `doris_page_view` tag's configuration:** the same Google tag / measurement ID `G-Z42QVEPRXW`, and the same `page_location`, `page_title` and `page_referrer` overrides, which read the sanitised `doris_page_location`, `doris_page_title` and `doris_page_referrer` values. GTM still holds those from the latest `doris_page_view` push. Don't rely on GA4 defaults: they would collect the raw page URL, including any query string.
+   - Keep the existing destination settings: optional automatic event detection and user-provided data collection stay disabled, and advertising consent stays denied.
+   - Trigger: the `doris_contact_click` trigger from step 2.
+
+## GA4 property (`G-Z42QVEPRXW`)
+
+1. Create five **event-scoped custom dimensions**:
+
+   | Dimension name | Event parameter |
+   | --- | --- |
+   | Contact method | `doris_contact_method` |
+   | Contact placement | `doris_contact_placement` |
+   | Page type | `doris_page_type` |
+   | Product | `doris_product` |
+   | Enquiry district | `doris_enquiry_district` |
+
+2. Mark `doris_contact_click` as a **key event** once it first appears in the property.
+
+## Testing before publishing
+
+- Use GTM Preview (Tag Assistant) against the **protected** Vercel Preview of the GEO-037 branch. Don't publish the container to test.
+- Allow analytics on the Preview, then click a phone, email, WhatsApp, enquiry and Google reviews link, and submit the enquiry form with `window.open` stubbed or by closing WhatsApp without sending.
+- In Tag Assistant, confirm that each click fires exactly one `doris_contact_click` tag with the expected parameters, and that `page_location` has no query string.
+- Decline analytics and repeat. Nothing should fire, and GTM should not load.
+
+## Rollback
+
+Pause or remove the `doris_contact_click` tag and publish the previous container version. The custom dimensions can be archived in GA4. The website keeps pushing the event to the `dataLayer`, where it is inert without the tag.
