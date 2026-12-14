@@ -10,7 +10,7 @@
 - **Previous known-good release for the issue #7 code changes** [`2f5dc23` on Vercel](https://vercel.com/bmartbuildcollp-8606s-projects/doris/8m1WL1aE6Q2ehHJ9fw6ZvCGbb1ZY). Confirm ownership of the live domain and the affected settings before any separately approved rollback.
 - **Canonical origin** `https://www.dorisglobal.com`. The HTTPS apex and public Vercel alias return 308 directly to the corresponding `www` URL. The tested HTTP variants upgrade to HTTPS first. All 24 HTTPS host/path checks preserved paths and query strings. Anonymous Preview access redirected to Vercel sign-in and returned `X-Robots-Tag: noindex`.
 - **Crawler files** [Sitemap](https://www.dorisglobal.com/sitemap.xml) · [Robots](https://www.dorisglobal.com/robots.txt) · [Google ownership verification](https://www.dorisglobal.com/googlebedf1db01bf13ebd.html). Search Console reported Success and 12 discovered pages after the December 10 submission. [Search Console sitemap report](https://search.google.com/u/1/search-console/sitemaps?resource_id=https%3A%2F%2Fwww.dorisglobal.com%2F)
-- **Analytics** Production uses `DORIS_GTM_ID=GTM-PNRXJQFT` with GA4 `G-Z42QVEPRXW` managed in GTM. The release recorded custom container version 4 and the destination settings that disable optional automatic event detection and user-provided data collection. Since GEO-037, the site also pushes `doris_contact_click` to the dataLayer with consent. The container has no tag for it yet, so it reaches nothing until the GEO-037 GTM changes are approved and published. [Analytics release record](https://github.com/hasanulb/doris/pull/1)
+- **Analytics** Production uses `DORIS_GTM_ID=GTM-PNRXJQFT` with GA4 `G-Z42QVEPRXW` managed in GTM. The release recorded custom container version 4 and the destination settings that disable optional automatic event detection and user-provided data collection. Since GEO-037, the site also pushes `doris_contact_click` to the dataLayer with consent, and container version 5 (published December 14, 2026) sends it to GA4. Version 4 is the GTM rollback target. [Analytics release record](https://github.com/hasanulb/doris/pull/1)
 
 ## Completed work
 
@@ -103,7 +103,7 @@
   - **Enquiry form:** a required District drop-down (Malappuram, Kozhikode, Kannur, Kasaragod, other Kerala district, outside Kerala) is added, and Place is renamed Town or area. The WhatsApp message carries both. Only the district value can reach analytics.
   - **Campaign:** `utm_campaign=gbp` is accepted for the Google Business Profile website link.
   - **Privacy notice:** the analytics paragraphs now mention contact options and the enquiry district. DORIS Management approved the wording on December 13, 2026.
-  - **Documentation and tests:** [`docs/GEO-037-gtm-ga4.md`](docs/GEO-037-gtm-ga4.md) describes the GTM and GA4 setup, which has not been applied. `tests/contact-tracking.test.mjs` adds 7 `node:test` tests.
+  - **Documentation and tests:** [`docs/GEO-037-gtm-ga4.md`](docs/GEO-037-gtm-ga4.md) describes the GTM and GA4 setup, applied on December 14, 2026 (see below). `tests/contact-tracking.test.mjs` adds 7 `node:test` tests.
 
   Before merge, a local production build ran with the GTM script and Google requests intercepted and `window.open` stubbed:
   - With no consent, declined or withdrawn consent, there were no contact events. Withdrawal still reloaded the page and cleared `_ga`.
@@ -119,13 +119,18 @@
 
   No rollback was needed. [Live enquiry form](https://www.dorisglobal.com/#contact) · [Previous deployment at `0127f1f`](https://vercel.com/bmartbuildcollp-8606s-projects/doris/Ez4xdZFu1UdP6buDjJckvmiiyuvG)
 
+- **GTM and GA4 setup applied on December 14, 2026.** DORIS Management approved the GTM publish and GA4 setup:
+  - **GTM:** container `GTM-PNRXJQFT` version 5, "GEO-037 contact click events", was published by the DORIS account. A read-only review confirmed that it matches [`docs/GEO-037-gtm-ga4.md`](docs/GEO-037-gtm-ga4.md). The tag "GA4 - DORIS Contact Click" sends `doris_contact_click` to `G-Z42QVEPRXW` with the page view tag's `page_location`, `page_title` and `page_referrer` values and the five `doris_*` parameters. It uses the setup tag "GA4 - DORIS SPA Update", requires `analytics_storage` consent, and fires on the Custom Event trigger "DORIS - Contact Click". Five Data Layer Variables (version 2) were added. The public `gtm.js` for the container includes the event. The rollback target is version 4.
+  - **GA4:** the five event-scoped custom dimensions were created in property "DORIS Website Analytics": Contact method, Contact placement, Page type, Product and Enquiry district, mapped to the matching `doris_*` parameters.
+  - **Key event:** not yet marked. GA4 allows it only after `doris_contact_click` has been received, and no event had arrived when checked. No test hits were sent to Production.
+
 ## Pending and deferred
 
 | Item | Status and next dependency |
 | --- | --- |
 | Permanent Cool Tank photo | **Released on December 13, 2026.** The Management-supplied photo is live on the [product page](https://www.dorisglobal.com/products/cool-tank) and [catalog](https://www.dorisglobal.com/products) through PR #20. |
 | Real WhatsApp enquiry test | Send one genuine enquiry from a phone through the live form and confirm that it arrives on the DORIS WhatsApp number with the name, town, district and phone number. |
-| GEO-037 GTM and GA4 setup | Awaiting separate approval. Check the `doris_contact_click` tag in GTM Preview (Tag Assistant), then publish the container and add the five GA4 custom dimensions and the key event, following [`docs/GEO-037-gtm-ga4.md`](docs/GEO-037-gtm-ga4.md). Until then the contact events reach nothing. |
+| GEO-037 key event | GTM version 5 and the five GA4 custom dimensions are live. When `doris_contact_click` first appears under Admin > Events > Recent events in GA4, mark it as a key event. Then confirm the five dimensions show values in reports. |
 | ISO 9001:2015 recertification | The LMS certificate IN121459A recertification date was February 10, 2026, and renewal is in progress. The new pages make no ISO claim, but the tank photos and three gallery posters show ISO marks. Record the renewed certificate when it is issued. |
 | Page-level Search Console review | Planning candidate. Verify indexing status and Google-selected canonicals for the 12 sitemap URLs. Sitemap discovery is the last recorded Search Console result. |
 | Next growth brief | Awaiting prioritized scope from the Digital Growth Manager and implementation approval from management. Candidate areas include verified product information and structured data, local business visibility, AI crawler accessibility, and genuine customer reviews. PRs #20 and #21 released the product information, structured data and homepage work. |
