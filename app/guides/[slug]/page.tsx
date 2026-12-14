@@ -71,6 +71,11 @@ function renderInline(text: string): ReactNode[] {
   return nodes
 }
 
+/** Plain text for JSON-LD: drops the inline markup but keeps the words. */
+function plainText(text: string): string {
+  return text.replace(inlinePattern, (_match, bold, linkText, _href, italic) => plainText(bold ?? linkText ?? italic ?? ''))
+}
+
 function Block({ block }: { block: GuideBlock }) {
   if (block.type === 'p') {
     return <p className="leading-relaxed text-[#3a3a3c]">{renderInline(block.text)}</p>
@@ -171,6 +176,14 @@ export default async function GuidePage({ params }: GuidePageProps) {
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteOrigin}/` },
           { '@type': 'ListItem', position: 2, name: guide.title, item: url },
         ],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: guide.faqs.map(({ question, answer }) => ({
+          '@type': 'Question',
+          name: plainText(question),
+          acceptedAnswer: { '@type': 'Answer', text: plainText(answer) },
+        })),
       },
     ],
   }
