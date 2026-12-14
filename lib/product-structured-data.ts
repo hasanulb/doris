@@ -11,7 +11,7 @@ export const dorisContact = {
 
 export const absoluteUrl = (path: string) => `${siteOrigin}${encodeURI(path)}`
 
-const organization = {
+export const organization = {
   '@type': 'Organization',
   '@id': `${siteOrigin}/#organization`,
   name: 'DORIS',

@@ -139,7 +139,7 @@ export const products: Product[] = [
     shortDescription:
       'Black two-layer overhead water tank in seven capacities from 500 L to 5,000 L.',
     description:
-      'The DORIS Premium 2 Layer Black is a two-layer overhead water tank made by DORIS in Manjeri, Kerala. It is available in seven capacities from 500 L to 5,000 L. The tank is moulded from virgin LLDPE, with a food-grade inner layer and a UV-stabilised exterior for everyday outdoor storage.',
+      'The DORIS Premium 2 Layer Black is a two-layer overhead water tank made by DORIS in Manjeri, Kerala. It is available in seven capacities from 500 L to 5,000 L. The tank is moulded from virgin LLDPE, with a UV-stabilised exterior for everyday outdoor storage.',
     pageMetadata: {
       title: 'DORIS Premium 2 Layer Black Water Tank | 500 L to 5,000 L',
       description:
@@ -163,7 +163,7 @@ export const products: Product[] = [
     merits: [
       'Two-layer construction for reliable everyday water storage.',
       'Made from high-quality virgin LLDPE material.',
-      'Food-grade inner layer for hygienic water storage.',
+      'Food-contact grade resin. See the material details below.',
       'UV-stabilised exterior for outdoor durability.',
       'Strong, durable, and easy to maintain.',
     ],
@@ -185,7 +185,7 @@ export const products: Product[] = [
     shortDescription:
       'Blue two-layer overhead water tank in seven capacities from 500 L to 5,000 L.',
     description:
-      'The DORIS Premium 2 Layer Blue is a two-layer overhead water tank made by DORIS in Manjeri, Kerala. It is available in seven capacities from 500 L to 5,000 L. The tank is moulded from virgin LLDPE, with a food-grade inner layer and a UV-stabilised exterior for everyday outdoor storage.',
+      'The DORIS Premium 2 Layer Blue is a two-layer overhead water tank made by DORIS in Manjeri, Kerala. It is available in seven capacities from 500 L to 5,000 L. The tank is moulded from virgin LLDPE, with a UV-stabilised exterior for everyday outdoor storage.',
     pageMetadata: {
       title: 'DORIS Premium 2 Layer Blue Water Tank | 500 L to 5,000 L',
       description:
@@ -209,7 +209,7 @@ export const products: Product[] = [
     merits: [
       'Two-layer construction for reliable everyday water storage.',
       'Made from high-quality virgin LLDPE material.',
-      'Food-grade inner layer for hygienic water storage.',
+      'Food-contact grade resin. See the material details below.',
       'UV-stabilised exterior for outdoor durability.',
       'Strong, durable, and easy to maintain.',
     ],

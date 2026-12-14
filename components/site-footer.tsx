@@ -3,6 +3,14 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { dorisGoogleReviewsUrl } from '@/lib/google-reviews'
 
+const footerGuides = [
+  { href: '/guides/how-to-clean-water-tank', label: 'How to clean a water tank' },
+  { href: '/guides/1000-litre-water-tank-size-guide', label: '1,000 L tank size guide' },
+  // Article 3 release gate: remove this link if the septic guide is taken out before release.
+  { href: '/guides/septic-tank-size-guide', label: 'Septic tank size guide' },
+  { href: '/guides/what-is-lldpe-water-tank', label: 'What is LLDPE?' },
+] as const
+
 export function SiteFooter({ reviewsUrl = dorisGoogleReviewsUrl, writeReviewUrl }: {
   reviewsUrl?: string
   writeReviewUrl?: string
@@ -132,6 +140,13 @@ export function SiteFooter({ reviewsUrl = dorisGoogleReviewsUrl, writeReviewUrl 
                   Google Reviews Terms
                 </a>
               </li>
+              {footerGuides.map(({ href, label }) => (
+                <li key={href}>
+                  <Link href={href} prefetch={false} className="hover:text-white transition">
+                    {label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
           <div>

@@ -7,6 +7,7 @@ import { ProductGoogleRating } from '@/components/google-reviews'
 import { ProductCard } from '@/components/product-card'
 import { ProductMaterialSection } from '@/components/product-material-section'
 import { getGoogleReviewsConfig } from '@/lib/google-reviews-server'
+import { guides } from '@/lib/guides'
 import { productMaterial } from '@/lib/product-material'
 import { dorisContact, getProductFaqs, getProductJsonLd, jsonLdScript } from '@/lib/product-structured-data'
 import { getProductBySlug, products, sizeSummary } from '@/lib/products'
@@ -18,6 +19,13 @@ const hoppySizes = {
   'hoppy-with-hose': { width: 231, height: 440 },
   'hoppy-seated': { width: 281, height: 440 },
 } as const
+
+/** GEO-046: guides linked from product pages, by product category. */
+const productGuideSlugs: Record<string, string[]> = {
+  'water-tank': ['how-to-clean-water-tank', '1000-litre-water-tank-size-guide'],
+  // Article 3 release gate: remove this entry if the septic guide is taken out before release.
+  'septic-tank': ['septic-tank-size-guide'],
+}
 
 type ProductPageProps = {
   params: Promise<{ slug: string }>
@@ -56,6 +64,9 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     .filter((p) => p.category === product.category && p.slug !== product.slug)
     .slice(0, 3)
   const portrait = product.heroImageDimensions.height > product.heroImageDimensions.width
+  const productGuides = (productGuideSlugs[product.category] ?? [])
+    .map((guideSlug) => guides.find((guide) => guide.slug === guideSlug))
+    .filter((guide) => guide !== undefined)
 
   const glance = [
     { term: 'Type', value: product.typeLabel },
@@ -304,7 +315,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             )
           })}
 
-          <ProductMaterialSection />
+          <ProductMaterialSection showGuideLink />
         </div>
       </section>
 
@@ -357,6 +368,28 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           </div>
         </div>
       </section>
+
+      {productGuides.length > 0 && (
+        <section aria-labelledby="guides-heading" className="geo031-section">
+          <div className="geo031-shell">
+            <h2 id="guides-heading" className="geo031-title">Guides</h2>
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+              {productGuides.map((guide) => (
+                <li key={guide.slug}>
+                  <Link
+                    href={`/guides/${guide.slug}`}
+                    prefetch={false}
+                    className="geo031-panel flex h-full items-center justify-between gap-4 font-semibold transition-colors hover:border-[#bfdcd5]"
+                  >
+                    <span>{guide.title}</span>
+                    <span aria-hidden="true" className="text-[#00584e]">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {related.length > 0 && (
         <section aria-labelledby="related-heading" className="geo031-section">
