@@ -129,3 +129,39 @@ test('campaign names accept gbp and still reject unlisted campaigns', () => {
   const other = getLandingAttribution('?utm_source=google&utm_medium=organic&utm_campaign=winter-sale', '')
   assert.equal(other.doris_campaign_name, '(not set)')
 })
+
+test('directory listings are recognised as sources (GEO-045)', () => {
+  for (const source of ['justdial', 'indiamart', 'apple_maps']) {
+    const tagged = getLandingAttribution(`?utm_source=${source}&utm_medium=referral&utm_campaign=geo-2027`, '')
+    assert.deepEqual(tagged, {
+      doris_page_referrer: '',
+      doris_campaign_source: source,
+      doris_campaign_medium: 'referral',
+      doris_campaign_name: 'geo-2027',
+    })
+  }
+  const hosts = {
+    'justdial.com': 'justdial',
+    'www.justdial.com': 'justdial',
+    'indiamart.com': 'indiamart',
+    'www.indiamart.com': 'indiamart',
+    'm.indiamart.com': 'indiamart',
+    'dir.indiamart.com': 'indiamart',
+    'maps.apple.com': 'apple_maps',
+  }
+  for (const [host, source] of Object.entries(hosts)) {
+    const referred = getLandingAttribution('', `https://${host}/listing/doris-water-tanks?id=123`)
+    assert.equal(referred.doris_campaign_source, source, host)
+    assert.equal(referred.doris_campaign_medium, 'referral', host)
+    assert.equal(referred.doris_campaign_name, '(not set)', host)
+    assert.equal(referred.doris_page_referrer, `https://${host}/`, host)
+  }
+  const unknown = getLandingAttribution('?utm_source=sulekha&utm_medium=referral&utm_campaign=geo-2027', '')
+  assert.equal(unknown.doris_campaign_source, '(direct)')
+  assert.equal(unknown.doris_campaign_medium, '(none)')
+  assert.equal(unknown.doris_campaign_name, '(not set)')
+  const duplicated = getLandingAttribution('?utm_source=justdial&utm_source=indiamart&utm_medium=referral&utm_campaign=geo-2027', '')
+  assert.equal(duplicated.doris_campaign_source, '(direct)')
+  assert.equal(duplicated.doris_campaign_name, '(not set)')
+  assert.equal(getLandingAttribution('', 'https://justdial.com.example.net/').doris_campaign_source, '(direct)')
+})
