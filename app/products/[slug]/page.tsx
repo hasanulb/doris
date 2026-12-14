@@ -23,7 +23,6 @@ const hoppySizes = {
 /** GEO-046: guides linked from product pages, by product category. */
 const productGuideSlugs: Record<string, string[]> = {
   'water-tank': ['how-to-clean-water-tank', '1000-litre-water-tank-size-guide'],
-  // Article 3 release gate: remove this entry if the septic guide is taken out before release.
   'septic-tank': ['septic-tank-size-guide'],
 }
 

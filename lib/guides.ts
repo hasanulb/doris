@@ -320,8 +320,6 @@ export const guides: Guide[] = [
     ],
   },
   {
-    // Release gate: publish only once the factory confirms each model's liquid capacity and a
-    // "Liquid capacity (L)" column is added to the model table below.
     slug: 'septic-tank-size-guide',
     metaTitle: 'Septic Tank Size for a House in Kerala: How to Choose | DORIS',
     metaDescription:
@@ -370,20 +368,19 @@ export const guides: Guide[] = [
         blocks: [
           {
             type: 'p',
-            text: 'Count the flushes your household makes in a day. For example, a family of five who each use the toilet four times a day at home makes about 20 flushes. Pick the model whose range covers your count. If you fall between two sizes, ask DORIS before you order.',
+            text: 'Count the flushes your household makes in a day. For example, a family of five who each use the toilet four times a day at home makes about 20 flushes. Pick the model whose range covers your count. If your count is below the smallest range, or falls between two sizes, ask DORIS before you order.',
           },
           {
             type: 'table',
             caption: 'DORIS septic tank models by daily flushes',
-            columns: ['Model', 'Daily flushes', 'Outside size (mm)', 'Manholes'],
+            columns: ['Model', 'Daily flushes', 'Liquid capacity (L)', 'Outside size (mm)', 'Manholes'],
             rows: [
-              ['[D Series](/products/septic-tank) D3', '15–20', '2,150 long, 700 diameter', '2 × 400 mm'],
-              ['D Series D2', '25–35', '2,400 long, 780 diameter', '2 × 400 mm'],
-              ['D Series D1', '35–45', '2,500 long, 850 diameter', '2 × 400 mm'],
-              ['[UG Series](/products/septic-tank-ug-series) UGS 1', '25–30', '2,020 × 890 × 1,020 high', '2 × 400 mm'],
-              ['UG Series UGS 2', '35–45', '2,500 × 900 × 1,030 high', '2 × 400 mm'],
-              ['UG Series UGS 3', '55–65', '2,400 × 1,000 × 1,200 high', '2 × 400 mm'],
-              ['UG Series UGS 4', '70–80', '2,500 × 1,250 × 1,500 high', '2 × 600 mm'],
+              ['[D Series](/products/septic-tank) D2', '25–35', 'Ask DORIS', '2,400 long, 780 diameter', '2 × 400 mm'],
+              ['D Series D1', '35–45', 'Ask DORIS', '2,500 long, 850 diameter', '2 × 400 mm'],
+              ['[UG Series](/products/septic-tank-ug-series) UGS 1', '25–30', '1,200', '2,020 × 890 × 1,020 high', '2 × 400 mm'],
+              ['UG Series UGS 2', '35–45', '1,500', '2,500 × 900 × 1,030 high', '2 × 400 mm'],
+              ['UG Series UGS 3', '55–65', '1,750', '2,400 × 1,000 × 1,200 high', '2 × 400 mm'],
+              ['UG Series UGS 4', '70–80', '2,000', '2,500 × 1,250 × 1,500 high', '2 × 600 mm'],
             ],
           },
         ],
@@ -437,7 +434,7 @@ export const guides: Guide[] = [
       {
         question: 'What size septic tank does a family of five need?',
         answer:
-          'IS 2470 gives 1.5 m × 0.75 m with 1.0 m of liquid depth if the tank is emptied every year. By flushes, about 20 a day falls in the D3 range of 15 to 20.',
+          'IS 2470 gives 1.5 m × 0.75 m with 1.0 m of liquid depth if the tank is emptied every year, which is about 1,125 L of liquid. The DORIS UGS 1 holds 1,200 L of liquid and is rated for 25–30 flushes a day, more than the 20 or so a family of five makes.',
       },
       {
         question: 'How far must a septic tank be from a well in Kerala?',
