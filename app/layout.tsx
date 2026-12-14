@@ -7,6 +7,7 @@ import { CallFloat } from '@/components/call-float'
 import { WhatsAppFloat } from '@/components/whatsapp-float'
 import { dorisGtmId } from '@/lib/analytics'
 import { getGoogleReviewsConfig } from '@/lib/google-reviews-server'
+import { guides } from '@/lib/guides'
 import { products } from '@/lib/products'
 
 export const metadata: Metadata = {
@@ -44,8 +45,10 @@ export default function RootLayout({
     '/': 'DORIS | Water Storage Tanks',
     '/products': 'Products | DORIS',
     ...Object.fromEntries(products.map(({ slug, name }) => [`/products/${slug}`, name])),
+    ...Object.fromEntries(guides.map(({ slug, metaTitle }) => [`/guides/${slug}`, metaTitle])),
   }
   const productSlugs = products.map(({ slug }) => slug)
+  const guideSlugs = guides.map(({ slug }) => slug)
 
   return (
     <html lang="en">
@@ -63,6 +66,7 @@ export default function RootLayout({
             gtmId={gtmId}
             pages={analyticsPages}
             productSlugs={productSlugs}
+            guideSlugs={guideSlugs}
             vercelAnalytics={vercelAnalytics}
           />
         )}

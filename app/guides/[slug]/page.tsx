@@ -259,7 +259,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
               Call or WhatsApp DORIS on {dorisContact.phoneDisplay} for sizes, prices and availability.
             </p>
           </div>
-          <a href={`tel:${dorisContact.phoneE164}`} className="geo031-button !border-[#a9e5d8] !bg-[#a9e5d8] !text-[#102a30] hover:!bg-[#d1f6ed]">
+          <a data-doris-contact="phone" data-doris-placement="guide_cta" href={`tel:${dorisContact.phoneE164}`} className="geo031-button !border-[#a9e5d8] !bg-[#a9e5d8] !text-[#102a30] hover:!bg-[#d1f6ed]">
             Call {dorisContact.phoneDisplay}
           </a>
         </div>
