@@ -1,8 +1,16 @@
 import Image from 'next/image'
+import Link from 'next/link'
 
 import { productMaterial } from '@/lib/product-material'
 
-export function ProductMaterialSection({ headingLevel = 'h2' }: { headingLevel?: 'h2' | 'h3' }) {
+export function ProductMaterialSection({
+  headingLevel = 'h2',
+  showGuideLink = false,
+}: {
+  headingLevel?: 'h2' | 'h3'
+  /** Links to the LLDPE guide. Approved for product detail pages only, not /products. */
+  showGuideLink?: boolean
+}) {
   const Heading = headingLevel
   return (
     <section aria-labelledby="material-heading" className="geo031-panel">
@@ -22,6 +30,17 @@ export function ProductMaterialSection({ headingLevel = 'h2' }: { headingLevel?:
               </li>
             ))}
           </ul>
+          {showGuideLink && (
+            <p className="mt-4">
+              <Link
+                href="/guides/what-is-lldpe-water-tank"
+                prefetch={false}
+                className="font-semibold text-[#00584e] hover:underline"
+              >
+                What is LLDPE? Read the guide
+              </Link>
+            </p>
+          )}
           <div className="mt-6 flex items-center gap-3 rounded-2xl bg-[#f5f5f7] p-3 pr-4">
             <Image
               src="/geo-030/hoppy-thumbs-up.webp"

@@ -10,6 +10,7 @@ const { contactMethods, contactPlacements, enquiryDistricts, getContactEventPayl
   (await import(pathToFileURL(join(compiled, 'analytics.js')).href)).default
 
 const slugs = ['easy-clean-tank', 'cool-tank']
+const guideSlugs = ['how-to-clean-water-tank', 'septic-tank-size-guide']
 const event = (method, placement, district) => ({ method, placement, district })
 
 test('builds fixed payloads for each page type', () => {
@@ -46,6 +47,23 @@ test('district is ignored for methods other than the form', () => {
   const payload = getContactEventPayload(event('phone', 'footer', 'kannur'), '/', slugs)
   assert.equal(payload.doris_enquiry_district, '(not set)')
   assert.equal(getContactEventPayload(event('email', 'footer', 'Test Town'), '/', slugs).doris_enquiry_district, '(not set)')
+})
+
+test('guide pages give page type guide and no product', () => {
+  assert.deepEqual(getContactEventPayload(event('phone', 'guide_cta'), '/guides/septic-tank-size-guide', slugs, guideSlugs), {
+    event: 'doris_contact_click',
+    doris_contact_method: 'phone',
+    doris_contact_placement: 'guide_cta',
+    doris_page_type: 'guide',
+    doris_product: '(none)',
+    doris_enquiry_district: '(not set)',
+  })
+  assert.equal(getContactEventPayload(event('whatsapp_chat', 'floating'), '/guides/how-to-clean-water-tank', slugs, guideSlugs).doris_page_type, 'guide')
+  assert.equal(getContactEventPayload(event('phone', 'footer'), '/guides/unknown-guide', slugs, guideSlugs), null)
+  assert.equal(getContactEventPayload(event('phone', 'footer'), '/guides/', slugs, guideSlugs), null)
+  assert.equal(getContactEventPayload(event('phone', 'footer'), '/guides', slugs, guideSlugs), null)
+  assert.equal(getContactEventPayload(event('phone', 'footer'), '/guides/easy-clean-tank', slugs, guideSlugs), null)
+  assert.equal(getContactEventPayload(event('phone', 'footer'), '/guides/septic-tank-size-guide', slugs), null)
 })
 
 test('unknown pages and product slugs return null', () => {

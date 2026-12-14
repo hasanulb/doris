@@ -108,6 +108,7 @@ export const contactPlacements = [
   'products_cta',
   'reviews',
   'footer',
+  'guide_cta',
 ] as const
 export const enquiryDistricts = [
   'malappuram',
@@ -134,15 +135,20 @@ export function getContactEventPayload(
   { method, placement, district }: { method?: unknown, placement?: unknown, district?: unknown },
   pathname: string,
   productSlugs: readonly string[],
+  guideSlugs: readonly string[] = [],
 ) {
   if (!isListed(contactMethods, method) || !isListed(contactPlacements, placement)) return null
 
   // Only pages that get a doris_page_view, so GTM's page context always matches the event.
-  let pageType: 'home' | 'products' | 'product'
+  let pageType: 'home' | 'products' | 'product' | 'guide'
   let product = '(none)'
   if (pathname === '/') pageType = 'home'
   else if (pathname === '/products') pageType = 'products'
-  else {
+  else if (pathname.startsWith('/guides/')) {
+    // GEO-046: guide pages carry no product.
+    if (!guideSlugs.includes(pathname.slice('/guides/'.length))) return null
+    pageType = 'guide'
+  } else {
     const slug = pathname.startsWith('/products/') ? pathname.slice('/products/'.length) : undefined
     if (!slug || !productSlugs.includes(slug)) return null
     pageType = 'product'
