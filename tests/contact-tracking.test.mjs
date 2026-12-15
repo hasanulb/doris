@@ -66,6 +66,28 @@ test('guide pages give page type guide and no product', () => {
   assert.equal(getContactEventPayload(event('phone', 'footer'), '/guides/septic-tank-size-guide', slugs), null)
 })
 
+test('district pages give page type district and no product (GEO-044)', () => {
+  const districtSlugs = ['malappuram']
+  const at = (detail, path) => getContactEventPayload(detail, path, slugs, guideSlugs, districtSlugs)
+  assert.deepEqual(at(event('dealer_phone', 'district_dealer'), '/water-tanks/malappuram'), {
+    event: 'doris_contact_click',
+    doris_contact_method: 'dealer_phone',
+    doris_contact_placement: 'district_dealer',
+    doris_page_type: 'district',
+    doris_product: '(none)',
+    doris_enquiry_district: '(not set)',
+  })
+  assert.equal(at(event('dealer_directions', 'district_dealer'), '/water-tanks/malappuram').doris_contact_method, 'dealer_directions')
+  const form = at(event('whatsapp_form', 'district_cta', 'malappuram'), '/water-tanks/malappuram')
+  assert.equal(form.doris_contact_placement, 'district_cta')
+  assert.equal(form.doris_enquiry_district, 'malappuram')
+  assert.equal(at(event('phone', 'district_cta'), '/water-tanks/kozhikode'), null)
+  assert.equal(at(event('phone', 'district_cta'), '/water-tanks/'), null)
+  assert.equal(at(event('phone', 'district_cta'), '/water-tanks'), null)
+  assert.equal(getContactEventPayload(event('phone', 'district_cta'), '/water-tanks/malappuram', slugs, guideSlugs), null)
+  assert.equal(at(event('dealer_phone', 'district_dealer', 'Shop name'), '/water-tanks/malappuram').doris_enquiry_district, '(not set)')
+})
+
 test('unknown pages and product slugs return null', () => {
   assert.equal(getContactEventPayload(event('phone', 'footer'), '/products/unknown-tank', slugs), null)
   assert.equal(getContactEventPayload(event('phone', 'footer'), '/products/', slugs), null)
