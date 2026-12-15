@@ -217,9 +217,9 @@ export default async function DistrictPage({ params }: DistrictPageProps) {
           <p className="geo031-lead mt-4 max-w-3xl">
             DORIS makes its tanks at its factory in Manjeri and delivers them from there.
           </p>
-          <div className="mt-8 grid items-start gap-6 md:grid-cols-2">
+          <div className="mt-8 grid items-start gap-6 md:grid-cols-3">
             {district.factoryPhotos.map((photo) => (
-              <Photo key={photo.src} photo={photo} sizes="(min-width: 768px) 50vw, 100vw" />
+              <Photo key={photo.src} photo={photo} sizes="(min-width: 768px) 33vw, 100vw" />
             ))}
           </div>
         </div>

@@ -82,6 +82,13 @@ export const districts: District[] = [
     ],
     factoryPhotos: [
       {
+        src: `${photoDir}/factory-floor-manjeri.jpg`,
+        alt: 'The DORIS factory floor in Manjeri, with the DORIS sign, moulds and finished white tanks',
+        caption: 'The DORIS factory floor in Manjeri',
+        width: 1200,
+        height: 1600,
+      },
+      {
         src: `${photoDir}/delivery-loading-factory.jpg`,
         alt: 'Workers loading black and white DORIS tanks onto a DORIS pickup outside the factory',
         caption: 'Loading a DORIS pickup outside the factory',
