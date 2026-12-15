@@ -88,6 +88,18 @@ test('district pages give page type district and no product (GEO-044)', () => {
   assert.equal(at(event('dealer_phone', 'district_dealer', 'Shop name'), '/water-tanks/malappuram').doris_enquiry_district, '(not set)')
 })
 
+test('Malayalam product pages report page type product (GEO-048)', () => {
+  const ml = getContactEventPayload(event('phone', 'product_hero'), '/ml/products/easy-clean-tank', slugs)
+  assert.equal(ml.doris_page_type, 'product')
+  assert.equal(ml.doris_product, 'easy-clean-tank')
+  assert.equal(getContactEventPayload(event('whatsapp_chat', 'product_hero'), '/ml/products/cool-tank', slugs).doris_product, 'cool-tank')
+  assert.equal(getContactEventPayload(event('phone', 'product_hero'), '/ml/products/unknown-tank', slugs), null)
+  assert.equal(getContactEventPayload(event('phone', 'product_hero'), '/ml/products/', slugs), null)
+  assert.equal(getContactEventPayload(event('phone', 'product_hero'), '/ml/products', slugs), null)
+  assert.equal(getContactEventPayload(event('phone', 'product_hero'), '/ml', slugs), null)
+  assert.equal(getContactEventPayload(event('phone', 'product_hero'), '/ml/ml/products/cool-tank', slugs), null)
+})
+
 test('unknown pages and product slugs return null', () => {
   assert.equal(getContactEventPayload(event('phone', 'footer'), '/products/unknown-tank', slugs), null)
   assert.equal(getContactEventPayload(event('phone', 'footer'), '/products/', slugs), null)
