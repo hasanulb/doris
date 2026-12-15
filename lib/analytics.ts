@@ -97,6 +97,9 @@ export const contactMethods = [
   'enquiry_link',
   'google_reviews',
   'google_write_review',
+  // GEO-044: buttons for a dealer shown on a district page. Never the dealer's name, number or Maps URL.
+  'dealer_phone',
+  'dealer_directions',
 ] as const
 export const contactPlacements = [
   'header',
@@ -109,6 +112,8 @@ export const contactPlacements = [
   'reviews',
   'footer',
   'guide_cta',
+  'district_cta',
+  'district_dealer',
 ] as const
 export const enquiryDistricts = [
   'malappuram',
@@ -136,11 +141,12 @@ export function getContactEventPayload(
   pathname: string,
   productSlugs: readonly string[],
   guideSlugs: readonly string[] = [],
+  districtSlugs: readonly string[] = [],
 ) {
   if (!isListed(contactMethods, method) || !isListed(contactPlacements, placement)) return null
 
   // Only pages that get a doris_page_view, so GTM's page context always matches the event.
-  let pageType: 'home' | 'products' | 'product' | 'guide'
+  let pageType: 'home' | 'products' | 'product' | 'guide' | 'district'
   let product = '(none)'
   if (pathname === '/') pageType = 'home'
   else if (pathname === '/products') pageType = 'products'
@@ -148,6 +154,10 @@ export function getContactEventPayload(
     // GEO-046: guide pages carry no product.
     if (!guideSlugs.includes(pathname.slice('/guides/'.length))) return null
     pageType = 'guide'
+  } else if (pathname.startsWith('/water-tanks/')) {
+    // GEO-044: district pages carry no product.
+    if (!districtSlugs.includes(pathname.slice('/water-tanks/'.length))) return null
+    pageType = 'district'
   } else {
     const slug = pathname.startsWith('/products/') ? pathname.slice('/products/'.length) : undefined
     if (!slug || !productSlugs.includes(slug)) return null

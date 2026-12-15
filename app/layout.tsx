@@ -7,6 +7,7 @@ import { CallFloat } from '@/components/call-float'
 import { WhatsAppFloat } from '@/components/whatsapp-float'
 import { dorisGtmId } from '@/lib/analytics'
 import { getGoogleReviewsConfig } from '@/lib/google-reviews-server'
+import { districts } from '@/lib/districts'
 import { guides } from '@/lib/guides'
 import { products } from '@/lib/products'
 
@@ -46,9 +47,11 @@ export default function RootLayout({
     '/products': 'Products | DORIS',
     ...Object.fromEntries(products.map(({ slug, name }) => [`/products/${slug}`, name])),
     ...Object.fromEntries(guides.map(({ slug, metaTitle }) => [`/guides/${slug}`, metaTitle])),
+    ...Object.fromEntries(districts.map(({ slug, metaTitle }) => [`/water-tanks/${slug}`, metaTitle])),
   }
   const productSlugs = products.map(({ slug }) => slug)
   const guideSlugs = guides.map(({ slug }) => slug)
+  const districtSlugs = districts.map(({ slug }) => slug)
 
   return (
     <html lang="en">
@@ -67,6 +70,7 @@ export default function RootLayout({
             pages={analyticsPages}
             productSlugs={productSlugs}
             guideSlugs={guideSlugs}
+            districtSlugs={districtSlugs}
             vercelAnalytics={vercelAnalytics}
           />
         )}

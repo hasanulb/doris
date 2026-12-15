@@ -110,12 +110,14 @@ export function AnalyticsConsent({
   pages,
   productSlugs,
   guideSlugs,
+  districtSlugs,
   vercelAnalytics,
 }: {
   gtmId?: string
   pages: Pages
   productSlugs: readonly string[]
   guideSlugs: readonly string[]
+  districtSlugs: readonly string[]
   vercelAnalytics: boolean
 }) {
   const consent = useSyncExternalStore(subscribeToConsent, readConsent, () => undefined)
@@ -185,7 +187,7 @@ export function AnalyticsConsent({
     function pushContact(detail: { method?: unknown, placement?: unknown, district?: unknown }) {
       if (readConsent() !== 'granted' || !document.getElementById(gtmScriptId)) return
 
-      const payload = getContactEventPayload(detail, window.location.pathname, productSlugs, guideSlugs)
+      const payload = getContactEventPayload(detail, window.location.pathname, productSlugs, guideSlugs, districtSlugs)
       if (!payload) return
 
       const analyticsWindow = window as AnalyticsWindow
@@ -213,7 +215,7 @@ export function AnalyticsConsent({
       document.removeEventListener('click', onClick, true)
       window.removeEventListener(contactEvent, onContact)
     }
-  }, [gtmId, productSlugs, guideSlugs])
+  }, [gtmId, productSlugs, guideSlugs, districtSlugs])
 
   const filterVercelPageView = useCallback((event: BeforeSendEvent): BeforeSendEvent | null => {
     if (event.type !== 'pageview' || readConsent() !== 'granted' || !canTrackWithVercel(pages)) return null
