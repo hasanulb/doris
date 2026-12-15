@@ -156,11 +156,11 @@ export const districts: District[] = [
     name: 'Kozhikode',
     metaTitle: 'Water Tanks in Kozhikode: 40 Dealers and Factory Delivery | DORIS',
     metaDescription:
-      'Find 40 shops selling DORIS water tanks across Kozhikode district, from Vadakara to Thamarassery. Direct factory delivery to Kozhikode, Feroke, Ramanattukara, Vadakara and Narikuni.',
+      'Find 40 shops selling DORIS water tanks across Kozhikode district, from Vadakara to Thamarassery. Direct factory delivery to Kozhikode, Feroke, Ramanattukara, Vadakara and Narikkuni.',
     title: 'DORIS water tanks in Kozhikode',
     intro:
-      '40 shops across Kozhikode district sell DORIS water tanks. DORIS also delivers directly from its factory in Manjeri to Kozhikode, Feroke, Ramanattukara, Vadakara and Narikuni.',
-    deliveryTowns: ['Kozhikode', 'Feroke', 'Ramanattukara', 'Vadakara', 'Narikuni'],
+      '40 shops across Kozhikode district sell DORIS water tanks. DORIS also delivers directly from its factory in Manjeri to Kozhikode, Feroke, Ramanattukara, Vadakara and Narikkuni.',
+    deliveryTowns: ['Kozhikode', 'Feroke', 'Ramanattukara', 'Vadakara', 'Narikkuni'],
     installTowns: [],
     dealers: kozhikodeDealers,
     installationPhotos: [],
@@ -168,7 +168,7 @@ export const districts: District[] = [
     dealerLed: {
       dealerIntro: 'Call the shop to check which tanks and sizes it has in stock.',
       deliveryText:
-        'DORIS delivers directly from the factory to Kozhikode, Feroke, Ramanattukara, Vadakara and Narikuni.',
+        'DORIS delivers directly from the factory to Kozhikode, Feroke, Ramanattukara, Vadakara and Narikkuni.',
       installNote:
         "DORIS's own installation team works in Manjeri, Malappuram, Nilambur and Kondotty. It does not install in Kozhikode district.",
       photosHeading: 'DORIS tanks at shops in Kozhikode',
@@ -201,12 +201,12 @@ export const districts: District[] = [
       {
         question: 'Do you deliver to Kozhikode city?',
         answer:
-          'Yes. DORIS delivers directly from its factory in Manjeri to Kozhikode city, Feroke, Ramanattukara, Vadakara and Narikuni.',
+          'Yes. DORIS delivers directly from its factory in Manjeri to Kozhikode city, Feroke, Ramanattukara, Vadakara and Narikkuni.',
       },
       {
         question: 'Where can I buy DORIS in Vadakara or Perambra?',
         answer:
-          "Several shops in the north of the district sell DORIS, including in Vatakara, Thiruvallur, Orkkatteri and Perambra. See the list under 'Where to buy' and call the shop to check stock.",
+          "Several shops in the north of the district sell DORIS, including in Vadakara, Thiruvallur, Orkkatteri and Perambra. See the list under 'Where to buy' and call the shop to check stock.",
       },
       {
         question: 'Does DORIS install tanks in Kozhikode?',
@@ -216,7 +216,7 @@ export const districts: District[] = [
       {
         question: 'Can I order straight from the factory?',
         answer:
-          'Yes. Call or WhatsApp DORIS on +91 95628 45000. Delivery is direct to Kozhikode, Feroke, Ramanattukara, Vadakara and Narikuni.',
+          'Yes. Call or WhatsApp DORIS on +91 95628 45000. Delivery is direct to Kozhikode, Feroke, Ramanattukara, Vadakara and Narikkuni.',
       },
     ],
     // Approved by Management as written, 15 Dec 2026 (spec section 7).

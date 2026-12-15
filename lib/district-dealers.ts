@@ -84,6 +84,6 @@ export const kozhikodeDealers: DistrictDealer[] = [
   { name: 'MP Traders', town: 'Thiruvambady', phoneE164: '+919744757400', phoneDisplay: '+91 97447 57400' },
   { name: 'Techno Electricals', town: 'Thiruvambady', phoneE164: '+919745126279', phoneDisplay: '+91 97451 26279' },
   { name: 'Unity Traders', town: 'Thurayur' },
-  { name: 'Surya Traders', town: 'Vatakara', phoneE164: '+914963258586', phoneDisplay: '+91 496 3258586' },
+  { name: 'Surya Traders', town: 'Vadakara', phoneE164: '+914963258586', phoneDisplay: '+91 496 3258586' },
   { name: 'Grand Hardwares & Electricals', town: 'Vengeri', phoneE164: '+919846021028', phoneDisplay: '+91 98460 21028' },
 ]
