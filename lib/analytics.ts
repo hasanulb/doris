@@ -35,6 +35,14 @@ const referrers = new Map([
   ['youtu.be', { source: 'youtube', medium: 'social' }],
   ['wa.me', { source: 'whatsapp', medium: 'referral' }],
   ['www.whatsapp.com', { source: 'whatsapp', medium: 'referral' }],
+  // GEO-045: business directory listings.
+  ['justdial.com', { source: 'justdial', medium: 'referral' }],
+  ['www.justdial.com', { source: 'justdial', medium: 'referral' }],
+  ['indiamart.com', { source: 'indiamart', medium: 'referral' }],
+  ['www.indiamart.com', { source: 'indiamart', medium: 'referral' }],
+  ['m.indiamart.com', { source: 'indiamart', medium: 'referral' }],
+  ['dir.indiamart.com', { source: 'indiamart', medium: 'referral' }],
+  ['maps.apple.com', { source: 'apple_maps', medium: 'referral' }],
 ])
 
 const campaignSources = new Set([

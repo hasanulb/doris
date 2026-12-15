@@ -27,6 +27,18 @@ The website change pushes one `doris_contact_click` event to the `dataLayer` whe
 
 The event never carries a name, phone number, town, message, link `href`, link text, query string or URL. `whatsapp_form` means WhatsApp opened with the enquiry: the site cannot confirm that the visitor pressed send.
 
+## Landing attribution values
+
+`doris_page_view` and the GTM setup push carry only these fixed attribution values, from `getLandingAttribution` in `lib/analytics.ts`. Anything else gives `(direct)` / `(none)` / `(not set)`, and a duplicated parameter counts as missing. Raw URLs and query strings are never pushed. An approved referrer contributes only its origin, for example `https://www.justdial.com/`.
+
+| Parameter | Allowed values |
+| --- | --- |
+| `doris_campaign_source` | `google`, `gemini`, `chatgpt`, `claude`, `facebook`, `instagram`, `bing`, `linkedin`, `youtube`, `whatsapp`, `justdial`, `indiamart`, `apple_maps`, `newsletter`, `dealer`, or `(direct)` |
+| `doris_campaign_medium` | `organic`, `referral`, `social`, `paid_social`, `cpc`, `email`, `offline`, or `(none)` |
+| `doris_campaign_name` | `geo-2027`, `gbp`, or `(not set)` |
+
+GEO-045 added the directory listings, each with medium `referral`. Referrer hosts: `justdial.com` and `www.justdial.com` → `justdial`; `indiamart.com`, `www.indiamart.com`, `m.indiamart.com` and `dir.indiamart.com` → `indiamart`; `maps.apple.com` → `apple_maps`. Tagged listing links use `utm_source=<source>&utm_medium=referral&utm_campaign=geo-2027`.
+
 ## GTM (container `GTM-PNRXJQFT`, current recorded version 4)
 
 1. **Data Layer Variables** (Data Layer Version 2, no default value):
