@@ -56,21 +56,28 @@ export const districts: District[] = [
     // No dealers yet: they are added after the GEO-040 calls, only with permission.
     dealers: [],
     installationPhotos: [
+      // Captions from Management, 15 Dec 2026 (GEO-044 section 9). No months were supplied.
       {
-        // TODO(caption): replace with the town and month/year once Management supplies them (GEO-044 section 9).
         src: `${photoDir}/installation-overhead-tank.jpg`,
-        alt: 'A white DORIS 5 layer water tank installed on a steel stand on a rooftop, with two workers beside it',
-        caption: 'DORIS installation, Malappuram district',
+        alt: 'A white DORIS water tank installed on a steel stand on a rooftop, with two men beside it',
+        caption: 'DORIS overhead tank on a steel stand, Manjeri',
         width: 960,
         height: 1280,
       },
       {
-        // TODO(caption): replace with the town and month/year once Management supplies them (GEO-044 section 9).
         src: `${photoDir}/installation-septic-tanks.jpg`,
         alt: 'Two orange DORIS septic tanks being placed side by side in an excavated pit by workers',
-        caption: 'DORIS installation, Malappuram district',
+        caption: 'DORIS septic tanks being installed, Manjeri',
         width: 1600,
         height: 900,
+      },
+      {
+        // Kalikavu is the photo location only; it is not a confirmed delivery town.
+        src: `${photoDir}/installation-overhead-1000l-stand.jpg`,
+        alt: 'A white DORIS 1000 litre water tank on a steel stand',
+        caption: 'DORIS 1000 L tank on a stand, Kalikavu',
+        width: 475,
+        height: 809,
       },
     ],
     factoryPhotos: [

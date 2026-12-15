@@ -203,9 +203,9 @@ export default async function DistrictPage({ params }: DistrictPageProps) {
       <section aria-labelledby="installations-heading" className="geo031-section">
         <div className="geo031-shell">
           <h2 id="installations-heading" className="geo031-title">Installations in {district.name}</h2>
-          <div className="mt-8 grid items-start gap-6 md:grid-cols-2">
+          <div className="mt-8 grid items-start gap-6 md:grid-cols-3">
             {district.installationPhotos.map((photo) => (
-              <Photo key={photo.src} photo={photo} sizes="(min-width: 768px) 50vw, 100vw" />
+              <Photo key={photo.src} photo={photo} sizes="(min-width: 768px) 33vw, 100vw" />
             ))}
           </div>
         </div>
