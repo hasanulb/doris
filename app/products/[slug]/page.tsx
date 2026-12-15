@@ -8,9 +8,11 @@ import { ProductCard } from '@/components/product-card'
 import { ProductMaterialSection } from '@/components/product-material-section'
 import { getGoogleReviewsConfig } from '@/lib/google-reviews-server'
 import { guides } from '@/lib/guides'
+import { productLanguageAlternates } from '@/lib/product-language'
 import { productMaterial } from '@/lib/product-material'
 import { dorisContact, getProductFaqs, getProductJsonLd, jsonLdScript } from '@/lib/product-structured-data'
 import { getProductBySlug, products, sizeSummary } from '@/lib/products'
+import { getMlProductBySlug, mlLabels } from '@/lib/products-ml'
 
 const hoppySizes = {
   'hoppy-measuring': { width: 213, height: 440 },
@@ -41,7 +43,11 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 
   return {
     ...product.pageMetadata,
-    alternates: { canonical: `/products/${product.slug}` },
+    alternates: {
+      canonical: `/products/${product.slug}`,
+      // GEO-048: hreflang only when the Malayalam page exists.
+      ...(getMlProductBySlug(product.slug) ? { languages: productLanguageAlternates(product.slug) } : {}),
+    },
     openGraph: {
       title: product.pageMetadata.title,
       description: product.pageMetadata.description,
@@ -85,15 +91,22 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
       <div className="geo031-hero pb-12 pt-28 sm:pt-32">
         <div className="geo031-shell">
-          <nav aria-label="Breadcrumb" className="mb-8 text-sm text-[#6e6e73]">
-            <ol className="flex flex-wrap items-center gap-2">
-              <li><Link href="/" className="hover:text-[#00584e]">Home</Link></li>
-              <li aria-hidden="true">/</li>
-              <li><Link href="/products" className="hover:text-[#00584e]">Products</Link></li>
-              <li aria-hidden="true">/</li>
-              <li aria-current="page" className="font-medium text-[#1d1d1f]">{product.name}</li>
-            </ol>
-          </nav>
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-4 text-sm">
+            <nav aria-label="Breadcrumb" className="text-[#6e6e73]">
+              <ol className="flex flex-wrap items-center gap-2">
+                <li><Link href="/" className="hover:text-[#00584e]">Home</Link></li>
+                <li aria-hidden="true">/</li>
+                <li><Link href="/products" className="hover:text-[#00584e]">Products</Link></li>
+                <li aria-hidden="true">/</li>
+                <li aria-current="page" className="font-medium text-[#1d1d1f]">{product.name}</li>
+              </ol>
+            </nav>
+            {getMlProductBySlug(product.slug) && (
+              <a href={`/ml/products/${product.slug}`} hrefLang="ml" lang="ml" className="font-semibold text-[#00584e] hover:underline">
+                {mlLabels.readInMalayalam}
+              </a>
+            )}
+          </div>
 
           <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
             <figure className="overflow-hidden rounded-[2rem] border border-[#e2e6e5] bg-white">

@@ -159,7 +159,9 @@ export function getContactEventPayload(
     if (!districtSlugs.includes(pathname.slice('/water-tanks/'.length))) return null
     pageType = 'district'
   } else {
-    const slug = pathname.startsWith('/products/') ? pathname.slice('/products/'.length) : undefined
+    // GEO-048: the Malayalam product pages (/ml/products/<slug>) report the same page type and product.
+    const productPath = pathname.startsWith('/ml/products/') ? pathname.slice('/ml'.length) : pathname
+    const slug = productPath.startsWith('/products/') ? productPath.slice('/products/'.length) : undefined
     if (!slug || !productSlugs.includes(slug)) return null
     pageType = 'product'
     product = slug

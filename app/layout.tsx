@@ -10,6 +10,7 @@ import { getGoogleReviewsConfig } from '@/lib/google-reviews-server'
 import { districts } from '@/lib/districts'
 import { guides } from '@/lib/guides'
 import { products } from '@/lib/products'
+import { mlProducts } from '@/lib/products-ml'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.dorisglobal.com'),
@@ -46,6 +47,7 @@ export default function RootLayout({
     '/': 'DORIS | Water Storage Tanks',
     '/products': 'Products | DORIS',
     ...Object.fromEntries(products.map(({ slug, name }) => [`/products/${slug}`, name])),
+    ...Object.fromEntries(mlProducts.map(({ slug, pageTitle }) => [`/ml/products/${slug}`, pageTitle])),
     ...Object.fromEntries(guides.map(({ slug, metaTitle }) => [`/guides/${slug}`, metaTitle])),
     ...Object.fromEntries(districts.map(({ slug, metaTitle }) => [`/water-tanks/${slug}`, metaTitle])),
   }
