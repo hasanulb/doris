@@ -8,6 +8,7 @@ const footerGuides = [
   { href: '/guides/1000-litre-water-tank-size-guide', label: '1,000 L tank size guide' },
   { href: '/guides/septic-tank-size-guide', label: 'Septic tank size guide' },
   { href: '/guides/what-is-lldpe-water-tank', label: 'What is LLDPE?' },
+  { href: '/water-tanks/malappuram', label: 'Water tanks in Malappuram' },
 ] as const
 
 export function SiteFooter({ reviewsUrl = dorisGoogleReviewsUrl, writeReviewUrl }: {

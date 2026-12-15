@@ -84,7 +84,7 @@ export default async function DistrictPage({ params }: DistrictPageProps) {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteOrigin}/` },
-          { '@type': 'ListItem', position: 2, name: 'Water tanks', item: `${siteOrigin}/products` },
+          { '@type': 'ListItem', position: 2, name: 'Products', item: `${siteOrigin}/products` },
           { '@type': 'ListItem', position: 3, name: district.name, item: url },
         ],
       },
@@ -101,7 +101,7 @@ export default async function DistrictPage({ params }: DistrictPageProps) {
             <ol className="flex flex-wrap items-center gap-2">
               <li><Link href="/" className="hover:text-[#00584e]">Home</Link></li>
               <li aria-hidden="true">/</li>
-              <li><Link href="/products" prefetch={false} className="hover:text-[#00584e]">Water tanks</Link></li>
+              <li><Link href="/products" prefetch={false} className="hover:text-[#00584e]">Products</Link></li>
               <li aria-hidden="true">/</li>
               <li aria-current="page" className="font-medium text-[#1d1d1f]">{district.name}</li>
             </ol>
@@ -178,8 +178,8 @@ export default async function DistrictPage({ params }: DistrictPageProps) {
             <div className="geo031-panel mt-8 max-w-3xl">
               <h3 className="text-xl font-semibold">Buy direct from the factory in Manjeri</h3>
               <p className="mt-2 leading-relaxed text-[#515154]">
-                DORIS has no dealers listed in {district.name} district yet. Order directly from the factory by phone or WhatsApp, or send
-                the enquiry form below.
+                Dealer details for {district.name} district will be added here once each dealer has confirmed them. Until then, order
+                directly from the factory by phone or WhatsApp, or send the enquiry form below.
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <a data-doris-contact="phone" data-doris-placement="district_cta" href={`tel:${dorisContact.phoneE164}`} className="geo031-button">
@@ -217,9 +217,9 @@ export default async function DistrictPage({ params }: DistrictPageProps) {
           <p className="geo031-lead mt-4 max-w-3xl">
             DORIS makes its tanks at its factory in Manjeri and delivers them from there.
           </p>
-          <div className="mt-8 grid items-start gap-6 md:grid-cols-3">
+          <div className="mt-8 grid items-start gap-6 md:grid-cols-2">
             {district.factoryPhotos.map((photo) => (
-              <Photo key={photo.src} photo={photo} sizes="(min-width: 768px) 33vw, 100vw" />
+              <Photo key={photo.src} photo={photo} sizes="(min-width: 768px) 50vw, 100vw" />
             ))}
           </div>
         </div>

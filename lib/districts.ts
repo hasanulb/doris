@@ -50,10 +50,10 @@ export const districts: District[] = [
       'DORIS makes water tanks and septic tanks in Manjeri and delivers direct from the factory to 8 towns in Malappuram district, with installation in 4 of them.',
     title: 'DORIS water tanks in Malappuram',
     intro:
-      'DORIS makes its water tanks and septic tanks at its factory in Manjeri, in Malappuram district, and delivers them directly from the factory to towns across the district.',
+      'DORIS makes its water tanks and septic tanks at its factory in Manjeri, in Malappuram district, and delivers them directly from the factory to the towns listed below.',
     deliveryTowns: ['Manjeri', 'Malappuram', 'Perinthalmanna', 'Tirur', 'Nilambur', 'Kondotty', 'Kottakkal', 'Ponnani'],
     installTowns: ['Manjeri', 'Malappuram', 'Nilambur', 'Kondotty'],
-    // No dealers yet: they are added after the GEO-040 calls, only with permission.
+    // DORIS has dealers here (GEO-040 register, REPORTED), but none is verified or permitted for publication yet.
     dealers: [],
     installationPhotos: [
       // Captions from Management, 15 Dec 2026 (GEO-044 section 9). No months were supplied.
@@ -81,13 +81,6 @@ export const districts: District[] = [
       },
     ],
     factoryPhotos: [
-      {
-        src: `${photoDir}/factory-floor-manjeri.jpg`,
-        alt: 'The DORIS factory floor in Manjeri, with the DORIS sign, moulds and finished white tanks',
-        caption: 'The DORIS factory floor in Manjeri',
-        width: 1200,
-        height: 1600,
-      },
       {
         src: `${photoDir}/delivery-loading-factory.jpg`,
         alt: 'Workers loading black and white DORIS tanks onto a DORIS pickup outside the factory',
@@ -125,8 +118,9 @@ export const districts: District[] = [
           'Yes. DORIS delivers to Tirur and Ponnani directly from the factory. Installation is available in Manjeri, Malappuram, Nilambur and Kondotty.',
       },
       {
-        question: 'Are there DORIS dealers in Malappuram district?',
-        answer: 'Not yet. Buy direct from the DORIS factory in Manjeri by phone or WhatsApp on +91 95628 45000.',
+        question: 'Can I buy DORIS from a dealer in Malappuram district?',
+        answer:
+          'DORIS also sells through dealers in the district. Their details will be listed here once each dealer has confirmed them. You can always buy direct from the factory in Manjeri by phone or WhatsApp on +91 95628 45000.',
       },
     ],
     malayalamSummary:
