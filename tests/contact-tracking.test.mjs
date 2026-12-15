@@ -88,6 +88,25 @@ test('district pages give page type district and no product (GEO-044)', () => {
   assert.equal(at(event('dealer_phone', 'district_dealer', 'Shop name'), '/water-tanks/malappuram').doris_enquiry_district, '(not set)')
 })
 
+test('the Kozhikode district page reuses the same fixed values (GEO-044)', () => {
+  const districtSlugs = ['malappuram', 'kozhikode']
+  const at = (detail, path) => getContactEventPayload(detail, path, slugs, guideSlugs, districtSlugs)
+  assert.deepEqual(at(event('dealer_phone', 'district_dealer'), '/water-tanks/kozhikode'), {
+    event: 'doris_contact_click',
+    doris_contact_method: 'dealer_phone',
+    doris_contact_placement: 'district_dealer',
+    doris_page_type: 'district',
+    doris_product: '(none)',
+    doris_enquiry_district: '(not set)',
+  })
+  const form = at(event('whatsapp_form', 'district_cta', 'kozhikode'), '/water-tanks/kozhikode')
+  assert.equal(form.doris_enquiry_district, 'kozhikode')
+  assert.equal(form.doris_page_type, 'district')
+  assert.equal(at(event('dealer_phone', 'district_dealer', '+919744140275'), '/water-tanks/kozhikode').doris_enquiry_district, '(not set)')
+  assert.equal(at(event('phone', 'district_cta'), '/water-tanks/kannur'), null)
+  assert.equal(at(event('phone', 'district_cta'), '/water-tanks/kasaragod'), null)
+})
+
 test('Malayalam product pages report page type product (GEO-048)', () => {
   const ml = getContactEventPayload(event('phone', 'product_hero'), '/ml/products/easy-clean-tank', slugs)
   assert.equal(ml.doris_page_type, 'product')
