@@ -3,7 +3,7 @@
 // any other /water-tanks/<district> returns 404.
 
 import type { EnquiryDistrict } from '@/lib/analytics'
-import { malappuramDealers } from '@/lib/district-dealers'
+import { kozhikodeDealers, malappuramDealers } from '@/lib/district-dealers'
 
 export type DistrictPhoto = {
   src: string
@@ -34,16 +34,29 @@ export type District = {
   title: string
   intro: string
   deliveryTowns: string[]
+  /** Empty where DORIS does not install; installNote then says so. */
   installTowns: string[]
   dealers: DistrictDealer[]
   installationPhotos: DistrictPhoto[]
   factoryPhotos: DistrictPhoto[]
-  septicPhoto: DistrictPhoto
+  septicPhoto?: DistrictPhoto
   faqs: { question: string; answer: string }[]
   malayalamSummary: string
+  /**
+   * Dealer-led layout (Kozhikode): 'Where to buy' comes first, then a delivery section with
+   * these texts. Districts without it keep the Malappuram layout unchanged.
+   */
+  dealerLed?: {
+    dealerIntro: string
+    deliveryText: string
+    installNote: string
+    photosHeading: string
+    dealerPhotos: DistrictPhoto[]
+  }
 }
 
 const photoDir = '/images/district/malappuram'
+const kozhikodePhotoDir = '/images/district/kozhikode'
 
 export const districts: District[] = [
   {
@@ -135,6 +148,80 @@ export const districts: District[] = [
     ],
     malayalamSummary:
       'മലപ്പുറം ജില്ലയിലെ മഞ്ചേരിയിലാണ് DORIS വാട്ടർ ടാങ്കുകൾ നിർമ്മിക്കുന്നത്. മഞ്ചേരി, മലപ്പുറം, പെരിന്തൽമണ്ണ, തിരൂർ, നിലമ്പൂർ, കൊണ്ടോട്ടി, കോട്ടക്കൽ, പൊന്നാനി എന്നിവിടങ്ങളിലേക്ക് ഫാക്ടറിയിൽ നിന്ന് നേരിട്ട് ഡെലിവറി ചെയ്യുന്നു. മഞ്ചേരി, മലപ്പുറം, നിലമ്പൂർ, കൊണ്ടോട്ടി എന്നിവിടങ്ങളിൽ ടാങ്ക് ഫിറ്റിംഗും ചെയ്തു കൊടുക്കുന്നു. ടാങ്കിന്റെ അളവും ഡെലിവറിയും അറിയാൻ WhatsApp-ൽ ഞങ്ങളെ ബന്ധപ്പെടുക.',
+  },
+  {
+    // GEO-044 Kozhikode spec, 15 Dec 2026. DORIS does not install in Kozhikode district:
+    // no text here may say or imply that DORIS or a dealer installs tanks there.
+    slug: 'kozhikode',
+    name: 'Kozhikode',
+    metaTitle: 'Water Tanks in Kozhikode: 40 Dealers and Factory Delivery | DORIS',
+    metaDescription:
+      'Find 40 shops selling DORIS water tanks across Kozhikode district, from Vadakara to Thamarassery. Direct factory delivery to Kozhikode, Feroke, Ramanattukara, Vadakara and Narikkuni.',
+    title: 'DORIS water tanks in Kozhikode',
+    intro:
+      '40 shops across Kozhikode district sell DORIS water tanks. DORIS also delivers directly from its factory in Manjeri to Kozhikode, Feroke, Ramanattukara, Vadakara and Narikkuni.',
+    deliveryTowns: ['Kozhikode', 'Feroke', 'Ramanattukara', 'Vadakara', 'Narikkuni'],
+    installTowns: [],
+    dealers: kozhikodeDealers,
+    installationPhotos: [],
+    factoryPhotos: [],
+    dealerLed: {
+      dealerIntro: 'Call the shop to check which tanks and sizes it has in stock.',
+      deliveryText:
+        'DORIS delivers directly from the factory to Kozhikode, Feroke, Ramanattukara, Vadakara and Narikkuni.',
+      installNote:
+        "DORIS's own installation team works in Manjeri, Malappuram, Nilambur and Kondotty. It does not install in Kozhikode district.",
+      photosHeading: 'DORIS tanks at shops in Kozhikode',
+      // Photos and captions from Management, 15 Dec 2026. Number plates blurred; no dates (WhatsApp send dates only).
+      dealerPhotos: [
+        {
+          src: `${kozhikodePhotoDir}/dealer-power-perambra.jpg`,
+          alt: 'A white DORIS 5-layer water tank on a metal stand outside an electrical and plumbing shop',
+          caption: 'DORIS tank outside Power Electricals & Plumbing, Perambra',
+          width: 960,
+          height: 1280,
+        },
+        {
+          src: `${kozhikodePhotoDir}/dealer-noble-thiruvallur.jpg`,
+          alt: 'Two white DORIS water tanks in plastic wrap on the ground in front of an electrical and plumbing shop',
+          caption: 'DORIS tanks at Noble Electrical and Plumbing, Thiruvallur',
+          width: 1280,
+          height: 960,
+        },
+        {
+          src: `${kozhikodePhotoDir}/dealer-nova-perambra.jpg`,
+          alt: 'A black and a white DORIS water tank in plastic wrap at a shop front at night, with other tanks behind',
+          caption: 'DORIS tanks at Nova Builders, Perambra',
+          width: 720,
+          height: 960,
+        },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Do you deliver to Kozhikode city?',
+        answer:
+          'Yes. DORIS delivers directly from its factory in Manjeri to Kozhikode city, Feroke, Ramanattukara, Vadakara and Narikkuni.',
+      },
+      {
+        question: 'Where can I buy DORIS in Vadakara or Perambra?',
+        answer:
+          "Several shops in the north of the district sell DORIS, including in Vadakara, Thiruvallur, Orkkatteri and Perambra. See the list under 'Where to buy' and call the shop to check stock.",
+      },
+      {
+        question: 'Does DORIS install tanks in Kozhikode?',
+        answer:
+          'No. DORIS installs tanks in Manjeri, Malappuram, Nilambur and Kondotty only. In Kozhikode district, DORIS delivers the tank and you arrange the fitting.',
+      },
+      {
+        question: 'Can I order straight from the factory?',
+        answer:
+          'Yes. Call or WhatsApp DORIS on +91 95628 45000. Delivery is direct to Kozhikode, Feroke, Ramanattukara, Vadakara and Narikkuni.',
+      },
+    ],
+    // Approved by Management as written, 15 Dec 2026 (spec section 7).
+    malayalamSummary:
+      'കോഴിക്കോട് ജില്ലയിലെ 40 കടകളിൽ DORIS വാട്ടർ ടാങ്കുകൾ ലഭ്യമാണ്. മലപ്പുറം ജില്ലയിലെ മഞ്ചേരിയിലുള്ള ഫാക്ടറിയിൽ നിന്ന് കോഴിക്കോട്, ഫറോക്ക്, രാമനാട്ടുകര, വടകര, നരിക്കുനി എന്നിവിടങ്ങളിലേക്ക് നേരിട്ട് ഡെലിവറി ചെയ്യുന്നു. സ്റ്റോക്ക് അറിയാൻ കടയിലേക്ക് വിളിക്കുക, അല്ലെങ്കിൽ WhatsApp-ൽ ഞങ്ങളെ ബന്ധപ്പെടുക.',
   },
 ]
 
