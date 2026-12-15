@@ -3,6 +3,7 @@
 // any other /water-tanks/<district> returns 404.
 
 import type { EnquiryDistrict } from '@/lib/analytics'
+import { malappuramDealers } from '@/lib/district-dealers'
 
 export type DistrictPhoto = {
   src: string
@@ -12,14 +13,17 @@ export type DistrictPhoto = {
   height: number
 }
 
-/** A dealer is listed only once it matches a GEO-040 register row with permission recorded. */
+/**
+ * A dealer is listed only once it matches a GEO-040 register row with permission recorded.
+ * Phone, Maps link and stocked products are shown only when verified; never generated.
+ */
 export type DistrictDealer = {
   name: string
   town: string
-  phoneE164: string
-  phoneDisplay: string
-  mapsUrl: string
-  products: string[]
+  phoneE164?: string
+  phoneDisplay?: string
+  mapsUrl?: string
+  products?: string[]
 }
 
 export type District = {
@@ -47,14 +51,13 @@ export const districts: District[] = [
     name: 'Malappuram',
     metaTitle: 'Water Tanks in Malappuram: Delivery and Installation | DORIS',
     metaDescription:
-      'DORIS makes water tanks and septic tanks in Manjeri and delivers direct from the factory to 8 towns in Malappuram district, with installation in 4 of them.',
+      'DORIS makes water tanks and septic tanks in Manjeri. Find 34 DORIS dealers in Malappuram district, with direct factory delivery to 8 towns and installation in 4.',
     title: 'DORIS water tanks in Malappuram',
     intro:
       'DORIS makes its water tanks and septic tanks at its factory in Manjeri, in Malappuram district, and delivers them directly from the factory to the towns listed below.',
     deliveryTowns: ['Manjeri', 'Malappuram', 'Perinthalmanna', 'Tirur', 'Nilambur', 'Kondotty', 'Kottakkal', 'Ponnani'],
     installTowns: ['Manjeri', 'Malappuram', 'Nilambur', 'Kondotty'],
-    // DORIS has dealers here (GEO-040 register, REPORTED), but none is verified or permitted for publication yet.
-    dealers: [],
+    dealers: malappuramDealers,
     installationPhotos: [
       // Captions from Management, 15 Dec 2026 (GEO-044 section 9). No months were supplied.
       {
@@ -127,7 +130,7 @@ export const districts: District[] = [
       {
         question: 'Can I buy DORIS from a dealer in Malappuram district?',
         answer:
-          'DORIS also sells through dealers in the district. Their details will be listed here once each dealer has confirmed them. You can always buy direct from the factory in Manjeri by phone or WhatsApp on +91 95628 45000.',
+          "Yes. The shops listed under 'Where to buy' on this page sell DORIS tanks. Call the shop to check stock, or buy direct from the factory in Manjeri by phone or WhatsApp on +91 95628 45000.",
       },
     ],
     malayalamSummary:

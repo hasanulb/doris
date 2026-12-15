@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { EnquiryForm } from '@/components/enquiry-form'
-import { districts, getDistrictBySlug, type DistrictPhoto } from '@/lib/districts'
+import { districts, getDistrictBySlug, type DistrictDealer, type DistrictPhoto } from '@/lib/districts'
 import { guides } from '@/lib/guides'
 import { dorisContact, jsonLdScript, organization, siteOrigin } from '@/lib/product-structured-data'
 import { products } from '@/lib/products'
@@ -55,6 +55,13 @@ function Photo({ photo, sizes, className = '' }: { photo: DistrictPhoto; sizes: 
       <figcaption className="px-2 pb-1 pt-3 text-sm text-[#515154]">{photo.caption}</figcaption>
     </figure>
   )
+}
+
+/** Dealers grouped by town, keeping the data order (sorted by town, then name). */
+function dealersByTown(dealers: DistrictDealer[]): [string, DistrictDealer[]][] {
+  const groups = new Map<string, DistrictDealer[]>()
+  for (const dealer of dealers) groups.set(dealer.town, [...(groups.get(dealer.town) ?? []), dealer])
+  return [...groups]
 }
 
 function TownList({ towns }: { towns: string[] }) {
@@ -150,53 +157,77 @@ export default async function DistrictPage({ params }: DistrictPageProps) {
       <section aria-labelledby="buy-heading" className="geo031-section geo031-section-alt">
         <div className="geo031-shell">
           <h2 id="buy-heading" className="geo031-title">Where to buy in {district.name}</h2>
-          {district.dealers.length ? (
-            <ul className="mt-8 grid gap-6 md:grid-cols-2">
-              {district.dealers.map((dealer) => (
-                <li key={dealer.name} className="geo031-panel">
-                  <h3 className="text-xl font-semibold">{dealer.name}</h3>
-                  <p className="mt-1 text-[#515154]">{dealer.town}</p>
-                  <p className="mt-3 text-sm text-[#515154]">Stocks: {dealer.products.join(', ')}</p>
-                  <div className="mt-5 flex flex-wrap gap-3">
-                    <a data-doris-contact="dealer_phone" data-doris-placement="district_dealer" href={`tel:${dealer.phoneE164}`} className="geo031-button">
-                      Call {dealer.phoneDisplay}
-                    </a>
-                    <a
-                      data-doris-contact="dealer_directions" data-doris-placement="district_dealer"
-                      href={dealer.mapsUrl}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="geo031-button geo031-button-secondary"
-                    >
-                      Directions
-                    </a>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <div className="geo031-panel mt-8 max-w-3xl">
-              <h3 className="text-xl font-semibold">Buy direct from the factory in Manjeri</h3>
-              <p className="mt-2 leading-relaxed text-[#515154]">
-                Dealer details for {district.name} district will be added here once each dealer has confirmed them. Until then, order
-                directly from the factory by phone or WhatsApp, or send the enquiry form below.
+          {district.dealers.length > 0 && (
+            <>
+              <p className="geo031-lead mt-4 max-w-3xl">
+                These shops sell DORIS tanks in {district.name} district. Call the shop to check which tanks and sizes it has in stock,
+                or buy direct from the factory in Manjeri.
               </p>
-              <div className="mt-5 flex flex-wrap gap-3">
-                <a data-doris-contact="phone" data-doris-placement="district_cta" href={`tel:${dorisContact.phoneE164}`} className="geo031-button">
-                  Call {dorisContact.phoneDisplay}
-                </a>
-                <a
-                  data-doris-contact="whatsapp_chat" data-doris-placement="district_cta"
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="geo031-button geo031-button-secondary"
-                >
-                  WhatsApp DORIS
-                </a>
+              <div className="mt-8 gap-x-8 sm:columns-2 lg:columns-3">
+                {dealersByTown(district.dealers).map(([town, dealers]) => (
+                  <section key={town} aria-label={town} className="mb-6 break-inside-avoid">
+                    <h3 className="text-sm font-semibold uppercase tracking-wide text-[#00584e]">{town}</h3>
+                    <ul className="mt-2 space-y-3">
+                      {dealers.map((dealer) => (
+                        <li key={dealer.name} className="border-b border-black/5 pb-3">
+                          <p className="font-semibold text-[#1d1d1f]">{dealer.name}</p>
+                          {dealer.products?.length ? (
+                            <p className="mt-1 text-sm text-[#515154]">Stocks: {dealer.products.join(', ')}</p>
+                          ) : null}
+                          {dealer.phoneE164 || dealer.mapsUrl ? (
+                            <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                              {dealer.phoneE164 ? (
+                                <a
+                                  data-doris-contact="dealer_phone" data-doris-placement="district_dealer"
+                                  href={`tel:${dealer.phoneE164}`}
+                                  className="font-semibold text-[#00584e] underline-offset-4 hover:underline"
+                                >
+                                  Call {dealer.phoneDisplay}
+                                </a>
+                              ) : null}
+                              {dealer.mapsUrl ? (
+                                <a
+                                  data-doris-contact="dealer_directions" data-doris-placement="district_dealer"
+                                  href={dealer.mapsUrl}
+                                  target="_blank"
+                                  rel="noreferrer noopener"
+                                  className="font-semibold text-[#00584e] underline-offset-4 hover:underline"
+                                >
+                                  Directions
+                                </a>
+                              ) : null}
+                            </div>
+                          ) : null}
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
               </div>
-            </div>
+            </>
           )}
+          <div className="geo031-panel mt-8 max-w-3xl">
+            <h3 className="text-xl font-semibold">Buy direct from the factory in Manjeri</h3>
+            <p className="mt-2 leading-relaxed text-[#515154]">
+              {district.dealers.length
+                ? 'You can also order directly from the factory by phone or WhatsApp, or send the enquiry form below.'
+                : `Dealer details for ${district.name} district will be added here once each dealer has confirmed them. Until then, order directly from the factory by phone or WhatsApp, or send the enquiry form below.`}
+            </p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <a data-doris-contact="phone" data-doris-placement="district_cta" href={`tel:${dorisContact.phoneE164}`} className="geo031-button">
+                Call {dorisContact.phoneDisplay}
+              </a>
+              <a
+                data-doris-contact="whatsapp_chat" data-doris-placement="district_cta"
+                href={whatsappUrl}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="geo031-button geo031-button-secondary"
+              >
+                WhatsApp DORIS
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
