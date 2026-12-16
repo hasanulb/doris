@@ -613,7 +613,6 @@ export const guides: Guide[] = [
   {
     // GEO-049, spec of 16 December 2026 (facts: GEO-049_sales_answers.md and lib/products.ts).
     // Prices approved by Management for this guide only, including GST, with free delivery.
-    // Gate G5 (Malayalam summary) was still open at release, so the summary is left off.
     // G6 is open, so the 2-layer size stays "Ask DORIS".
     slug: '5000-litre-water-tank',
     reviewedDate: '2026-12-16',
@@ -799,6 +798,9 @@ export const guides: Guide[] = [
           'From ₹34,500 for the 2 layer black to ₹39,500 for the 3 layer white or yellow, including GST, with free delivery from Ernakulam to Kasaragod. Call DORIS to confirm.',
       },
     ],
+    // Gate G5 closed: approved by Management as written, 16 December 2026.
+    malayalamSummary:
+      'DORIS 5,000 ലിറ്റർ വാട്ടർ ടാങ്ക് മലപ്പുറം ജില്ലയിലെ മഞ്ചേരിയിൽ ഓർഡർ അനുസരിച്ച് നിർമ്മിക്കുന്നു. 2 ലെയർ, 3 ലെയർ ടാങ്കുകൾ ലഭ്യമാണ്. ആറ് ഫ്ലാറ്റുകളിലെ 24 പേർക്ക് ഏകദേശം ഒന്നര ദിവസത്തേക്കുള്ള വെള്ളം ഇതിൽ സൂക്ഷിക്കാം. വിലയും ഡെലിവറിയും അറിയാൻ WhatsApp-ൽ ഞങ്ങളെ ബന്ധപ്പെടുക.',
     sources: [
       '[IS 1172:1993, *Basic requirements for water supply, drainage and sanitation*](https://law.resource.org/pub/in/bis/S03/is.1172.1993.pdf): clause 4.1',
       'DORIS product pages: dimension tables',
