@@ -8,6 +8,7 @@ const footerGuides = [
   { href: '/guides/1000-litre-water-tank-size-guide', label: '1,000 L tank size guide' },
   { href: '/guides/septic-tank-size-guide', label: 'Septic tank size guide' },
   { href: '/guides/what-is-lldpe-water-tank', label: 'What is LLDPE?' },
+  { href: '/guides/5000-litre-water-tank', label: '5,000 L tank guide' },
   { href: '/water-tanks/malappuram', label: 'Water tanks in Malappuram' },
   { href: '/water-tanks/kozhikode', label: 'Water tanks in Kozhikode' },
 ] as const

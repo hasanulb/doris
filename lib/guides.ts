@@ -10,6 +10,10 @@ export type GuideBlock =
   | { type: 'ul'; items: string[] }
   | { type: 'ol'; items: { text: string; items?: string[] }[] }
   | { type: 'table'; caption: string; columns: string[]; rows: string[][] }
+  /** GEO-049: photos shown side by side, each with a caption. */
+  | { type: 'img'; images: GuideImage[] }
+
+export type GuideImage = { src: string; alt: string; caption: string; width: number; height: number }
 
 export type GuideSection = { heading: string; blocks: GuideBlock[] }
 
@@ -22,6 +26,10 @@ export type Guide = {
   sections: GuideSection[]
   faqs: { question: string; answer: string }[]
   sources: string[]
+  /** Overrides guidesReviewedDate for a guide released later (GEO-049). */
+  reviewedDate?: string
+  /** Optional Malayalam summary, shown in a lang="ml" block after the FAQs (GEO-049). */
+  malayalamSummary?: string
 }
 
 /** Release date, shown as "Last reviewed" and used for datePublished and dateModified. */
@@ -273,6 +281,8 @@ export const guides: Guide[] = [
               '1,500 L lasts a family of four about 2.8 days, or a family of six about 1.9 days.',
             ],
           },
+          // GEO-049: link to the 5,000 L guide.
+          { type: 'p', text: 'For flats and larger buildings, see the [5,000 litre guide](/guides/5000-litre-water-tank).' },
         ],
       },
       {
@@ -598,6 +608,204 @@ export const guides: Guide[] = [
       'OPaL, OPaLene LLDPE T3804 product data sheet (PARC/2022/06-02), as published on the DORIS website',
       '[IS 12701:1996 with amendments](https://law.resource.org/pub/in/bis/S03/is.12701.1996.pdf): clauses 1.1, 1.1.1, 3.1, 4.1–4.3 and 7.6',
       'DORIS product pages: layer descriptions, the Easy Clean weight and the 4 Layer Foam insulation',
+    ],
+  },
+  {
+    // GEO-049, spec of 16 December 2026 (facts: GEO-049_sales_answers.md and lib/products.ts).
+    // Prices approved by Management for this guide only, including GST, with free delivery.
+    // Before Production: gate G5 (Malayalam summary) must close, or the summary comes off.
+    // G6 is open, so the 2-layer size stays "Ask DORIS".
+    slug: '5000-litre-water-tank',
+    reviewedDate: '2026-12-16',
+    metaTitle: '5,000 Litre Water Tank: Price, Size, Weight and Uses | DORIS',
+    metaDescription:
+      'DORIS 5,000 L water tank prices, size (1,850 × 2,000 mm), weight, and how many people or flats it serves. Made to order in Manjeri, Kerala.',
+    title: '5,000 litre water tank: price, size and who it suits',
+    shortAnswer:
+      'a 5,000 L tank holds about one and a half days of water for 24 people, such as six flats of four, at the IS 1172 planning figure of 135 L per person per day. The round DORIS 3 Layer 5,000 L tank is 1,850 mm across and 2,000 mm high. When full it weighs over 5 tonnes, so it needs a firm, level base. DORIS makes it to order in Manjeri, Kerala, in 2-layer and 3-layer versions.',
+    sections: [
+      {
+        heading: 'How many people does a 5,000 L tank serve?',
+        blocks: [
+          {
+            type: 'p',
+            text: 'IS 1172:1993 gives planning figures of 135 to 200 L per person per day for city homes with flush toilets. At those figures:',
+          },
+          {
+            type: 'table',
+            caption: 'How long a full 5,000 L tank lasts',
+            columns: ['People', 'Daily use at 135 L each', 'Daily use at 200 L each', 'Days at 135 L', 'Days at 200 L'],
+            rows: [
+              ['10', '1,350 L', '2,000 L', '3.7', '2.5'],
+              ['15', '2,025 L', '3,000 L', '2.5', '1.7'],
+              ['20', '2,700 L', '4,000 L', '1.9', '1.3'],
+              ['25', '3,375 L', '5,000 L', '1.5', '1.0'],
+              ['30', '4,050 L', '6,000 L', '1.2', '0.8'],
+              ['40', '5,400 L', '8,000 L', '0.9', '0.6'],
+            ],
+          },
+          {
+            type: 'p',
+            text: '**Tank size = people × litres per person per day × days of storage.** For example, a building of six flats with four people each (24 people) uses about 3,240 L a day at 135 L each, so a 5,000 L tank lasts about 1.5 days. At 200 L each it uses 4,800 L, and the tank lasts about a day.',
+          },
+        ],
+      },
+      {
+        heading: 'Size and weight',
+        blocks: [
+          {
+            type: 'table',
+            caption: 'DORIS 5,000 L tank',
+            columns: ['', '3 layer', '2 layer'],
+            rows: [
+              ['Outside size', '1,850 mm diameter × 2,000 mm high', 'Ask DORIS'],
+              ['Empty weight', '125 kg', '106 kg'],
+              ['Full weight (approx.)', '5,125 kg', '5,106 kg'],
+            ],
+          },
+          {
+            type: 'ul',
+            items: [
+              'A litre of water weighs about 1 kg, so a full tank puts over 5 tonnes on its base.',
+              'Place it on a firm, level base that supports the whole bottom of the tank.',
+              'On a roof or a raised slab, ask a structural engineer to confirm the slab can carry the load before installing.',
+              'Leave room above the tank to open the lid and connect the pipes.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'One 5,000 L tank or two smaller ones?',
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Footprint compared, using DORIS published sizes',
+            columns: ['Option', 'Total storage', 'Tanks', 'Floor area of the tanks'],
+            rows: [
+              ['One 5,000 L (3 layer)', '5,000 L', '1 tank, 1,850 mm across, 2,000 mm high', 'about 2.7 m²'],
+              ['Two 3,000 L', '6,000 L', '2 tanks, each 1,550 mm across, 1,692 mm high', 'about 3.8 m²'],
+              ['Two 2,000 L', '4,000 L', '2 tanks, each 1,325 mm across, 1,564 mm high', 'about 2.8 m²'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'One large tank needs less floor area for the storage it gives and fewer pipe connections. Two smaller tanks are lower and lighter one at a time, and one can be cleaned while the other stays in use.',
+          },
+        ],
+      },
+      {
+        heading: 'What it is used for',
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'Water storage for flats, apartment buildings and large homes',
+              'Irrigation and farm water',
+              'Water for construction sites',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'For oil or chemicals, call DORIS first: whether a polyethylene tank is suitable depends on the exact substance. Never use a tank that has held oil or chemicals for drinking water.',
+          },
+        ],
+      },
+      {
+        heading: 'Colours and layers',
+        blocks: [
+          {
+            type: 'table',
+            caption: 'DORIS 5,000 L versions',
+            columns: ['Version', 'Colours'],
+            rows: [
+              ['3 layer', 'White, Yellow (see [Premium 3 Layer White](/products/overhead-water-tank))'],
+              ['2 layer', 'Black, Blue, Brown (see [Black](/products/black-2-layer-tank) and [Blue](/products/blue-2-layer-tank))'],
+            ],
+          },
+          { type: 'p', text: 'The 5,000 L tank is made to order. Call DORIS for the current lead time.' },
+        ],
+      },
+      {
+        heading: 'Price',
+        blocks: [
+          {
+            type: 'table',
+            caption: 'DORIS 5,000 L prices, including GST, December 2026',
+            columns: ['Version', 'Price per litre', '5,000 L tank'],
+            rows: [
+              ['3 layer, White or Yellow', '₹7.90', '₹39,500'],
+              ['2 layer, Black', '₹6.90', '₹34,500'],
+              ['2 layer, Blue or Brown', '₹7.10', '₹35,500'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Prices include GST, and delivery is free. Prices can change; call or WhatsApp DORIS on 095628 45000 to confirm before ordering.',
+          },
+        ],
+      },
+      {
+        heading: 'Delivery',
+        blocks: [
+          {
+            type: 'p',
+            text: 'DORIS delivers the 5,000 L tank free of charge from Ernakulam to Kasaragod, directly from its factory in Manjeri.',
+          },
+          // Gate G4 closed 16 December 2026 (Management): photo 1 Nilambur, photo 2 Manjeri; both customers agreed.
+          {
+            type: 'img',
+            images: [
+              {
+                src: '/images/guides/5000-litre/delivery-5000l-black-1.jpg',
+                alt: 'Two black DORIS water tanks standing under trees, with a DORIS pickup truck beside them',
+                caption: 'Two DORIS 5,000 L tanks delivered, Nilambur',
+                width: 960,
+                height: 1280,
+              },
+              {
+                src: '/images/guides/5000-litre/delivery-5000l-black-2.jpg',
+                alt: 'A black DORIS water tank, still wrapped in plastic, under a shed roof',
+                caption: 'DORIS 5,000 L tank delivered, Manjeri',
+                width: 960,
+                height: 1280,
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How many flats can a 5,000 litre tank serve?',
+        answer:
+          'At 135 L per person per day, a full 5,000 L tank gives about a day and a half of water to six flats of four people. At 200 L per person it lasts about a day.',
+      },
+      {
+        question: 'How heavy is a full 5,000 litre tank?',
+        answer:
+          'Over 5 tonnes: about 5,000 kg of water plus the tank (125 kg for the 3 layer, 106 kg for the 2 layer). Have the base or slab checked before installing.',
+      },
+      {
+        question: 'What size is a 5,000 litre tank?',
+        answer: 'The round DORIS 3 Layer 5,000 L tank is 1,850 mm in diameter and 2,000 mm high.',
+      },
+      {
+        question: 'Can I use a 5,000 litre tank for irrigation?',
+        answer: 'Yes. DORIS 5,000 L tanks are used for irrigation and farm water as well as for drinking-water storage.',
+      },
+      {
+        question: 'How much does a DORIS 5,000 litre tank cost?',
+        answer:
+          'From ₹34,500 for the 2 layer black to ₹39,500 for the 3 layer white or yellow, including GST, with free delivery from Ernakulam to Kasaragod. Call DORIS to confirm.',
+      },
+    ],
+    // DRAFT: pending staff approval (gate G5). Remove before Production if G5 stays open.
+    malayalamSummary:
+      'DORIS 5,000 ലിറ്റർ വാട്ടർ ടാങ്ക് മലപ്പുറം ജില്ലയിലെ മഞ്ചേരിയിൽ ഓർഡർ അനുസരിച്ച് നിർമ്മിക്കുന്നു. 2 ലെയർ, 3 ലെയർ ടാങ്കുകൾ ലഭ്യമാണ്. ആറ് ഫ്ലാറ്റുകളിലെ 24 പേർക്ക് ഏകദേശം ഒന്നര ദിവസത്തേക്കുള്ള വെള്ളം ഇതിൽ സൂക്ഷിക്കാം. വിലയും ഡെലിവറിയും അറിയാൻ WhatsApp-ൽ ഞങ്ങളെ ബന്ധപ്പെടുക.',
+    sources: [
+      '[IS 1172:1993, *Basic requirements for water supply, drainage and sanitation*](https://law.resource.org/pub/in/bis/S03/is.1172.1993.pdf): clause 4.1',
+      'DORIS product pages: dimension tables',
+      'DORIS Sales, 16 December 2026: weights, versions, colours, delivery and prices',
     ],
   },
 ]

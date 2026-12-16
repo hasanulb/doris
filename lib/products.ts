@@ -50,10 +50,19 @@ export type Product = {
   optionDescription?: string
   merits: string[]
   specs: Array<
-    | { type: 'bullets'; title: string; items: string[] }
+    | { type: 'bullets'; title: string; items: string[]; footnote?: SpecFootnote }
     | { type: 'ordered'; title: string; note?: string; items: Array<{ name: string; purpose: string }> }
-    | { type: 'table'; table: ProductSpecTable }
+    | { type: 'table'; table: ProductSpecTable; footnote?: SpecFootnote }
   >
+}
+
+/** A one-line note with a link, shown under a spec block (GEO-049). */
+export type SpecFootnote = { text: string; linkText: string; href: string }
+
+const fiveThousandGuideNote: SpecFootnote = {
+  text: 'Need a 5,000 L tank? See the ',
+  linkText: '5,000 litre guide',
+  href: '/guides/5000-litre-water-tank',
 }
 
 const brochureSource = 'DORIS_Broucher-1.pdf (extracted text)'
@@ -115,6 +124,7 @@ export const products: Product[] = [
             [5000, 1850, 2000],
           ],
         },
+        footnote: fiveThousandGuideNote,
       },
       {
         type: 'table',
@@ -172,6 +182,7 @@ export const products: Product[] = [
         type: 'bullets',
         title: 'Available Capacities',
         items: ['500L', '750L', '1000L', '1500L', '2000L', '3000L', '5000L'],
+        footnote: fiveThousandGuideNote,
       },
     ],
   },
@@ -218,6 +229,7 @@ export const products: Product[] = [
         type: 'bullets',
         title: 'Available Capacities',
         items: ['500L', '750L', '1000L', '1500L', '2000L', '3000L', '5000L'],
+        footnote: fiveThousandGuideNote,
       },
     ],
   },
