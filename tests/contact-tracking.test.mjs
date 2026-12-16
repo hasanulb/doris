@@ -88,6 +88,20 @@ test('district pages give page type district and no product (GEO-044)', () => {
   assert.equal(at(event('dealer_phone', 'district_dealer', 'Shop name'), '/water-tanks/malappuram').doris_enquiry_district, '(not set)')
 })
 
+test('the 5,000 L guide reports page type guide with fixed values (GEO-049)', () => {
+  const allGuides = [...guideSlugs, '5000-litre-water-tank']
+  assert.deepEqual(getContactEventPayload(event('phone', 'guide_cta'), '/guides/5000-litre-water-tank', slugs, allGuides), {
+    event: 'doris_contact_click',
+    doris_contact_method: 'phone',
+    doris_contact_placement: 'guide_cta',
+    doris_page_type: 'guide',
+    doris_product: '(none)',
+    doris_enquiry_district: '(not set)',
+  })
+  assert.equal(getContactEventPayload(event('phone', 'guide_cta'), '/guides/5000-litre-water-tank', slugs, guideSlugs), null)
+  assert.equal(getContactEventPayload(event('phone', 'footer'), '/guides/5000-litre-water-tank?price=39500', slugs, allGuides), null)
+})
+
 test('the Kozhikode district page reuses the same fixed values (GEO-044)', () => {
   const districtSlugs = ['malappuram', 'kozhikode']
   const at = (detail, path) => getContactEventPayload(detail, path, slugs, guideSlugs, districtSlugs)

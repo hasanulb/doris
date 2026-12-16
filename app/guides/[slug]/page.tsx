@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
@@ -20,6 +21,7 @@ export async function generateMetadata({ params }: GuidePageProps): Promise<Meta
   const { slug } = await params
   const guide = getGuideBySlug(slug)
   if (!guide) notFound()
+  const reviewed = guide.reviewedDate ?? guidesReviewedDate
 
   return {
     title: guide.metaTitle,
@@ -31,8 +33,8 @@ export async function generateMetadata({ params }: GuidePageProps): Promise<Meta
       url: `/guides/${guide.slug}`,
       siteName: 'DORIS',
       type: 'article',
-      publishedTime: guidesReviewedDate,
-      modifiedTime: guidesReviewedDate,
+      publishedTime: reviewed,
+      modifiedTime: reviewed,
     },
   }
 }
@@ -113,6 +115,26 @@ function Block({ block }: { block: GuideBlock }) {
     )
   }
 
+  if (block.type === 'img') {
+    return (
+      <div className="grid items-start gap-4 sm:grid-cols-2">
+        {block.images.map((image) => (
+          <figure key={image.src} className="geo031-panel !p-3">
+            <Image
+              src={image.src}
+              alt={image.alt}
+              width={image.width}
+              height={image.height}
+              sizes="(min-width: 768px) 360px, 100vw"
+              className="h-auto w-full rounded-2xl"
+            />
+            <figcaption className="px-2 pb-1 pt-3 text-sm text-[#515154]">{image.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    )
+  }
+
   return (
     <div className="overflow-x-auto rounded-2xl border border-[#e2e6e5]">
       <table className="geo031-table">
@@ -144,15 +166,15 @@ function Block({ block }: { block: GuideBlock }) {
   )
 }
 
-const reviewedLabel = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
-  new Date(`${guidesReviewedDate}T00:00:00Z`),
-)
+const reviewedFormat = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+const reviewedLabel = (date: string) => reviewedFormat.format(new Date(`${date}T00:00:00Z`))
 
 export default async function GuidePage({ params }: GuidePageProps) {
   const { slug } = await params
   const guide = getGuideBySlug(slug)
   if (!guide) notFound()
 
+  const reviewed = guide.reviewedDate ?? guidesReviewedDate
   const url = `${siteOrigin}/guides/${guide.slug}`
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -162,8 +184,8 @@ export default async function GuidePage({ params }: GuidePageProps) {
         '@id': `${url}#article`,
         headline: guide.title,
         description: guide.metaDescription,
-        datePublished: guidesReviewedDate,
-        dateModified: guidesReviewedDate,
+        datePublished: reviewed,
+        dateModified: reviewed,
         inLanguage: 'en-IN',
         author: { '@id': organization['@id'] },
         publisher: { '@id': organization['@id'] },
@@ -205,7 +227,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
             <p className="geo031-eyebrow">Guide · DORIS</p>
             <h1 className="geo031-title mt-3">{guide.title}</h1>
             <p className="mt-4 text-sm text-[#515154]">
-              DORIS Water Tanks, Manjeri · Last reviewed <time dateTime={guidesReviewedDate}>{reviewedLabel}</time>
+              DORIS Water Tanks, Manjeri · Last reviewed <time dateTime={reviewed}>{reviewedLabel(reviewed)}</time>
             </p>
             <div className="mt-8 rounded-3xl border border-[#cfe9e2] bg-[#e3f3ef] p-6 sm:p-7">
               <p className="text-[1.0625rem] leading-relaxed text-[#1d1d1f]">
@@ -236,6 +258,13 @@ export default async function GuidePage({ params }: GuidePageProps) {
               ))}
             </div>
           </section>
+
+          {guide.malayalamSummary ? (
+            <section aria-labelledby="malayalam-heading" className="space-y-4">
+              <h2 id="malayalam-heading" className="text-2xl font-semibold tracking-tight sm:text-[1.75rem]">Summary in Malayalam</h2>
+              <p lang="ml" className="text-[1.0625rem] leading-loose text-[#1d1d1f]">{guide.malayalamSummary}</p>
+            </section>
+          ) : null}
 
           <section aria-labelledby="sources-heading" className="space-y-4">
             <h2 id="sources-heading" className="text-2xl font-semibold tracking-tight sm:text-[1.75rem]">Sources</h2>

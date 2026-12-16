@@ -11,7 +11,7 @@ import { guides } from '@/lib/guides'
 import { productLanguageAlternates } from '@/lib/product-language'
 import { productMaterial } from '@/lib/product-material'
 import { dorisContact, getProductFaqs, getProductJsonLd, jsonLdScript } from '@/lib/product-structured-data'
-import { getProductBySlug, products, sizeSummary } from '@/lib/products'
+import { getProductBySlug, products, sizeSummary, type SpecFootnote } from '@/lib/products'
 import { getMlProductBySlug, mlLabels } from '@/lib/products-ml'
 
 const hoppySizes = {
@@ -57,6 +57,19 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
       images: [{ url: encodeURI(product.heroImage), alt: product.heroImageAlt }],
     },
   }
+}
+
+/** GEO-049: a one-line note with a link under a spec block. */
+function SpecFootnoteLine({ footnote }: { footnote: SpecFootnote }) {
+  return (
+    <p className="mt-4 text-[#515154]">
+      {footnote.text}
+      <Link href={footnote.href} prefetch={false} className="font-medium text-[#00584e] underline underline-offset-2 hover:text-[#003e37]">
+        {footnote.linkText}
+      </Link>
+      .
+    </p>
+  )
 }
 
 export default async function ProductDetailPage({ params }: ProductPageProps) {
@@ -294,6 +307,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                       </li>
                     ))}
                   </ul>
+                  {spec.footnote ? <SpecFootnoteLine footnote={spec.footnote} /> : null}
                 </section>
               )
             }
@@ -323,6 +337,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                     </tbody>
                   </table>
                 </div>
+                {spec.footnote ? <SpecFootnoteLine footnote={spec.footnote} /> : null}
               </section>
             )
           })}
