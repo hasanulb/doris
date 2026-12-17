@@ -248,14 +248,14 @@ export default async function MlProductPage({ params }: MlProductPageProps) {
               ))}
             </ul>
           </div>
-          <aside aria-label={mlLabels.hoppy} className="geo031-panel flex items-center gap-4 !bg-[#e3f3ef] !border-[#cfe9e2]">
+          <aside aria-label={mlLabels.hoppy} className="geo031-panel flex flex-col items-start gap-4 !bg-[#e3f3ef] !border-[#cfe9e2]">
             <Image
               src={`/geo-030/${product.hoppyTip.pose}.webp`}
               alt=""
               {...hoppySizes[product.hoppyTip.pose]}
               className="geo031-hoppy-art h-32 w-auto shrink-0"
             />
-            <div>
+            <div className="w-full min-w-0 break-words">
               <p className="geo031-eyebrow">{mlLabels.hoppy}</p>
               <h2 className="mt-1 text-lg font-semibold leading-snug">{ml.hoppy.title}</h2>
               <p className="mt-2 text-[0.9375rem] leading-relaxed text-[#3a3a3c]">{ml.hoppy.text}</p>
