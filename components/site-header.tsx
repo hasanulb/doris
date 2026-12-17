@@ -13,6 +13,9 @@ const navLinks: NavLink[] = [
   { name: 'Home', href: '/' },
   { name: 'About', href: '#about' },
   { name: 'Products', href: '/products' },
+  // GEO-054: placement decided by the owner, 17 December 2026. The longer label needs the full row
+  // from lg (1024 px) up; below that the menu button is used.
+  { name: 'How to install a septic tank', href: '/guides/septic-tank-installation-guide' },
   { name: 'Features', href: '#features' },
   { name: 'Contact', href: '#contact' },
 ]
@@ -60,12 +63,12 @@ export function SiteHeader() {
             />
           </Link>
 
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-8">
             {resolvedLinks.map(({ name, href, NavItem }) => (
               <NavItem
                 key={name}
                 href={href}
-                className="text-sm font-medium text-gray-700 hover:text-primary transition-colors relative after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-0 after:bg-primary after:transition-all hover:after:w-full"
+                className="whitespace-nowrap text-sm font-medium text-gray-700 hover:text-primary transition-colors relative after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-0 after:bg-primary after:transition-all hover:after:w-full"
               >
                 {name}
               </NavItem>
@@ -73,14 +76,14 @@ export function SiteHeader() {
             <a
               data-doris-contact="enquiry_link" data-doris-placement="header"
               href={`${homePrefix}#contact`}
-              className="px-6 py-2.5 bg-primary text-white rounded-full text-sm font-medium hover:bg-secondary transition-all hover:shadow-lg hover:scale-105"
+              className="whitespace-nowrap px-6 py-2.5 bg-primary text-white rounded-full text-sm font-medium hover:bg-secondary transition-all hover:shadow-lg hover:scale-105"
             >
               Enquire
             </a>
           </div>
 
           <button
-            className="md:hidden p-2 text-gray-700"
+            className="lg:hidden p-2 text-gray-700"
             aria-label="Toggle menu"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
@@ -93,7 +96,7 @@ export function SiteHeader() {
         </div>
 
         {mobileMenuOpen && (
-          <div className="md:hidden mt-4 pb-4 border-t border-gray-200 animate-in fade-in slide-in-from-top-2">
+          <div className="lg:hidden mt-4 pb-4 border-t border-gray-200 animate-in fade-in slide-in-from-top-2">
             {resolvedLinks.map(({ name, href, NavItem }) => (
               <NavItem
                 key={name}

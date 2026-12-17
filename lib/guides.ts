@@ -10,8 +10,8 @@ export type GuideBlock =
   | { type: 'ul'; items: string[] }
   | { type: 'ol'; items: { text: string; items?: string[] }[] }
   | { type: 'table'; caption: string; columns: string[]; rows: string[][] }
-  /** GEO-049: photos shown side by side, each with a caption. */
-  | { type: 'img'; images: GuideImage[] }
+  /** GEO-049: photos shown side by side, each with a caption. GEO-054: wide shows one image at full column width. */
+  | { type: 'img'; images: GuideImage[]; wide?: boolean }
 
 export type GuideImage = { src: string; alt: string; caption: string; width: number; height: number }
 
@@ -409,6 +409,10 @@ export const guides: Guide[] = [
           {
             type: 'p',
             text: 'If you live in a panchayat area, the Kerala Panchayat Building Rules apply. Confirm the distances with your panchayat before you dig.',
+          },
+          {
+            type: 'p',
+            text: 'To fit a D Series tank, follow the [septic tank installation guide](/guides/septic-tank-installation-guide).',
           },
         ],
       },
@@ -831,6 +835,338 @@ export const guides: Guide[] = [
       'DORIS product pages: dimension tables',
       'DORIS Sales, 16 December 2026: weights, versions, colours, delivery and prices',
       'DORIS, 17 December 2026: 2-layer outside size, material and guarantee',
+    ],
+  },
+  {
+    // GEO-054, brief of 17 December 2026 (growth/GEO-054/GEO-054_septic_install_guide_brief.md).
+    // Ported from the Management-requested draft D:/DORIS/website/septic-install-guide (build_install_guide.py).
+    // Values confirmed by the technical team and Management, 17 December 2026 (brief Updates 2 to 4).
+    // D2: 2,400 mm long and 790 mm to the lid top (lib/products.ts keeps the 780 mm diameter).
+    // Set reviewedDate to the release date.
+    slug: 'septic-tank-installation-guide',
+    reviewedDate: '2026-12-17',
+    metaTitle: 'How to Install a Septic Tank, Step by Step: D Series | DORIS',
+    metaDescription:
+      'Eight steps to install a DORIS D Series septic tank: choose the spot, dig, lay a level base, lower the tank, connect the pipes, then fill water and backfill in turns.',
+    title: 'How to install a DORIS D Series septic tank',
+    shortAnswer:
+      'choose firm ground that does not flood, dig a pit wider than the tank on every side, lay a level concrete base, lower the tank slowly in soft slings, and connect the pipes. Then fill water and backfill in turns, never backfilling around an empty tank, and finish with the lids at ground level. In Kerala’s municipalities, the tank must be at least 7.5 m from any well used for drinking or household water, and at least 1.2 m from the plot boundary.',
+    sections: [
+      {
+        heading: 'Before you start',
+        blocks: [
+          {
+            type: 'img',
+            images: [
+              {
+                src: '/images/guides/septic-installation/doris-d2-septic-tank.webp',
+                alt: 'DORIS D2 septic tank with two round manhole lids, one marked DORIS and one marked D2, 2,400 mm long and 790 mm high to the lid top',
+                caption: 'DORIS D2 septic tank, 2,400 mm long and 790 mm high to the lid top',
+                width: 1200,
+                height: 1200,
+              },
+            ],
+          },
+          {
+            type: 'p',
+            text: 'This guide is for home owners, plumbers and site engineers fitting a DORIS [D Series](/products/septic-tank) heavy-duty septic tank. The drawings are not to scale, and dimensions are in mm.',
+          },
+          {
+            type: 'p',
+            text: '**The one rule: never backfill around an empty tank.** Fill water and backfill in turns, so the pressure inside and outside stays balanced.',
+          },
+          { type: 'p', text: 'D Series sizes:' },
+          {
+            type: 'ul',
+            items: [
+              'D3, 15–20 flushes: 2,150 mm long, 700 mm diameter',
+              'D2, 25–35 flushes: 2,400 mm long, 780 mm diameter',
+              'D1, 35–45 flushes: 2,500 mm long, 850 mm diameter',
+            ],
+          },
+          { type: 'p', text: '**You will need:**' },
+          {
+            type: 'ul',
+            items: [
+              'DORIS D Series septic tank',
+              'Concrete for the PCC base',
+              'Clean sand, M-sand, soft stone-free soil, or washed 6–12 mm aggregate for backfill',
+              '3 inch (75 mm) PVC pipe and fittings for the inlet and outlet',
+              'Crane or chain block, with soft lifting slings',
+              'Spirit level and measuring tape',
+              'Water supply with a hose',
+              'Hand rammer for tamping',
+            ],
+          },
+          { type: 'p', text: '**Check first:**' },
+          {
+            type: 'ul',
+            items: [
+              'The right tank model for your household: see the [septic tank size guide](/guides/septic-tank-size-guide) or ask DORIS',
+              'The distance rules: in Kerala’s municipalities, at least 7.5 m from any well used for drinking or household water, and at least 1.2 m from the plot boundary. In a panchayat, confirm with the panchayat office.',
+              'How high the ground water rises at your site (see “Wet or coastal sites” below)',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Step 1: Choose the spot',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Pick firm ground that does not flood, away from the well and as far as possible from the house. The cleaning truck must be able to reach the lids, the inlet run from the house should be short, and there must be room for the outlet to the soak pit. Mark the pit outline on the ground.',
+          },
+          {
+            type: 'p',
+            text: 'Rule 75(2)(iv) of the Kerala Municipality Building Rules, 2019 says no septic tank, soak pit, leach pit, refuse pit or earth closet may be built within 7.5 m of any existing well used for drinking or household water, or within 1.2 m of the plot boundaries. The 7.5 m rule therefore covers the soak pit as well as the tank.',
+          },
+          {
+            type: 'p',
+            text: 'Neither rule sets a distance from the house. IS 2470 (Part 1):1985, clause 3.3.1, says the tank should be open to the sky, placed as far as possible from the outside wall of the building, kept out of swampy or flood-prone ground, and easy to reach for cleaning.',
+          },
+          {
+            type: 'img',
+            wide: true,
+            images: [
+              {
+                src: '/images/guides/septic-installation/step-1-site-plan.svg',
+                alt: 'Site plan: tank pit away from the well and as far as possible from the house, inlet from the house, outlet to the soak pit, road access for the cleaning truck.',
+                caption: 'Fig. 1 · Site plan',
+                width: 760,
+                height: 470,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Step 2: Dig the pit',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Dig at least 300 mm (1 ft) wider than the tank on every side. The depth D is the tank height to the top of the lid (H) plus the base, so the lids finish at ground level. For the D2, H is 790 mm (the tank is 2,400 mm long); for the D3 and D1, ask DORIS. Do not dig deeper than D: there are no riser extensions, so a deeper pit leaves the lids buried. Keep the walls straight. In loose or sandy soil, support the sides so they cannot cave in onto the tank.',
+          },
+          {
+            type: 'img',
+            wide: true,
+            images: [
+              {
+                src: '/images/guides/septic-installation/step-2-pit-section.svg',
+                alt: 'Cross-section of the pit before the tank goes in: 300 mm clearance each side of the tank width W, depth D equal to tank height H plus a 100 mm PCC base.',
+                caption: 'Fig. 2 · Section B–B across the pit',
+                width: 640,
+                height: 400,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Step 3: Make a level base',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Lay a PCC (plain cement concrete) bed, 100 mm thick, over the whole pit floor, on firm, compacted ground. Check it with a spirit level in both directions. It must be flat and free of stones, roots and sharp objects, so the tank bears evenly along its full length.',
+          },
+          {
+            type: 'img',
+            wide: true,
+            images: [
+              {
+                src: '/images/guides/septic-installation/step-3-base-detail.svg',
+                alt: 'Base detail: a level 100 mm PCC bed over the whole compacted pit floor, checked with a spirit level both ways, with no stones or sharp objects.',
+                caption: 'Fig. 3 · Base detail',
+                width: 660,
+                height: 300,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Step 4: Lower the tank',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Lift with a crane or chain block, with soft slings round the tank body. Lower it slowly and level onto the base. Nobody stands in the pit while the tank is moving. Never drop, roll or drag the tank. Once it is down, check that it is level and set temporary wedges to hold it level while you fill.',
+          },
+          {
+            type: 'img',
+            wide: true,
+            images: [
+              {
+                src: '/images/guides/septic-installation/step-4-lowering.svg',
+                alt: 'Lowering: the tank hangs level in two soft slings from a chain block on a tripod and is lowered slowly onto the base; the pit is a no-entry zone while lifting.',
+                caption: 'Fig. 4 · Lowering, elevation',
+                width: 640,
+                height: 440,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Step 5: Connect the pipes',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Use 3 inch (75 mm) pipe for the inlet and outlet. Run the inlet from the house with a steady fall to the tank, and the outlet from the tank to the soak pit. Seal every joint. Lay the pipe runs now, but make the final connection to the tank only when the backfill reaches pipe level (step 7).',
+          },
+          {
+            type: 'img',
+            wide: true,
+            images: [
+              {
+                src: '/images/guides/septic-installation/step-5-pipes-section.svg',
+                alt: 'Section along the tank in the open pit: the 3 inch inlet run from the house falling to the tank, and the outlet run to the soak pit.',
+                caption: 'Fig. 5 · Section A–A along the tank',
+                width: 800,
+                height: 400,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Step 6: Water first',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Before any backfill, fill the tank with clean water to about 25%, in every chamber. Then check the level again. The weight of the water seats the tank and stops it moving when the backfill goes in.',
+          },
+          {
+            type: 'img',
+            wide: true,
+            images: [
+              {
+                src: '/images/guides/septic-installation/step-6-water-25.svg',
+                alt: 'Cross-section with the tank on its base, water filled to 25% and no backfill yet; a spirit level on the lid checks it is level.',
+                caption: 'Fig. 6 · Section B–B, water to 25%',
+                width: 640,
+                height: 400,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Step 7: Water and backfill in turns',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Raise the backfill and the water together, a stage at a time, in every chamber. Use clean sand, M-sand, soft stone-free soil, or washed 6–12 mm aggregate. Place it evenly all round in layers and tamp each layer by hand, leaving no voids. The backfill outside must never get ahead of the water inside. When the backfill reaches pipe level, connect the inlet and outlet, then carry on.',
+          },
+          {
+            type: 'ol',
+            items: [
+              { text: 'Water 25%, then backfill to 25%.' },
+              { text: 'Water 50%, then backfill to 50%.' },
+              { text: 'Water 75%, then backfill to 75%.' },
+              { text: 'Tank full, then backfill to the top.' },
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Why: the water inside pushes out and the soil outside pushes in. Rising together, they balance, and the tank keeps its shape.',
+          },
+          {
+            type: 'img',
+            wide: true,
+            images: [
+              {
+                src: '/images/guides/septic-installation/step-7-water-backfill-balance.svg',
+                alt: 'Cross-section at the half-way stage: water inside and backfill outside both at 50%; water pushes out and soil pushes in, so the pressures balance.',
+                caption: 'Fig. 7 · Why it works: the pressures balance',
+                width: 640,
+                height: 400,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Step 8: Cover, settle and level',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Cover the top with sand or soft soil, sprinkle water to settle it, top up where it sinks, and level the surface. The lids finish at ground level and must stay easy to open for cleaning: never bury them. Keep vehicles and heavy loads off the tank area.',
+          },
+          {
+            type: 'img',
+            wide: true,
+            images: [
+              {
+                src: '/images/guides/septic-installation/step-8-finished-section.svg',
+                alt: 'Cross-section of the finished tank: full of water, backfilled to ground level, top settled with water and levelled, lid at ground level, no vehicles over it.',
+                caption: 'Fig. 8 · Section B–B, finished',
+                width: 640,
+                height: 400,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Never',
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'Backfill around an empty tank',
+              'Use large stones, rubble or debris in the backfill',
+              'Drop, roll or drag the tank',
+              'Stand in the pit while the tank is lowered',
+              'Bury the lids',
+              'Drive or park over the tank',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Wet or coastal sites',
+        blocks: [
+          {
+            type: 'p',
+            text: 'This is general practice for any buried septic tank. IS 2470 says surface and ground water must not get into a septic tank, and the tank should not go in swampy or flood-prone ground (clauses 3.1.1 and 3.3.1).',
+          },
+          { type: 'p', text: 'Where ground water rises close to the surface (coastal belts, paddy land, low-lying plots):' },
+          {
+            type: 'ul',
+            items: [
+              'Install in the dry season, when the water table is lowest.',
+              'Keep the pit pumped dry while you lay the base and set the tank.',
+              'Fill water and backfill in turns (steps 6 and 7): an empty tank in wet ground can float.',
+              'Where ground water can rise above the base, anchor the tank, for example with straps to a concrete slab. Ask DORIS before you dig.',
+              'Do not pump the tank out completely while the ground is waterlogged. Plan desludging for the dry season.',
+              'Seal every pipe joint.',
+            ],
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Can I backfill around an empty septic tank?',
+        answer:
+          'No. Fill the tank with water and backfill in turns, so the water inside and the soil outside rise together and the pressures balance.',
+      },
+      {
+        question: 'How far must a septic tank be from a well in Kerala?',
+        answer:
+          'At least 7.5 m in municipal areas, under KMBR 2019 rule 75(2)(iv), and the same distance applies to the soak pit. In a panchayat, confirm with the panchayat office.',
+      },
+      {
+        question: 'Should the septic tank lids be buried?',
+        answer: 'No. The lids finish at ground level and must stay easy to open for cleaning.',
+      },
+    ],
+    // Built from the draft's own Malayalam; reviewed, as Management confirmed on 17 December 2026.
+    malayalamSummary:
+      'DORIS D സീരീസ് സെപ്റ്റിക് ടാങ്ക് എങ്ങനെ ഫിറ്റ് ചെയ്യാം. പ്രധാന നിയമം: കാലി ടാങ്കിന് ചുറ്റും ഒരിക്കലും മണ്ണിടരുത്. വെള്ളവും മണ്ണും മാറി മാറി നിറയ്ക്കുക; അകത്തും പുറത്തുമുള്ള മർദ്ദം ഒരുപോലെ നിൽക്കും. D-യേക്കാൾ ആഴത്തിൽ കുഴിക്കരുത്: റൈസർ എക്സ്റ്റൻഷൻ ഇല്ല, ആഴം കൂടിയാൽ ലിഡ് മണ്ണിനടിയിലാവും. ഇൻലെറ്റിനും ഔട്ട്‌ലെറ്റിനും 3 ഇഞ്ച് പൈപ്പ് ഉപയോഗിക്കുക; ടാങ്കുമായുള്ള അവസാന കണക്ഷൻ ബാക്ക്ഫിൽ പൈപ്പിന്റെ ലെവലിൽ എത്തുമ്പോൾ മാത്രം. ലിഡ് തറനിരപ്പിൽ വരണം, ക്ലീനിംഗിന് എപ്പോഴും തുറക്കാൻ പറ്റണം. ഫിറ്റിംഗ് സംശയങ്ങൾക്ക് DORIS-നെ WhatsApp ചെയ്യൂ.',
+    sources: [
+      '[Kerala Municipality Building Rules, 2019](https://buildingpermit.lsgkerala.gov.in/Content/Rules/2019_kmbr.pdf): rule 75(2)(iv) (LSGD copy)',
+      '[IS 2470 (Part 1):1985, *Installation of septic tanks: design criteria and construction*](https://law.resource.org/pub/in/bis/S03/is.2470.1.1985.pdf): clauses 3.1.1 and 3.3.1',
+      'DORIS D Series product page: model sizes',
     ],
   },
 ]

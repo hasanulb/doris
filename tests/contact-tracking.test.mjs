@@ -198,3 +198,16 @@ test('directory listings are recognised as sources (GEO-045)', () => {
   assert.equal(duplicated.doris_campaign_name, '(not set)')
   assert.equal(getLandingAttribution('', 'https://justdial.com.example.net/').doris_campaign_source, '(direct)')
 })
+
+test('the septic installation guide reports page type guide with fixed values (GEO-054)', () => {
+  const allGuides = [...guideSlugs, 'septic-tank-installation-guide']
+  assert.deepEqual(getContactEventPayload(event('whatsapp_chat', 'floating'), '/guides/septic-tank-installation-guide', slugs, allGuides), {
+    event: 'doris_contact_click',
+    doris_contact_method: 'whatsapp_chat',
+    doris_contact_placement: 'floating',
+    doris_page_type: 'guide',
+    doris_product: '(none)',
+    doris_enquiry_district: '(not set)',
+  })
+  assert.equal(getContactEventPayload(event('phone', 'guide_cta'), '/guides/septic-tank-installation-guide', slugs, guideSlugs), null)
+})
