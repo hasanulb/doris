@@ -117,7 +117,7 @@ function Block({ block }: { block: GuideBlock }) {
 
   if (block.type === 'img') {
     return (
-      <div className="grid items-start gap-4 sm:grid-cols-2">
+      <div className={block.wide ? 'grid gap-4' : 'grid items-start gap-4 sm:grid-cols-2'}>
         {block.images.map((image) => (
           <figure key={image.src} className="geo031-panel !p-3">
             <Image
@@ -125,7 +125,7 @@ function Block({ block }: { block: GuideBlock }) {
               alt={image.alt}
               width={image.width}
               height={image.height}
-              sizes="(min-width: 768px) 360px, 100vw"
+              sizes={block.wide ? '(min-width: 768px) 720px, 100vw' : '(min-width: 768px) 360px, 100vw'}
               className="h-auto w-full rounded-2xl"
             />
             <figcaption className="px-2 pb-1 pt-3 text-sm text-[#515154]">{image.caption}</figcaption>

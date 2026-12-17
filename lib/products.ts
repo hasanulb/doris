@@ -565,6 +565,7 @@ export const products: Product[] = [
             ['35–45 flushes (D1)', 2500, 850, '400 x 2'],
           ],
         },
+        footnote: { text: 'Fitting a D Series tank? See the ', linkText: 'installation guide', href: '/guides/septic-tank-installation-guide' },
       },
     ],
   },
