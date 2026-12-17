@@ -87,3 +87,15 @@ test('no product other than Easy Clean and the Premium tanks mentions a warranty
     for (const word of ['വാറന്റി', 'ഗ്യാരന്റി']) assert.ok(!ml.includes(word), `${slug}: ${word}`)
   }
 })
+
+test('the Malayalam Premium tanks carry the approved material, guarantee and ISO wording (gate C5)', async () => {
+  const { mlPremiumClaims } = await import(pathToFileURL(join(compiled, 'products-ml.js')).href).then((m) => m.default)
+  assert.equal(mlPremiumClaims.guarantee, '10 വർഷത്തെ റീപ്ലേസ്‌മെന്റ് ഗ്യാരന്റി. നിബന്ധനകൾ DORIS ഗ്യാരന്റി കാർഡിൽ.')
+  for (const slug of premiumSlugs) {
+    const ml = mlProducts.find((p) => p.slug === slug)
+    assert.ok(ml.features.includes(mlPremiumClaims.material), slug)
+    assert.ok(ml.features.includes(mlPremiumClaims.guarantee), slug)
+    assert.ok(ml.summary.includes(mlPremiumClaims.material), slug)
+    assert.ok(!ml.blocks.some((b) => b.type === 'warranty'), slug)
+  }
+})
