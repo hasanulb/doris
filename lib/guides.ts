@@ -842,6 +842,7 @@ export const guides: Guide[] = [
     // Ported from the Management-requested draft D:/DORIS/website/septic-install-guide (build_install_guide.py).
     // Draft PR only: the merge waits for the technical team's 15 answers, Management's comments,
     // the D2 height, the image's origin and the Malayalam check.
+    // D2 height: Management confirmed 790 mm to the lid top, 17 December 2026 (lib/products.ts keeps the 780 mm diameter).
     // Values the draft marked ◆ are common practice awaiting the technical team (listed in the PR):
     // 300 mm clearance, 100 mm PCC base, soft slings, temporary wedges, marked inlet/outlet, vent above head height,
     // 25/50/75/100% water stages in every chamber, clean sand or soft soil, no vehicles, anchoring on wet sites.
@@ -863,8 +864,8 @@ export const guides: Guide[] = [
             images: [
               {
                 src: '/images/guides/septic-installation/doris-d2-septic-tank.webp',
-                alt: 'DORIS D2 septic tank with two round manhole lids, one marked DORIS and one marked D2, with its 2,400 mm length marked',
-                caption: 'DORIS D2 septic tank, 2,400 mm long',
+                alt: 'DORIS D2 septic tank with two round manhole lids, one marked DORIS and one marked D2, 2,400 mm long and 790 mm high to the lid top',
+                caption: 'DORIS D2 septic tank, 2,400 mm long and 790 mm high to the lid top',
                 width: 1200,
                 height: 1200,
               },
