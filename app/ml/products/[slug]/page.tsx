@@ -5,8 +5,8 @@ import { notFound } from 'next/navigation'
 
 import { productLanguageAlternates } from '@/lib/product-language'
 import { dorisContact, jsonLdScript, siteOrigin } from '@/lib/product-structured-data'
-import { getMlProductBySlug, mlLabels, mlProducts, type MlBlock } from '@/lib/products-ml'
-import { getProductBySlug } from '@/lib/products'
+import { getMlProductBySlug, mlLabels, mlPremiumClaims, mlProducts, type MlBlock } from '@/lib/products-ml'
+import { getProductBySlug, hasPremiumClaims } from '@/lib/products'
 
 const hoppySizes = {
   'hoppy-measuring': { width: 213, height: 440 },
@@ -301,6 +301,7 @@ export default async function MlProductPage({ params }: MlProductPageProps) {
           {ml.materialLink && (
             <section className="geo031-panel">
               <h2 lang="en" className="text-xl font-semibold tracking-tight">LLDPE</h2>
+              {hasPremiumClaims(slug) && <p className="mt-3 leading-relaxed text-[#3a3a3c]">{mlPremiumClaims.iso}</p>}
               <p className="mt-3">
                 <a href={`/products/${slug}#material-heading`} hrefLang="en" className="font-semibold text-[#00584e] hover:underline">
                   {mlLabels.readInEnglish} →

@@ -108,6 +108,7 @@ export default function Home({ reviewsConfig, sampleReviews }: { reviewsConfig: 
             <p className="geo030-eyebrow">Why DORIS</p>
             <h2 id="features-heading">Engineered layer by layer.</h2>
             <p>Every DORIS tank is specified in detail, so you can compare construction, size and material before you buy.</p>
+            <p>DORIS is an ISO 9001:2015 certified company.</p>
           </div>
           <div className="geo030-why-grid">
             {[
@@ -135,7 +136,7 @@ export default function Home({ reviewsConfig, sampleReviews }: { reviewsConfig: 
               {
                 pose: 'hoppy-thumbs-up',
                 title: '10-year warranty',
-                description: 'The Easy Clean tank body is covered for 10 years from purchase against manufacturing defects. Ask DORIS for the terms on other tanks.',
+                description: 'The Easy Clean tank body is covered for 10 years from purchase against manufacturing defects, and Premium 2 and 3 Layer tanks have a 10-year replacement guarantee. Terms are on each tank’s guarantee card.',
                 href: '/products/easy-clean-tank#warranty',
                 link: 'Read the warranty terms',
               },

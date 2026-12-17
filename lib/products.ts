@@ -6,6 +6,21 @@ export type ProductSpecTable = {
 
 export type HoppyPose = 'hoppy-measuring' | 'hoppy-pointing' | 'hoppy-thumbs-up' | 'hoppy-with-hose' | 'hoppy-seated'
 
+/**
+ * GEO-053 (17 December 2026): claims the owner confirmed for the Premium 2 and 3 Layer tanks only.
+ * Evidence: REPORTED (owner confirmation). Gate C4 (certificates and the guarantee card on file) is open until recorded in the tracker.
+ * Do not add these to Easy Clean, Cool Tank, 4 Layer Foam, Capsule or the septic tanks.
+ */
+export const premiumClaimSlugs = ['overhead-water-tank', 'black-2-layer-tank', 'blue-2-layer-tank'] as const
+
+export const premiumClaims = {
+  material: 'Moulded from 100% virgin, food-grade LLDPE, with a UV-stabilised outer layer.',
+  guarantee: '10-year replacement guarantee. Terms are on the DORIS guarantee card.',
+  iso: 'DORIS is an ISO 9001:2015 certified company.',
+} as const
+
+export const hasPremiumClaims = (slug: string) => (premiumClaimSlugs as readonly string[]).includes(slug)
+
 export type ProductFaq = { question: string; answer: string }
 
 export type ProductCategory = 'water-tank' | 'septic-tank'
@@ -81,7 +96,7 @@ export const products: Product[] = [
     shortDescription:
       'White three-layer overhead water tank in seven capacities from 500 L to 5,000 L, with published diameter and height for every size.',
     description:
-      'The DORIS Premium 3 Layer is a white, three-layer overhead water tank made by DORIS in Manjeri, Kerala. It comes in seven capacities from 500 L (820 mm diameter, 850 mm high) to 5,000 L (1,850 mm diameter, 2,000 mm high). The tank is moulded from virgin LLDPE and has a UV-stabilised outer layer for rooftop installation.',
+      'The DORIS Premium 3 Layer is a white, three-layer overhead water tank made by DORIS in Manjeri, Kerala. It comes in seven capacities from 500 L (820 mm diameter, 850 mm high) to 5,000 L (1,850 mm diameter, 2,000 mm high). It is moulded from 100% virgin, food-grade LLDPE, with a UV-stabilised outer layer.',
     pageMetadata: {
       title: 'DORIS Premium 3 Layer White Water Tank | 500 L to 5,000 L',
       description:
@@ -104,8 +119,8 @@ export const products: Product[] = [
     capacities: standardCapacities,
     merits: [
       'Three-layer wall with a UV-stabilised outer layer for outdoor use.',
-      'Moulded from 100% virgin LLDPE.',
-      'Food-contact grade resin. See the material details below.',
+      premiumClaims.material,
+      premiumClaims.guarantee,
       'Seven capacities with published dimensions, so you can check the fit before ordering.',
     ],
     specs: [
@@ -149,7 +164,7 @@ export const products: Product[] = [
     shortDescription:
       'Black two-layer overhead water tank in seven capacities from 500 L to 5,000 L.',
     description:
-      'The DORIS Premium 2 Layer Black is a two-layer overhead water tank made by DORIS in Manjeri, Kerala. It is available in seven capacities from 500 L to 5,000 L. The tank is moulded from virgin LLDPE, with a UV-stabilised exterior for everyday outdoor storage.',
+      'The DORIS Premium 2 Layer Black is a two-layer overhead water tank made by DORIS in Manjeri, Kerala. It is available in seven capacities from 500 L to 5,000 L. It is moulded from 100% virgin, food-grade LLDPE, with a UV-stabilised outer layer.',
     pageMetadata: {
       title: 'DORIS Premium 2 Layer Black Water Tank | 500 L to 5,000 L',
       description:
@@ -172,9 +187,8 @@ export const products: Product[] = [
     capacities: standardCapacities,
     merits: [
       'Two-layer construction for reliable everyday water storage.',
-      'Made from high-quality virgin LLDPE material.',
-      'Food-contact grade resin. See the material details below.',
-      'UV-stabilised exterior for outdoor durability.',
+      premiumClaims.material,
+      premiumClaims.guarantee,
       'Strong, durable, and easy to maintain.',
     ],
     specs: [
@@ -183,6 +197,14 @@ export const products: Product[] = [
         title: 'Available Capacities',
         items: ['500L', '750L', '1000L', '1500L', '2000L', '3000L', '5000L'],
         footnote: fiveThousandGuideNote,
+      },
+      {
+        type: 'table',
+        table: {
+          title: '5,000 L outside size',
+          columns: ['Capacity (ltr)', 'Diameter (mm)', 'Height (mm)'],
+          rows: [[5000, 1850, 2000]],
+        },
       },
     ],
   },
@@ -196,7 +218,7 @@ export const products: Product[] = [
     shortDescription:
       'Blue two-layer overhead water tank in seven capacities from 500 L to 5,000 L.',
     description:
-      'The DORIS Premium 2 Layer Blue is a two-layer overhead water tank made by DORIS in Manjeri, Kerala. It is available in seven capacities from 500 L to 5,000 L. The tank is moulded from virgin LLDPE, with a UV-stabilised exterior for everyday outdoor storage.',
+      'The DORIS Premium 2 Layer Blue is a two-layer overhead water tank made by DORIS in Manjeri, Kerala. It is available in seven capacities from 500 L to 5,000 L. It is moulded from 100% virgin, food-grade LLDPE, with a UV-stabilised outer layer.',
     pageMetadata: {
       title: 'DORIS Premium 2 Layer Blue Water Tank | 500 L to 5,000 L',
       description:
@@ -219,9 +241,8 @@ export const products: Product[] = [
     capacities: standardCapacities,
     merits: [
       'Two-layer construction for reliable everyday water storage.',
-      'Made from high-quality virgin LLDPE material.',
-      'Food-contact grade resin. See the material details below.',
-      'UV-stabilised exterior for outdoor durability.',
+      premiumClaims.material,
+      premiumClaims.guarantee,
       'Strong, durable, and easy to maintain.',
     ],
     specs: [
@@ -230,6 +251,14 @@ export const products: Product[] = [
         title: 'Available Capacities',
         items: ['500L', '750L', '1000L', '1500L', '2000L', '3000L', '5000L'],
         footnote: fiveThousandGuideNote,
+      },
+      {
+        type: 'table',
+        table: {
+          title: '5,000 L outside size',
+          columns: ['Capacity (ltr)', 'Diameter (mm)', 'Height (mm)'],
+          rows: [[5000, 1850, 2000]],
+        },
       },
     ],
   },

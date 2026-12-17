@@ -11,7 +11,7 @@ import { guides } from '@/lib/guides'
 import { productLanguageAlternates } from '@/lib/product-language'
 import { productMaterial } from '@/lib/product-material'
 import { dorisContact, getProductFaqs, getProductJsonLd, jsonLdScript } from '@/lib/product-structured-data'
-import { getProductBySlug, products, sizeSummary, type SpecFootnote } from '@/lib/products'
+import { getProductBySlug, hasPremiumClaims, products, sizeSummary, type SpecFootnote } from '@/lib/products'
 import { getMlProductBySlug, mlLabels } from '@/lib/products-ml'
 
 const hoppySizes = {
@@ -342,7 +342,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             )
           })}
 
-          <ProductMaterialSection showGuideLink />
+          <ProductMaterialSection showGuideLink showPremiumClaims={hasPremiumClaims(product.slug)} />
         </div>
       </section>
 

@@ -2,14 +2,18 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { productMaterial } from '@/lib/product-material'
+import { premiumClaims } from '@/lib/products'
 
 export function ProductMaterialSection({
   headingLevel = 'h2',
   showGuideLink = false,
+  showPremiumClaims = false,
 }: {
   headingLevel?: 'h2' | 'h3'
   /** Links to the LLDPE guide. Approved for product detail pages only, not /products. */
   showGuideLink?: boolean
+  /** GEO-053: the Premium 2 and 3 Layer product pages only. */
+  showPremiumClaims?: boolean
 }) {
   const Heading = headingLevel
   return (
@@ -21,6 +25,11 @@ export function ProductMaterialSection({
             What DORIS tanks are made from
           </Heading>
           <p className="mt-4 leading-relaxed text-[#515154]">{productMaterial.summary}</p>
+          {showPremiumClaims && (
+            <p className="mt-4 leading-relaxed text-[#3a3a3c]">
+              {premiumClaims.material} {premiumClaims.iso}
+            </p>
+          )}
           <p className="mt-6 font-semibold">The supplier states that this grade meets:</p>
           <ul className="mt-3 space-y-2 text-[#3a3a3c]">
             {productMaterial.regulatory.map((item) => (
