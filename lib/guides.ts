@@ -744,7 +744,7 @@ export const guides: Guide[] = [
           },
           {
             type: 'p',
-            text: 'The White 3 layer, Black 2 layer and Blue 2 layer tanks are moulded from 100% virgin, food-grade LLDPE and carry a 10-year replacement guarantee. Terms are on the DORIS guarantee card.',
+            text: 'All DORIS Premium 2 and 3 layer tanks, in every colour, are moulded from 100% virgin, food-grade LLDPE and carry a 10-year replacement guarantee. Terms are on the DORIS guarantee card.',
           },
           { type: 'p', text: 'The 5,000 L tank is made to order. Call DORIS for the current lead time.' },
         ],
