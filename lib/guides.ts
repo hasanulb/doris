@@ -840,14 +840,8 @@ export const guides: Guide[] = [
   {
     // GEO-054, brief of 17 December 2026 (growth/GEO-054/GEO-054_septic_install_guide_brief.md).
     // Ported from the Management-requested draft D:/DORIS/website/septic-install-guide (build_install_guide.py).
-    // Draft PR only: the merge waits for the technical team's 15 answers, Management's comments,
-    // the D2 height, the image's origin and the Malayalam check.
-    // D2 height: Management confirmed 790 mm to the lid top, 17 December 2026 (lib/products.ts keeps the 780 mm diameter).
-    // Update 2 (17 Dec 2026): the technical team confirmed the 300 mm clearance, 100 mm PCC base, soft slings,
-    // temporary wedges, 25/50/75/100% stages in every chamber, sand/M-sand/soft soil backfill and no vehicles,
-    // and added 3 inch pipe, the final connection at step 7 and no riser extensions.
-    // Still awaiting the technical team (listed in the PR): inlet/outlet marking and invert levels, vent position
-    // and height, distance from the house foundation, wet and coastal sites, PCC mix, washed aggregate, D Series dimensions.
+    // Values confirmed by the technical team and Management, 17 December 2026 (brief Updates 2 to 4).
+    // D2: 2,400 mm long and 790 mm to the lid top (lib/products.ts keeps the 780 mm diameter).
     // Set reviewedDate to the release date.
     slug: 'septic-tank-installation-guide',
     reviewedDate: '2026-12-17',
@@ -896,8 +890,8 @@ export const guides: Guide[] = [
             items: [
               'DORIS D Series septic tank',
               'Concrete for the PCC base',
-              'Clean sand, M-sand or soft, stone-free soil for backfill',
-              '3 inch (75 mm) PVC pipe and fittings for inlet and outlet, plus vent pipe',
+              'Clean sand, M-sand, soft stone-free soil, or washed 6–12 mm aggregate for backfill',
+              '3 inch (75 mm) PVC pipe and fittings for the inlet and outlet',
               'Crane or chain block, with soft lifting slings',
               'Spirit level and measuring tape',
               'Water supply with a hose',
@@ -920,11 +914,15 @@ export const guides: Guide[] = [
         blocks: [
           {
             type: 'p',
-            text: 'Pick firm ground that does not flood, away from the well and the house foundation. The cleaning truck must be able to reach the lids, the inlet run from the house should be short, and there must be room for the outlet to the soak pit. Mark the pit outline on the ground.',
+            text: 'Pick firm ground that does not flood, away from the well and as far as possible from the house. The cleaning truck must be able to reach the lids, the inlet run from the house should be short, and there must be room for the outlet to the soak pit. Mark the pit outline on the ground.',
           },
           {
             type: 'p',
             text: 'Rule 75(2)(iv) of the Kerala Municipality Building Rules, 2019 says no septic tank, soak pit, leach pit, refuse pit or earth closet may be built within 7.5 m of any existing well used for drinking or household water, or within 1.2 m of the plot boundaries. The 7.5 m rule therefore covers the soak pit as well as the tank.',
+          },
+          {
+            type: 'p',
+            text: 'Neither rule sets a distance from the house. IS 2470 (Part 1):1985, clause 3.3.1, says the tank should be open to the sky, placed as far as possible from the outside wall of the building, kept out of swampy or flood-prone ground, and easy to reach for cleaning.',
           },
           {
             type: 'img',
@@ -932,7 +930,7 @@ export const guides: Guide[] = [
             images: [
               {
                 src: '/images/guides/septic-installation/step-1-site-plan.svg',
-                alt: 'Site plan: tank pit away from the house foundation and the well, inlet from the house, outlet to the soak pit, road access for the cleaning truck.',
+                alt: 'Site plan: tank pit away from the well and as far as possible from the house, inlet from the house, outlet to the soak pit, road access for the cleaning truck.',
                 caption: 'Fig. 1 · Site plan',
                 width: 760,
                 height: 470,
@@ -946,7 +944,7 @@ export const guides: Guide[] = [
         blocks: [
           {
             type: 'p',
-            text: 'Dig at least 300 mm (1 ft) wider than the tank on every side. The depth D is the tank height to the top of the lid (H) plus the base, so the lids finish at ground level. Do not dig deeper than D: there are no riser extensions, so a deeper pit leaves the lids buried. Keep the walls straight. In loose or sandy soil, support the sides so they cannot cave in onto the tank.',
+            text: 'Dig at least 300 mm (1 ft) wider than the tank on every side. The depth D is the tank height to the top of the lid (H) plus the base, so the lids finish at ground level. For the D2, H is 790 mm (the tank is 2,400 mm long); for the D3 and D1, ask DORIS. Do not dig deeper than D: there are no riser extensions, so a deeper pit leaves the lids buried. Keep the walls straight. In loose or sandy soil, support the sides so they cannot cave in onto the tank.',
           },
           {
             type: 'img',
@@ -968,7 +966,7 @@ export const guides: Guide[] = [
         blocks: [
           {
             type: 'p',
-            text: 'Lay a PCC bed 100 mm thick over the whole pit floor, on firm, compacted ground. Check it with a spirit level in both directions. It must be flat and free of stones, roots and sharp objects, so the tank bears evenly along its full length.',
+            text: 'Lay a PCC (plain cement concrete) bed, 100 mm thick, over the whole pit floor, on firm, compacted ground. Check it with a spirit level in both directions. It must be flat and free of stones, roots and sharp objects, so the tank bears evenly along its full length.',
           },
           {
             type: 'img',
@@ -1012,7 +1010,7 @@ export const guides: Guide[] = [
         blocks: [
           {
             type: 'p',
-            text: 'Use 3 inch (75 mm) pipe for the inlet and outlet, on the connections marked on the tank. Run the inlet from the house with a steady fall to the tank, and the outlet from the tank to the soak pit; the inlet enters higher than the outlet leaves. Fit the vent pipe so gases escape safely above head height. Seal every joint. Lay the pipe runs now, but make the final connection to the tank only when the backfill reaches pipe level (step 7).',
+            text: 'Use 3 inch (75 mm) pipe for the inlet and outlet. Run the inlet from the house with a steady fall to the tank, and the outlet from the tank to the soak pit. Seal every joint. Lay the pipe runs now, but make the final connection to the tank only when the backfill reaches pipe level (step 7).',
           },
           {
             type: 'img',
@@ -1020,7 +1018,7 @@ export const guides: Guide[] = [
             images: [
               {
                 src: '/images/guides/septic-installation/step-5-pipes-section.svg',
-                alt: 'Section along the tank in the open pit: the 3 inch inlet run from the house falling to the tank and entering higher than the outlet, the outlet run to the soak pit, and the vent pipe.',
+                alt: 'Section along the tank in the open pit: the 3 inch inlet run from the house falling to the tank, and the outlet run to the soak pit.',
                 caption: 'Fig. 5 · Section A–A along the tank',
                 width: 800,
                 height: 400,
@@ -1056,7 +1054,7 @@ export const guides: Guide[] = [
         blocks: [
           {
             type: 'p',
-            text: 'Raise the backfill and the water together, a stage at a time, in every chamber. Use clean sand, M-sand or soft, stone-free soil. Place it evenly all round in layers and tamp each layer by hand, leaving no voids. The backfill outside must never get ahead of the water inside. When the backfill reaches pipe level, connect the inlet and outlet, then carry on.',
+            text: 'Raise the backfill and the water together, a stage at a time, in every chamber. Use clean sand, M-sand, soft stone-free soil, or washed 6–12 mm aggregate. Place it evenly all round in layers and tamp each layer by hand, leaving no voids. The backfill outside must never get ahead of the water inside. When the backfill reaches pipe level, connect the inlet and outlet, then carry on.',
           },
           {
             type: 'ol',
@@ -1115,7 +1113,7 @@ export const guides: Guide[] = [
             type: 'ul',
             items: [
               'Backfill around an empty tank',
-              'Use stones, rubble or debris in the backfill',
+              'Use large stones, rubble or debris in the backfill',
               'Drop, roll or drag the tank',
               'Stand in the pit while the tank is lowered',
               'Bury the lids',
@@ -1129,7 +1127,19 @@ export const guides: Guide[] = [
         blocks: [
           {
             type: 'p',
-            text: 'Where ground water can rise close to the surface (coastal belts, paddy land, low-lying plots), the tank must sit above the highest water level, or be anchored. Ask DORIS before you dig.',
+            text: 'This is general practice for any buried septic tank. IS 2470 says surface and ground water must not get into a septic tank, and the tank should not go in swampy or flood-prone ground (clauses 3.1.1 and 3.3.1).',
+          },
+          { type: 'p', text: 'Where ground water rises close to the surface (coastal belts, paddy land, low-lying plots):' },
+          {
+            type: 'ul',
+            items: [
+              'Install in the dry season, when the water table is lowest.',
+              'Keep the pit pumped dry while you lay the base and set the tank.',
+              'Fill water and backfill in turns (steps 6 and 7): an empty tank in wet ground can float.',
+              'Where ground water can rise above the base, anchor the tank, for example with straps to a concrete slab. Ask DORIS before you dig.',
+              'Do not pump the tank out completely while the ground is waterlogged. Plan desludging for the dry season.',
+              'Seal every pipe joint.',
+            ],
           },
         ],
       },
@@ -1150,12 +1160,12 @@ export const guides: Guide[] = [
         answer: 'No. The lids finish at ground level and must stay easy to open for cleaning.',
       },
     ],
-    // Gate (GEO-054 open point 4): built only from the draft's own Malayalam. The D-depth and 3 inch pipe sentences
-    // were added after the draft's read-through (Update 2) and still need a native speaker's check before release.
+    // Built from the draft's own Malayalam; reviewed, as Management confirmed on 17 December 2026.
     malayalamSummary:
       'DORIS D സീരീസ് സെപ്റ്റിക് ടാങ്ക് എങ്ങനെ ഫിറ്റ് ചെയ്യാം. പ്രധാന നിയമം: കാലി ടാങ്കിന് ചുറ്റും ഒരിക്കലും മണ്ണിടരുത്. വെള്ളവും മണ്ണും മാറി മാറി നിറയ്ക്കുക; അകത്തും പുറത്തുമുള്ള മർദ്ദം ഒരുപോലെ നിൽക്കും. D-യേക്കാൾ ആഴത്തിൽ കുഴിക്കരുത്: റൈസർ എക്സ്റ്റൻഷൻ ഇല്ല, ആഴം കൂടിയാൽ ലിഡ് മണ്ണിനടിയിലാവും. ഇൻലെറ്റിനും ഔട്ട്‌ലെറ്റിനും 3 ഇഞ്ച് പൈപ്പ് ഉപയോഗിക്കുക; ടാങ്കുമായുള്ള അവസാന കണക്ഷൻ ബാക്ക്ഫിൽ പൈപ്പിന്റെ ലെവലിൽ എത്തുമ്പോൾ മാത്രം. ലിഡ് തറനിരപ്പിൽ വരണം, ക്ലീനിംഗിന് എപ്പോഴും തുറക്കാൻ പറ്റണം. ഫിറ്റിംഗ് സംശയങ്ങൾക്ക് DORIS-നെ WhatsApp ചെയ്യൂ.',
     sources: [
       '[Kerala Municipality Building Rules, 2019](https://buildingpermit.lsgkerala.gov.in/Content/Rules/2019_kmbr.pdf): rule 75(2)(iv) (LSGD copy)',
+      '[IS 2470 (Part 1):1985, *Installation of septic tanks: design criteria and construction*](https://law.resource.org/pub/in/bis/S03/is.2470.1.1985.pdf): clauses 3.1.1 and 3.3.1',
       'DORIS D Series product page: model sizes',
     ],
   },
