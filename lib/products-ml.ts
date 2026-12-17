@@ -1,6 +1,7 @@
 // GEO-048: Malayalam product pages. Generated from the Management-approved text
 // (growth/GEO-048/GEO-048_malayalam_pages_approved.md, review doc revision 18, 15 Dec 2026).
 // Do not edit or translate by hand: change the approved doc and regenerate, so the wording stays exact.
+// GEO-053 (17 Dec 2026): the 2-layer 5,000 L size table was added by hand from the approved labels and numbers (spec section 4).
 
 export type MlBlock =
   | { type: 'table'; heading: string; columns: string[]; rows: string[][] }
@@ -133,6 +134,22 @@ export const mlProducts: MlProduct[] = [
         "type": "inline",
         "heading": "ലഭ്യമായ അളവുകൾ",
         "text": "500, 750, 1,000, 1,500, 2,000, 3,000, 5,000 ലിറ്റർ"
+      },
+      {
+        "type": "table",
+        "heading": "അളവുകൾ",
+        "columns": [
+          "ശേഷി (ലിറ്റർ)",
+          "വ്യാസം (mm)",
+          "ഉയരം (mm)"
+        ],
+        "rows": [
+          [
+            "5,000",
+            "1,850",
+            "2,000"
+          ]
+        ]
       }
     ],
     "materialLink": true
@@ -159,6 +176,22 @@ export const mlProducts: MlProduct[] = [
         "type": "inline",
         "heading": "ലഭ്യമായ അളവുകൾ",
         "text": "500, 750, 1,000, 1,500, 2,000, 3,000, 5,000 ലിറ്റർ"
+      },
+      {
+        "type": "table",
+        "heading": "അളവുകൾ",
+        "columns": [
+          "ശേഷി (ലിറ്റർ)",
+          "വ്യാസം (mm)",
+          "ഉയരം (mm)"
+        ],
+        "rows": [
+          [
+            "5,000",
+            "1,850",
+            "2,000"
+          ]
+        ]
       }
     ],
     "hoppy": {

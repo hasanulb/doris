@@ -554,7 +554,7 @@ export const guides: Guide[] = [
           { type: 'p', text: 'The standard designs tanks for water between 1°C and 50°C and does not cover underground use.' },
           {
             type: 'p',
-            text: 'A tank may carry the ISI mark for IS 12701 only if its maker holds a licence from the Bureau of Indian Standards (BIS). The DORIS website makes no ISI or ISO claim.',
+            text: 'A tank may carry the ISI mark for IS 12701 only if its maker holds a licence from the Bureau of Indian Standards (BIS). The DORIS website makes no ISI claim. ISO 9001 certifies a company’s quality management system; it is not a product standard like IS 12701.',
           },
         ],
       },
@@ -613,9 +613,10 @@ export const guides: Guide[] = [
   {
     // GEO-049, spec of 16 December 2026 (facts: GEO-049_sales_answers.md and lib/products.ts).
     // Prices approved by Management for this guide only, including GST, with free delivery.
-    // G6 is open, so the 2-layer size stays "Ask DORIS".
+    // GEO-053, 17 December 2026: gate G6 closed (owner): the 2-layer 5,000 L tank is 1,850 × 2,000 mm.
+    // Set reviewedDate to the Production release date.
     slug: '5000-litre-water-tank',
-    reviewedDate: '2026-12-16',
+    reviewedDate: '2026-12-17',
     metaTitle: '5,000 Litre Water Tank: Price, Size, Weight and Uses | DORIS',
     metaDescription:
       'DORIS 5,000 L water tank prices, size (1,850 × 2,000 mm), weight, and how many people or flats it serves. Made to order in Manjeri, Kerala.',
@@ -657,7 +658,7 @@ export const guides: Guide[] = [
             caption: 'DORIS 5,000 L tank',
             columns: ['', '3 layer', '2 layer'],
             rows: [
-              ['Outside size', '1,850 mm diameter × 2,000 mm high', 'Ask DORIS'],
+              ['Outside size', '1,850 mm diameter × 2,000 mm high', '1,850 mm diameter × 2,000 mm high'],
               ['Empty weight', '125 kg', '106 kg'],
               ['Full weight (approx.)', '5,125 kg', '5,106 kg'],
             ],
@@ -669,6 +670,26 @@ export const guides: Guide[] = [
               'Place it on a firm, level base that supports the whole bottom of the tank.',
               'On a roof or a raised slab, ask a structural engineer to confirm the slab can carry the load before installing.',
               'Leave room above the tank to open the lid and connect the pipes.',
+            ],
+          },
+          // GEO-053: AI-rendered size diagrams supplied by the Growth Manager. Caption them as illustrations, never as photos.
+          {
+            type: 'img',
+            images: [
+              {
+                src: '/images/guides/5000-litre/size-diagram-5000l-white-3-layer.webp',
+                alt: 'Size diagram of the white DORIS Premium 3 Layer 5,000 L tank: 1,850 mm across and 2,000 mm high',
+                caption: 'Size diagram (illustration)',
+                width: 1200,
+                height: 1200,
+              },
+              {
+                src: '/images/guides/5000-litre/size-diagram-5000l-black-2-layer.webp',
+                alt: 'Size diagram of the black DORIS Premium 2 Layer 5,000 L tank: 1,850 mm across and 2,000 mm high',
+                caption: 'Size diagram (illustration)',
+                width: 1200,
+                height: 1200,
+              },
             ],
           },
         ],
@@ -720,6 +741,10 @@ export const guides: Guide[] = [
               ['3 layer', 'White, Yellow (see [Premium 3 Layer White](/products/overhead-water-tank))'],
               ['2 layer', 'Black, Blue, Brown (see [Black](/products/black-2-layer-tank) and [Blue](/products/blue-2-layer-tank))'],
             ],
+          },
+          {
+            type: 'p',
+            text: 'The White 3 layer, Black 2 layer and Blue 2 layer tanks are moulded from 100% virgin, food-grade LLDPE and carry a 10-year replacement guarantee. Terms are on the DORIS guarantee card.',
           },
           { type: 'p', text: 'The 5,000 L tank is made to order. Call DORIS for the current lead time.' },
         ],
@@ -786,7 +811,7 @@ export const guides: Guide[] = [
       },
       {
         question: 'What size is a 5,000 litre tank?',
-        answer: 'The round DORIS 3 Layer 5,000 L tank is 1,850 mm in diameter and 2,000 mm high.',
+        answer: 'The round DORIS 5,000 L tank, 3 layer or 2 layer, is 1,850 mm in diameter and 2,000 mm high.',
       },
       {
         question: 'Can I use a 5,000 litre tank for irrigation?',
@@ -805,6 +830,7 @@ export const guides: Guide[] = [
       '[IS 1172:1993, *Basic requirements for water supply, drainage and sanitation*](https://law.resource.org/pub/in/bis/S03/is.1172.1993.pdf): clause 4.1',
       'DORIS product pages: dimension tables',
       'DORIS Sales, 16 December 2026: weights, versions, colours, delivery and prices',
+      'DORIS, 17 December 2026: 2-layer outside size, material and guarantee',
     ],
   },
 ]
