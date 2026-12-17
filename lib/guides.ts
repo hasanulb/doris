@@ -843,9 +843,11 @@ export const guides: Guide[] = [
     // Draft PR only: the merge waits for the technical team's 15 answers, Management's comments,
     // the D2 height, the image's origin and the Malayalam check.
     // D2 height: Management confirmed 790 mm to the lid top, 17 December 2026 (lib/products.ts keeps the 780 mm diameter).
-    // Values the draft marked ◆ are common practice awaiting the technical team (listed in the PR):
-    // 300 mm clearance, 100 mm PCC base, soft slings, temporary wedges, marked inlet/outlet, vent above head height,
-    // 25/50/75/100% water stages in every chamber, clean sand or soft soil, no vehicles, anchoring on wet sites.
+    // Update 2 (17 Dec 2026): the technical team confirmed the 300 mm clearance, 100 mm PCC base, soft slings,
+    // temporary wedges, 25/50/75/100% stages in every chamber, sand/M-sand/soft soil backfill and no vehicles,
+    // and added 3 inch pipe, the final connection at step 7 and no riser extensions.
+    // Still awaiting the technical team (listed in the PR): inlet/outlet marking and invert levels, vent position
+    // and height, distance from the house foundation, wet and coastal sites, PCC mix, washed aggregate, D Series dimensions.
     // Set reviewedDate to the release date.
     slug: 'septic-tank-installation-guide',
     reviewedDate: '2026-12-17',
@@ -894,8 +896,8 @@ export const guides: Guide[] = [
             items: [
               'DORIS D Series septic tank',
               'Concrete for the PCC base',
-              'Clean sand or soft, stone-free soil for backfill',
-              'PVC pipes and fittings for inlet, outlet and vent',
+              'Clean sand, M-sand or soft, stone-free soil for backfill',
+              '3 inch (75 mm) PVC pipe and fittings for inlet and outlet, plus vent pipe',
               'Crane or chain block, with soft lifting slings',
               'Spirit level and measuring tape',
               'Water supply with a hose',
@@ -944,7 +946,7 @@ export const guides: Guide[] = [
         blocks: [
           {
             type: 'p',
-            text: 'Dig at least 300 mm (1 ft) wider than the tank on every side. The depth D is the tank height to the top of the lid (H) plus the base, so the lids finish at ground level. Keep the walls straight. In loose or sandy soil, support the sides so they cannot cave in onto the tank.',
+            text: 'Dig at least 300 mm (1 ft) wider than the tank on every side. The depth D is the tank height to the top of the lid (H) plus the base, so the lids finish at ground level. Do not dig deeper than D: there are no riser extensions, so a deeper pit leaves the lids buried. Keep the walls straight. In loose or sandy soil, support the sides so they cannot cave in onto the tank.',
           },
           {
             type: 'img',
@@ -988,7 +990,7 @@ export const guides: Guide[] = [
         blocks: [
           {
             type: 'p',
-            text: 'Lift with a crane or chain block, with soft slings round the tank body. Lower it slowly and level onto the base. Nobody stands in the pit while the tank is moving. Never drop, roll or drag the tank. Once it is down, check that it is level, and wedge it temporarily if needed.',
+            text: 'Lift with a crane or chain block, with soft slings round the tank body. Lower it slowly and level onto the base. Nobody stands in the pit while the tank is moving. Never drop, roll or drag the tank. Once it is down, check that it is level and set temporary wedges to hold it level while you fill.',
           },
           {
             type: 'img',
@@ -1010,7 +1012,7 @@ export const guides: Guide[] = [
         blocks: [
           {
             type: 'p',
-            text: 'Use the inlet and outlet marked on the tank. Run the inlet from the house with a steady fall to the tank, and the outlet from the tank to the soak pit; the inlet enters higher than the outlet leaves. Fit the vent pipe so gases escape safely above head height. Seal every joint.',
+            text: 'Use 3 inch (75 mm) pipe for the inlet and outlet, on the connections marked on the tank. Run the inlet from the house with a steady fall to the tank, and the outlet from the tank to the soak pit; the inlet enters higher than the outlet leaves. Fit the vent pipe so gases escape safely above head height. Seal every joint. Lay the pipe runs now, but make the final connection to the tank only when the backfill reaches pipe level (step 7).',
           },
           {
             type: 'img',
@@ -1018,7 +1020,7 @@ export const guides: Guide[] = [
             images: [
               {
                 src: '/images/guides/septic-installation/step-5-pipes-section.svg',
-                alt: 'Section along the tank in the open pit: inlet from the house falling to the tank and entering higher than the outlet, outlet to the soak pit, vent pipe.',
+                alt: 'Section along the tank in the open pit: the 3 inch inlet run from the house falling to the tank and entering higher than the outlet, the outlet run to the soak pit, and the vent pipe.',
                 caption: 'Fig. 5 · Section A–A along the tank',
                 width: 800,
                 height: 400,
@@ -1054,7 +1056,7 @@ export const guides: Guide[] = [
         blocks: [
           {
             type: 'p',
-            text: 'Raise the backfill and the water together, a stage at a time. Use clean sand or soft, stone-free soil. Place it evenly all round in layers and tamp each layer by hand, leaving no voids. The backfill outside must never get ahead of the water inside.',
+            text: 'Raise the backfill and the water together, a stage at a time, in every chamber. Use clean sand, M-sand or soft, stone-free soil. Place it evenly all round in layers and tamp each layer by hand, leaving no voids. The backfill outside must never get ahead of the water inside. When the backfill reaches pipe level, connect the inlet and outlet, then carry on.',
           },
           {
             type: 'ol',
@@ -1148,9 +1150,10 @@ export const guides: Guide[] = [
         answer: 'No. The lids finish at ground level and must stay easy to open for cleaning.',
       },
     ],
-    // Gate (GEO-054 open point 4): a native speaker must check this summary before release.
+    // Gate (GEO-054 open point 4): built only from the draft's own Malayalam. The D-depth and 3 inch pipe sentences
+    // were added after the draft's read-through (Update 2) and still need a native speaker's check before release.
     malayalamSummary:
-      'DORIS D സീരീസ് സെപ്റ്റിക് ടാങ്ക് എങ്ങനെ ഫിറ്റ് ചെയ്യാം. പ്രധാന നിയമം: കാലി ടാങ്കിന് ചുറ്റും ഒരിക്കലും മണ്ണിടരുത്. വെള്ളവും മണ്ണും മാറി മാറി നിറയ്ക്കുക; അകത്തും പുറത്തുമുള്ള മർദ്ദം ഒരുപോലെ നിൽക്കും. ലിഡ് തറനിരപ്പിൽ വരണം, ക്ലീനിംഗിന് എപ്പോഴും തുറക്കാൻ പറ്റണം. ഫിറ്റിംഗ് സംശയങ്ങൾക്ക് DORIS-നെ WhatsApp ചെയ്യൂ.',
+      'DORIS D സീരീസ് സെപ്റ്റിക് ടാങ്ക് എങ്ങനെ ഫിറ്റ് ചെയ്യാം. പ്രധാന നിയമം: കാലി ടാങ്കിന് ചുറ്റും ഒരിക്കലും മണ്ണിടരുത്. വെള്ളവും മണ്ണും മാറി മാറി നിറയ്ക്കുക; അകത്തും പുറത്തുമുള്ള മർദ്ദം ഒരുപോലെ നിൽക്കും. D-യേക്കാൾ ആഴത്തിൽ കുഴിക്കരുത്: റൈസർ എക്സ്റ്റൻഷൻ ഇല്ല, ആഴം കൂടിയാൽ ലിഡ് മണ്ണിനടിയിലാവും. ഇൻലെറ്റിനും ഔട്ട്‌ലെറ്റിനും 3 ഇഞ്ച് പൈപ്പ് ഉപയോഗിക്കുക; ടാങ്കുമായുള്ള അവസാന കണക്ഷൻ ബാക്ക്ഫിൽ പൈപ്പിന്റെ ലെവലിൽ എത്തുമ്പോൾ മാത്രം. ലിഡ് തറനിരപ്പിൽ വരണം, ക്ലീനിംഗിന് എപ്പോഴും തുറക്കാൻ പറ്റണം. ഫിറ്റിംഗ് സംശയങ്ങൾക്ക് DORIS-നെ WhatsApp ചെയ്യൂ.',
     sources: [
       '[Kerala Municipality Building Rules, 2019](https://buildingpermit.lsgkerala.gov.in/Content/Rules/2019_kmbr.pdf): rule 75(2)(iv) (LSGD copy)',
       'DORIS D Series product page: model sizes',
