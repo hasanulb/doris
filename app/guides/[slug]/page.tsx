@@ -142,7 +142,7 @@ function Block({ block }: { block: GuideBlock }) {
         <thead>
           <tr>
             {block.columns.map((column) => (
-              <th key={column} scope="col" className="!whitespace-normal">{column}</th>
+              <th key={column} scope="col" className="!whitespace-normal">{renderInline(column)}</th>
             ))}
           </tr>
         </thead>

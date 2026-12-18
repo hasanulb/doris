@@ -96,7 +96,7 @@ export const products: Product[] = [
     shortDescription:
       'White three-layer overhead water tank in seven capacities from 500 L to 5,000 L, with published diameter and height for every size.',
     description:
-      'The DORIS Premium 3 Layer is a white, three-layer overhead water tank made by DORIS in Manjeri, Kerala. It comes in seven capacities from 500 L (820 mm diameter, 850 mm high) to 5,000 L (1,850 mm diameter, 2,000 mm high). It is moulded from 100% virgin, food-grade LLDPE, with a UV-stabilised outer layer.',
+      'The DORIS Premium 3 Layer is a white, three-layer overhead water tank made by DORIS in Manjeri, Kerala. It comes in seven capacities from 500 L (820 mm diameter, 850 mm high) to 5,000 L (1,850 mm diameter, 2,000 mm high). It is moulded from 100% virgin, food-grade LLDPE, with a UV-stabilised outer layer. The same tank is also made in yellow, in all seven sizes.',
     pageMetadata: {
       title: 'DORIS Premium 3 Layer White Water Tank | 500 L to 5,000 L',
       description:
@@ -218,7 +218,7 @@ export const products: Product[] = [
     shortDescription:
       'Blue two-layer overhead water tank in seven capacities from 500 L to 5,000 L.',
     description:
-      'The DORIS Premium 2 Layer Blue is a two-layer overhead water tank made by DORIS in Manjeri, Kerala. It is available in seven capacities from 500 L to 5,000 L. It is moulded from 100% virgin, food-grade LLDPE, with a UV-stabilised outer layer.',
+      'The DORIS Premium 2 Layer Blue is a two-layer overhead water tank made by DORIS in Manjeri, Kerala. It is available in seven capacities from 500 L to 5,000 L. It is moulded from 100% virgin, food-grade LLDPE, with a UV-stabilised outer layer. The Premium 2 Layer is also made in brown, in all seven sizes.',
     pageMetadata: {
       title: 'DORIS Premium 2 Layer Blue Water Tank | 500 L to 5,000 L',
       description:
@@ -355,7 +355,7 @@ export const products: Product[] = [
       {
         question: 'Does the Easy Clean tank come with a stand?',
         answer:
-          'Yes. The Easy Clean, also sold as the DORIS Self Clean tank, is supplied with a dedicated support stand. Inspect the stand regularly for rust, and repaint it with an anti-corrosion paint at least once every three years.',
+          'Yes. The Easy Clean, also sold as the DORIS Self Clean tank, is supplied with a dedicated support stand. The stand comes in three heights: 2.5 ft, 4 ft and 6 ft. Inspect the stand regularly for rust, and repaint it with an anti-corrosion paint at least once every three years.',
       },
       {
         question: 'What does the Easy Clean warranty cover?',
@@ -402,7 +402,7 @@ export const products: Product[] = [
     merits: [
       'Curved base and dedicated bottom drain for routine sediment flushing.',
       'Two light-blocking layers within a five-layer wall.',
-      'Supplied with a dedicated support stand.',
+      'Supplied with a dedicated support stand, in 2.5 ft, 4 ft or 6 ft heights.',
       '10-year limited warranty on the tank body against manufacturing defects.',
     ],
     warranty: {

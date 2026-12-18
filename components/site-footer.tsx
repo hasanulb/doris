@@ -10,6 +10,7 @@ const footerGuides = [
   { href: '/guides/what-is-lldpe-water-tank', label: 'What is LLDPE?' },
   { href: '/guides/5000-litre-water-tank', label: '5,000 L tank guide' },
   { href: '/guides/septic-tank-installation-guide', label: 'How to install a septic tank' },
+  { href: '/guides/water-tank-price-list', label: 'Water tank price list' },
   { href: '/water-tanks/malappuram', label: 'Water tanks in Malappuram' },
   { href: '/water-tanks/kozhikode', label: 'Water tanks in Kozhikode' },
   { href: '/water-tanks/kannur', label: 'Water tanks in Kannur' },
