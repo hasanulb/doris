@@ -2,7 +2,7 @@
 // 14 Dec 2026) or to lib/products.ts. Only districts that have passed their own gate are listed:
 // any other /water-tanks/<district> returns 404.
 
-// Relative imports so tests/districts.test.mjs can compile and load this data without the @ alias.
+// Relative imports so tests/districts.test.mjs and tests/price-list.test.mjs (via lib/guides.ts) can compile this data without the @ alias.
 import type { EnquiryDistrict } from './analytics'
 import { kannurDealers, kasaragodDealers, kozhikodeDealers, malappuramDealers } from './district-dealers'
 
@@ -35,6 +35,8 @@ export type District = {
   title: string
   intro: string
   deliveryTowns: string[]
+  /** GEO-051 · 0.3: shown after the delivery town list in the Malappuram layout. */
+  deliveryNote?: string
   /** Empty where DORIS does not install; installNote then says so. */
   installTowns: string[]
   dealers: DistrictDealer[]
@@ -81,6 +83,8 @@ export const districts: District[] = [
     intro:
       'DORIS makes its water tanks and septic tanks at its factory in Manjeri, in Malappuram district, and delivers them directly from the factory to the towns listed below.',
     deliveryTowns: ['Manjeri', 'Malappuram', 'Perinthalmanna', 'Tirur', 'Nilambur', 'Kondotty', 'Kottakkal', 'Ponnani'],
+    // Management, 18 Dec 2026: delivery is free across the "whole district" (GEO-051 · 0.3, Part E).
+    deliveryNote: 'Delivery is free anywhere in Malappuram district.',
     installTowns: ['Manjeri', 'Malappuram', 'Nilambur', 'Kondotty'],
     dealers: malappuramDealers,
     installationPhotos: [
@@ -180,7 +184,8 @@ export const districts: District[] = [
     dealerLed: {
       dealerIntro: 'Call the shop to check which tanks and sizes it has in stock.',
       deliveryText:
-        'DORIS delivers directly from the factory to Kozhikode, Feroke, Ramanattukara, Vadakara and Narikkuni.',
+        // GEO-051 · 0.3, Part E: second sentence added (Management, 18 Dec 2026: "whole district").
+        'DORIS delivers directly from the factory to Kozhikode, Feroke, Ramanattukara, Vadakara and Narikkuni. Delivery is free anywhere in Kozhikode district.',
       installNote:
         "DORIS's own installation team works in Manjeri, Malappuram, Nilambur and Kondotty. It does not install in Kozhikode district.",
       photosHeading: 'DORIS tanks at shops in Kozhikode',

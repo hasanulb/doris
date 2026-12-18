@@ -248,6 +248,7 @@ export default async function DistrictPage({ params }: DistrictPageProps) {
                   <h3 className="text-xl font-semibold">Direct delivery from the factory</h3>
                   <p className="mt-2 leading-relaxed text-[#515154]">DORIS delivers directly from its factory in Manjeri to these towns:</p>
                   <TownList towns={district.deliveryTowns} />
+                  {district.deliveryNote ? <p className="mt-4 leading-relaxed text-[#515154]">{district.deliveryNote}</p> : null}
                 </div>
                 <div className="geo031-panel">
                   <h3 className="text-xl font-semibold">Installation by DORIS</h3>

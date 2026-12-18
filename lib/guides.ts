@@ -5,6 +5,18 @@
  * Inline markup in text fields: **bold**, *italic* and [link text](/path or https://url).
  */
 
+// Relative imports so tests/price-list.test.mjs can compile this file without the @ alias.
+import { districts } from './districts'
+import {
+  easyCleanPrices,
+  litresLabel,
+  otherTankPrices,
+  premiumPrices,
+  priceListEffectiveDate,
+  rupees,
+  septicPrices,
+} from './price-list'
+
 export type GuideBlock =
   | { type: 'p'; text: string }
   | { type: 'ul'; items: string[] }
@@ -616,11 +628,11 @@ export const guides: Guide[] = [
   },
   {
     // GEO-049, spec of 16 December 2026 (facts: GEO-049_sales_answers.md and lib/products.ts).
-    // Prices approved by Management for this guide only, including GST, with free delivery.
+    // Prices approved by Management for this guide, including GST. Free delivery in Malappuram and Kozhikode districts only (Management, 18 Dec 2026).
     // GEO-053, 17 December 2026: gate G6 closed (owner): the 2-layer 5,000 L tank is 1,850 × 2,000 mm.
     // Set reviewedDate to the Production release date.
     slug: '5000-litre-water-tank',
-    reviewedDate: '2026-12-17',
+    reviewedDate: '2026-12-18',
     metaTitle: '5,000 Litre Water Tank: Price, Size, Weight and Uses | DORIS',
     metaDescription:
       'DORIS 5,000 L water tank prices, size (1,850 × 2,000 mm), weight, and how many people or flats it serves. Made to order in Manjeri, Kerala.',
@@ -768,8 +780,9 @@ export const guides: Guide[] = [
           },
           {
             type: 'p',
-            text: 'Prices include GST, and delivery is free. Prices can change; call or WhatsApp DORIS on 095628 45000 to confirm before ordering.',
+            text: 'Prices include GST. Delivery is free in Malappuram and Kozhikode districts. Prices can change; call or WhatsApp DORIS on 095628 45000 to confirm before ordering.',
           },
+          { type: 'p', text: 'For every DORIS tank size and the septic tanks, see the [DORIS water tank price list](/guides/water-tank-price-list).' },
         ],
       },
       {
@@ -777,7 +790,7 @@ export const guides: Guide[] = [
         blocks: [
           {
             type: 'p',
-            text: 'DORIS delivers the 5,000 L tank free of charge from Ernakulam to Kasaragod, directly from its factory in Manjeri.',
+            text: 'DORIS delivers the 5,000 L tank free of charge in Malappuram and Kozhikode districts, directly from its factory in Manjeri. In other districts, order from a shop that sells DORIS; the district pages list them.',
           },
           // Gate G4 closed 16 December 2026 (Management): photo 1 Nilambur, photo 2 Manjeri; both customers agreed.
           {
@@ -824,7 +837,7 @@ export const guides: Guide[] = [
       {
         question: 'How much does a DORIS 5,000 litre tank cost?',
         answer:
-          'From ₹34,500 for the 2 layer black to ₹39,500 for the 3 layer white or yellow, including GST, with free delivery from Ernakulam to Kasaragod. Call DORIS to confirm.',
+          'From ₹34,500 for the 2 layer black to ₹39,500 for the 3 layer white or yellow, including GST, with free delivery in Malappuram and Kozhikode districts. Call DORIS to confirm.',
       },
     ],
     // Gate G5 closed: approved by Management as written, 16 December 2026.
@@ -1168,6 +1181,132 @@ export const guides: Guide[] = [
       '[IS 2470 (Part 1):1985, *Installation of septic tanks: design criteria and construction*](https://law.resource.org/pub/in/bis/S03/is.2470.1.1985.pdf): clauses 3.1.1 and 3.3.1',
       'DORIS D Series product page: model sizes',
     ],
+  },
+  {
+    // GEO-051 · 0.3, ticket and price table approved by Management on 18 December 2026 for a branch and
+    // Preview. Every price comes from lib/price-list.ts. No guarantee, warranty, food-grade, ISO, rating,
+    // "lowest", "cheapest" or "best price" wording on this page, and no free or direct delivery outside
+    // Malappuram and Kozhikode districts. Set reviewedDate to the Production release date.
+    slug: 'water-tank-price-list',
+    reviewedDate: '2026-12-18',
+    metaTitle: 'DORIS Water Tank Price List, Kerala: 500 L to 5,000 L | DORIS',
+    metaDescription:
+      'DORIS water tank and septic tank prices including GST, from 500 L to 5,000 L. Factory prices from Manjeri, Kerala, from 1 December 2026.',
+    title: 'DORIS water tank price list',
+    shortAnswer: `a DORIS Premium 1,000 L overhead tank costs from ${rupees(premiumPrices[2].twoLayerBlack)} for the 2 Layer Black to ${rupees(premiumPrices[2].threeLayerWhite)} for the 3 Layer White, including GST. These are DORIS factory prices from ${priceListEffectiveDate}; prices at shops can differ. The tables below give the price of every DORIS tank from 500 L to 5,000 L, and of the septic tanks.`,
+    sections: [
+      {
+        heading: 'Premium overhead tanks',
+        blocks: [
+          {
+            type: 'table',
+            caption: `DORIS Premium tank prices, including GST, from ${priceListEffectiveDate}`,
+            columns: [
+              'Size',
+              '[3 Layer, White or Yellow](/products/overhead-water-tank)',
+              '[2 Layer, Black](/products/black-2-layer-tank)',
+              '[2 Layer, Blue](/products/blue-2-layer-tank)',
+              '2 Layer, Brown',
+            ],
+            rows: premiumPrices.map((row) => [
+              litresLabel(row.litres),
+              rupees(row.threeLayerWhite),
+              rupees(row.twoLayerBlack),
+              rupees(row.twoLayerBlue),
+              rupees(row.twoLayerBrown),
+            ]),
+          },
+          {
+            type: 'p',
+            text: 'The 5,000 L tank is made to order. Other sizes are kept in stock. For the size and weight of the 5,000 L tank, see the [5,000 litre guide](/guides/5000-litre-water-tank).',
+          },
+        ],
+      },
+      {
+        heading: 'Capsule, 4 Layer Foam and Cool Tank',
+        blocks: [
+          {
+            type: 'table',
+            caption: `Prices including GST, from ${priceListEffectiveDate}`,
+            columns: ['Tank', '1,000 L', '1,500 L'],
+            rows: otherTankPrices.map(({ name, litres1000, litres1500 }) => [name, rupees(litres1000), rupees(litres1500)]),
+          },
+        ],
+      },
+      {
+        heading: 'Easy Clean 5 Layer',
+        blocks: [
+          {
+            type: 'table',
+            caption: `DORIS Easy Clean 1,000 L prices, including GST and stand, from ${priceListEffectiveDate}`,
+            columns: ['Stand height', 'Price'],
+            rows: easyCleanPrices.map(({ standHeight, price }) => [standHeight, rupees(price)]),
+          },
+        ],
+      },
+      {
+        heading: 'Septic tanks',
+        blocks: [
+          {
+            type: 'table',
+            caption: `DORIS septic tank prices, including GST, from ${priceListEffectiveDate}`,
+            columns: ['Model', 'Daily flushes', 'Price'],
+            rows: septicPrices.map(({ model, dailyFlushes, price }) => [model, dailyFlushes, rupees(price)]),
+          },
+          { type: 'p', text: 'Septic tank prices do not include installation or excavation.' },
+        ],
+      },
+      {
+        heading: 'What the price includes',
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'All prices include GST.',
+              'Every water tank comes with its lid and its inlet, outlet and valve fittings. The Easy Clean also comes with its stand.',
+              'Septic tanks come with their lids and inlet and outlet fittings.',
+              'These are DORIS factory prices. Prices at shops can differ.',
+              'Prices can change. Call or WhatsApp DORIS on 095628 45000 to confirm before ordering.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Delivery',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Delivery is free in [Malappuram](/water-tanks/malappuram) and [Kozhikode](/water-tanks/kozhikode) districts, directly from the DORIS factory in Manjeri. In other districts, buy from a shop that sells DORIS; the district pages list them:',
+          },
+          // The same district pages the footer links to, generated so a new district page appears here too.
+          { type: 'ul', items: districts.map(({ name, slug }) => `[Water tanks in ${name}](/water-tanks/${slug})`) },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is the price of a DORIS 1,000 litre water tank?',
+        answer: `A Premium 1,000 L overhead tank costs from ${rupees(premiumPrices[2].twoLayerBlack)} for the 2 Layer Black to ${rupees(premiumPrices[2].threeLayerWhite)} for the 3 Layer White or Yellow, including GST. The 1,000 L 4 Layer Foam and Cool Tank cost ${rupees(otherTankPrices[1].litres1000)}, the Capsule ${rupees(otherTankPrices[0].litres1000)}, and the Easy Clean 5 Layer from ${rupees(easyCleanPrices[0].price)} with its stand.`,
+      },
+      { question: 'Do these prices include GST?', answer: 'Yes. Every price on this page includes GST.' },
+      {
+        question: 'Is delivery free?',
+        answer:
+          'Delivery is free in Malappuram and Kozhikode districts. In other districts, buy from a shop that sells DORIS; the district pages list them.',
+      },
+      {
+        question: 'Will a shop charge the same price?',
+        answer: 'Not always. These are DORIS factory prices, and prices at shops can differ.',
+      },
+      {
+        question: 'Does the septic tank price include installation?',
+        answer: 'No. Septic tank prices do not include installation or excavation.',
+      },
+    ],
+    // Approved by Management as written, 18 December 2026 (ticket section 5).
+    malayalamSummary:
+      'DORIS വാട്ടർ ടാങ്കുകളുടെയും സെപ്റ്റിക് ടാങ്കുകളുടെയും GST ഉൾപ്പെടെയുള്ള വില ഈ പേജിൽ കാണാം. 1,000 ലിറ്റർ പ്രീമിയം ടാങ്കിന് 2 ലെയർ ബ്ലാക്കിന് ₹6,962 മുതൽ 3 ലെയർ വൈറ്റിന് ₹8,850 വരെയാണ് വില. മലപ്പുറം, കോഴിക്കോട് ജില്ലകളിൽ ഡെലിവറി സൗജന്യമാണ്. മറ്റ് ജില്ലകളിൽ DORIS വിൽക്കുന്ന കടകളിൽ നിന്ന് വാങ്ങാം. ഇവ ഫാക്ടറി വിലകളാണ്; കടകളിലെ വില വ്യത്യാസപ്പെടാം. വില ഉറപ്പാക്കാൻ 095628 45000 എന്ന നമ്പറിൽ വിളിക്കുക.',
+    sources: ['DORIS price sheet, effective 1 December 2026; DORIS product pages for sizes and flush ratings.'],
   },
 ]
 
