@@ -1340,7 +1340,7 @@ export const guides: Guide[] = [
     // sizing table is calculated below. No delivery, stock or "what comes with a tank" wording of its own:
     // the page links to the price list for those. Set reviewedDate to the Production release date.
     slug: 'which-water-tank-to-buy',
-    reviewedDate: '2026-12-18',
+    reviewedDate: '2026-12-19',
     metaTitle: 'Which Water Tank Should I Buy? Sizes, Layers and Prices, Kerala | DORIS',
     metaDescription:
       'How to choose a water tank for a Kerala home: what size for your family, how many layers, round or capsule, and DORIS prices for 1,000 L. Made in Manjeri.',
