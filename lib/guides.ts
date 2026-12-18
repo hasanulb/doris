@@ -47,6 +47,31 @@ export type Guide = {
 /** Release date, shown as "Last reviewed" and used for datePublished and dateModified. */
 export const guidesReviewedDate = '2026-12-14'
 
+/** The IS 1172 source line, shared by the guides that use its planning figures. */
+const is1172Source = '[IS 1172:1993, *Basic requirements for water supply, drainage and sanitation*](https://law.resource.org/pub/in/bis/S03/is.1172.1993.pdf): clause 4.1'
+
+/** GEO-051 · 0.4: the 1,000 L prices on the which-tank guide, read from lib/price-list.ts. */
+const premium1000 = premiumPrices.find(({ litres }) => litres === 1000)!
+const otherTankPrice = (name: string) => {
+  const row = otherTankPrices.find((tank) => tank.name.startsWith(name))
+  if (!row) throw new Error(`No price for ${name}`)
+  return row
+}
+
+/** GEO-051 · 0.4 sizing table: the smallest DORIS size (500 L to 5,000 L) that holds at least the given litres. */
+const sizingPeople = [2, 3, 4, 5, 6, 8]
+const smallestTankFor = (litres: number) => {
+  const size = premiumPrices.map((row) => row.litres).find((capacity) => capacity >= litres)
+  if (!size) throw new Error(`No DORIS size holds ${litres} L`)
+  return size
+}
+
+/** The district pages, generated from lib/districts.ts so a new district page appears in every list. */
+const districtPageList: GuideBlock = {
+  type: 'ul',
+  items: districts.map(({ name, slug }) => `[Water tanks in ${name}](/water-tanks/${slug})`),
+}
+
 const priceSection: GuideSection = {
   heading: 'Price',
   blocks: [{ type: 'p', text: 'Call or WhatsApp DORIS on 095628 45000 for current prices and availability.' }],
@@ -315,7 +340,8 @@ export const guides: Guide[] = [
               ['Premium Capsule 3 Layer', 'Low, horizontal shape for limited headroom'],
             ],
           },
-          { type: 'p', text: 'The [Cool Tank](/products/cool-tank)’s capacities are not listed, so ask DORIS.' },
+          // GEO-051 · 0.4: Cool Tank sizes approved by Management, 18 December 2026 (gate C6).
+          { type: 'p', text: 'The [Cool Tank](/products/cool-tank) comes in 1,000 L and 1,500 L.' },
         ],
       },
       priceSection,
@@ -337,7 +363,7 @@ export const guides: Guide[] = [
       },
     ],
     sources: [
-      '[IS 1172:1993, *Basic requirements for water supply, drainage and sanitation*](https://law.resource.org/pub/in/bis/S03/is.1172.1993.pdf): clause 4.1',
+      is1172Source,
       'DORIS product pages: dimension tables, the Easy Clean listed weight and stand care, and the 4 Layer Foam insulation',
     ],
   },
@@ -844,7 +870,7 @@ export const guides: Guide[] = [
     malayalamSummary:
       'DORIS 5,000 ലിറ്റർ വാട്ടർ ടാങ്ക് മലപ്പുറം ജില്ലയിലെ മഞ്ചേരിയിൽ ഓർഡർ അനുസരിച്ച് നിർമ്മിക്കുന്നു. 2 ലെയർ, 3 ലെയർ ടാങ്കുകൾ ലഭ്യമാണ്. ആറ് ഫ്ലാറ്റുകളിലെ 24 പേർക്ക് ഏകദേശം ഒന്നര ദിവസത്തേക്കുള്ള വെള്ളം ഇതിൽ സൂക്ഷിക്കാം. വിലയും ഡെലിവറിയും അറിയാൻ WhatsApp-ൽ ഞങ്ങളെ ബന്ധപ്പെടുക.',
     sources: [
-      '[IS 1172:1993, *Basic requirements for water supply, drainage and sanitation*](https://law.resource.org/pub/in/bis/S03/is.1172.1993.pdf): clause 4.1',
+      is1172Source,
       'DORIS product pages: dimension tables',
       'DORIS Sales, 16 December 2026: weights, versions, colours, delivery and prices',
       'DORIS, 17 December 2026: 2-layer outside size, material and guarantee',
@@ -1218,7 +1244,7 @@ export const guides: Guide[] = [
           },
           {
             type: 'p',
-            text: 'The 5,000 L tank is made to order. Other sizes are kept in stock. For the size and weight of the 5,000 L tank, see the [5,000 litre guide](/guides/5000-litre-water-tank).',
+            text: 'The 5,000 L tank is made to order. Other sizes are kept in stock. For the size and weight of the 5,000 L tank, see the [5,000 litre guide](/guides/5000-litre-water-tank). Not sure which tank you need? See [which water tank should I buy?](/guides/which-water-tank-to-buy).',
           },
         ],
       },
@@ -1279,7 +1305,7 @@ export const guides: Guide[] = [
             text: 'Delivery is free in [Malappuram](/water-tanks/malappuram) and [Kozhikode](/water-tanks/kozhikode) districts, directly from the DORIS factory in Manjeri. In other districts, buy from a shop that sells DORIS; the district pages list them:',
           },
           // The same district pages the footer links to, generated so a new district page appears here too.
-          { type: 'ul', items: districts.map(({ name, slug }) => `[Water tanks in ${name}](/water-tanks/${slug})`) },
+          districtPageList,
         ],
       },
     ],
@@ -1307,6 +1333,150 @@ export const guides: Guide[] = [
     malayalamSummary:
       'DORIS വാട്ടർ ടാങ്കുകളുടെയും സെപ്റ്റിക് ടാങ്കുകളുടെയും GST ഉൾപ്പെടെയുള്ള വില ഈ പേജിൽ കാണാം. 1,000 ലിറ്റർ പ്രീമിയം ടാങ്കിന് 2 ലെയർ ബ്ലാക്കിന് ₹6,962 മുതൽ 3 ലെയർ വൈറ്റിന് ₹8,850 വരെയാണ് വില. മലപ്പുറം, കോഴിക്കോട് ജില്ലകളിൽ ഡെലിവറി സൗജന്യമാണ്. മറ്റ് ജില്ലകളിൽ DORIS വിൽക്കുന്ന കടകളിൽ നിന്ന് വാങ്ങാം. ഇവ ഫാക്ടറി വിലകളാണ്; കടകളിലെ വില വ്യത്യാസപ്പെടാം. വില ഉറപ്പാക്കാൻ 095628 45000 എന്ന നമ്പറിൽ വിളിക്കുക.',
     sources: ['DORIS price sheet, effective 1 December 2026; DORIS product pages for sizes and flush ratings.'],
+  },
+  {
+    // GEO-051 · 0.4. Ticket growth/GEO-051/GEO-051_comparison_guide_codex_ticket.md, approved by Management
+    // for a branch and Preview on 18 December 2026. Every rupee figure comes from lib/price-list.ts and the
+    // sizing table is calculated below. No delivery, stock or "what comes with a tank" wording of its own:
+    // the page links to the price list for those. Set reviewedDate to the Production release date.
+    slug: 'which-water-tank-to-buy',
+    reviewedDate: '2026-12-19',
+    metaTitle: 'Which Water Tank Should I Buy? Sizes, Layers and Prices, Kerala | DORIS',
+    metaDescription:
+      'How to choose a water tank for a Kerala home: what size for your family, how many layers, round or capsule, and DORIS prices for 1,000 L. Made in Manjeri.',
+    title: 'Which water tank should I buy?',
+    shortAnswer:
+      'choose the size first, then the wall, then the shape. At 135 L per person per day, a full 1,000 L tank lasts a family of four about 1.9 days and a family of five about 1.5 days; it depends on how much water you use. Among DORIS tanks, the Premium 3 Layer has a UV-stabilised outer layer, the Premium 2 Layer in black or blue costs less, the Capsule suits spaces with limited height, and the 4 Layer Foam has 50 mm of PUF insulation.',
+    sections: [
+      {
+        heading: 'What size water tank do I need?',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Multiply the number of people by the litres each uses in a day, then by the days of storage you want. Indian Standard IS 1172:1993 gives planning figures of 135 to 200 L per person per day for city homes with flush toilets, depending on the type of housing.',
+          },
+          { type: 'p', text: '**Tank size = people × litres per person per day × days of storage**' },
+          {
+            type: 'table',
+            caption: 'Daily water use and the DORIS tank size that covers it, at 135 L per person per day',
+            columns: ['People', 'Daily use at 135 L each', 'Daily use at 200 L each', 'Smallest size for one day', 'Smallest size for two days'],
+            rows: sizingPeople.map((people) => [
+              String(people),
+              litresLabel(people * 135),
+              litresLabel(people * 200),
+              litresLabel(smallestTankFor(people * 135)),
+              litresLabel(smallestTankFor(people * 135 * 2)),
+            ]),
+          },
+          {
+            type: 'p',
+            text: 'These are planning figures. If you use closer to 200 L each, or your supply is irregular, go one size up. For more on the 1,000 L size, see [Is a 1,000 litre water tank right for your home?](/guides/1000-litre-water-tank-size-guide). For flats and larger buildings, see the [5,000 litre guide](/guides/5000-litre-water-tank).',
+          },
+        ],
+      },
+      {
+        heading: 'How many layers does a water tank need?',
+        blocks: [
+          { type: 'p', text: 'The layers are the layers of the tank wall. DORIS makes tanks with two, three, four and five layers.' },
+          {
+            type: 'ul',
+            items: [
+              '[Premium 2 Layer](/products/black-2-layer-tank): two layers, in black or [blue](/products/blue-2-layer-tank), also made in brown. UV-stabilised for outdoor use.',
+              '[Premium 3 Layer](/products/overhead-water-tank): three layers, white, also made in yellow, with a UV-stabilised outer layer.',
+              '[Premium 4 Layer Foam](/products/four-layer-foam-tank): four layers with 50 mm of PUF insulation that reduces heat transfer through the wall.',
+              '[Cool Tank](/products/cool-tank): four layers, with a cooling layer designed to limit changes in water temperature in hot conditions.',
+              '[Easy Clean](/products/easy-clean-tank): five layers, with two light-blocking layers designed to limit sunlight entering the tank, a curved base and a bottom drain.',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Whatever the number of layers, keep the lid closed and inspect and clean the tank regularly. See [how to clean a water tank at home](/guides/how-to-clean-water-tank).',
+          },
+        ],
+      },
+      {
+        heading: 'Round tank or capsule tank?',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Measure the space before you choose. A round DORIS Premium 3 Layer 1,000 L tank is 1,080 mm across and 1,180 mm high. The [Premium Capsule](/products/capsule-tank) lies on its side: the 1,000 L capsule is 1,500 mm long, 920 mm wide and 1,035 mm high, so it suits spaces with limited height. Leave room above the tank to open the lid and connect the pipes.',
+          },
+        ],
+      },
+      {
+        heading: 'Which DORIS water tanks can I choose from?',
+        blocks: [
+          {
+            type: 'table',
+            caption: `DORIS water tanks: layers, colours, sizes and the price of the 1,000 L size, including GST, from ${priceListEffectiveDate}`,
+            columns: ['Tank', 'Layers', 'Colours', 'Sizes', '1,000 L price'],
+            rows: [
+              [
+                '[Premium 2 Layer](/products/black-2-layer-tank)',
+                '2',
+                'Black, blue, brown',
+                '500 L to 5,000 L, seven sizes',
+                `Black ${rupees(premium1000.twoLayerBlack)}, blue ${rupees(premium1000.twoLayerBlue)}, brown ${rupees(premium1000.twoLayerBrown)}`,
+              ],
+              ['[Premium 3 Layer](/products/overhead-water-tank)', '3', 'White, yellow', '500 L to 5,000 L, seven sizes', rupees(premium1000.threeLayerWhite)],
+              ['[Premium Capsule](/products/capsule-tank)', '3', 'White', '1,000 L and 1,500 L', rupees(otherTankPrice('Premium Capsule').litres1000)],
+              ['[Premium 4 Layer Foam](/products/four-layer-foam-tank)', '4', 'White', '1,000 L and 1,500 L', rupees(otherTankPrice('Premium 4 Layer Foam').litres1000)],
+              ['[Cool Tank](/products/cool-tank)', '4', 'White', '1,000 L and 1,500 L', rupees(otherTankPrice('Cool Tank').litres1000)],
+              [
+                '[Easy Clean](/products/easy-clean-tank)',
+                '5',
+                'White',
+                '1,000 L',
+                `${rupees(Math.min(...easyCleanPrices.map(({ price }) => price)))} to ${rupees(Math.max(...easyCleanPrices.map(({ price }) => price)))} with its stand, by stand height`,
+              ],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'These are DORIS factory prices, including GST. Prices at shops can differ. For every size, see the [DORIS water tank price list](/guides/water-tank-price-list).',
+          },
+        ],
+      },
+      {
+        heading: 'Where can I buy a DORIS water tank?',
+        blocks: [
+          {
+            type: 'p',
+            text: 'DORIS tanks are made in Manjeri, Malappuram. For delivery terms and what comes with each tank, see the [price list](/guides/water-tank-price-list). To find a shop, see the district pages:',
+          },
+          // The same generated list as the price list's Delivery section.
+          districtPageList,
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'What size water tank does a family of four need?',
+        answer:
+          'At 135 L per person per day, a family of four uses 540 L a day. A 750 L tank covers one day and a 1,500 L tank covers two. A full 1,000 L tank lasts about 1.9 days.',
+      },
+      {
+        question: 'Should I buy a 2 layer or a 3 layer water tank?',
+        answer: `Both DORIS tanks are UV-stabilised for outdoor use. The 3 Layer adds a third layer to the wall. The 2 Layer in black or blue costs less: a 1,000 L tank is ${rupees(premium1000.twoLayerBlack)} in black and ${rupees(premium1000.threeLayerWhite)} as a 3 Layer in white, including GST. These are DORIS factory prices; prices at shops can differ.`,
+      },
+      {
+        question: 'Which water tank fits a low loft or a space with limited height?',
+        answer: 'The DORIS Premium Capsule lies on its side. The 1,000 L capsule is 1,035 mm high, against 1,180 mm for the round 1,000 L tank.',
+      },
+      {
+        question: 'What colours do DORIS water tanks come in?',
+        answer:
+          'The Premium 2 Layer comes in black, blue and brown. The Premium 3 Layer comes in white and yellow. The Capsule, 4 Layer Foam, Cool Tank and Easy Clean are white.',
+      },
+    ],
+    // Approved by Management as written, 18 December 2026 (ticket section 5).
+    malayalamSummary:
+      'വീടിന് ഏത് വാട്ടർ ടാങ്ക് വേണമെന്ന് തീരുമാനിക്കാൻ ആദ്യം വലുപ്പം, പിന്നെ ലെയറുകൾ, പിന്നെ ആകൃതി നോക്കുക. ഒരാൾക്ക് ദിവസം 135 ലിറ്റർ എന്ന കണക്കിൽ നാലുപേരുള്ള കുടുംബത്തിന് 1,000 ലിറ്റർ ടാങ്ക് ഏകദേശം 1.9 ദിവസത്തേക്ക് മതിയാകും. DORIS 2, 3, 4, 5 ലെയർ ടാങ്കുകൾ നിർമ്മിക്കുന്നു. ഉയരം കുറഞ്ഞ സ്ഥലങ്ങൾക്ക് ക്യാപ്സ്യൂൾ ടാങ്ക് അനുയോജ്യമാണ്. എല്ലാ വലുപ്പങ്ങളുടെയും വില പ്രൈസ് ലിസ്റ്റിൽ കാണാം.',
+    sources: [
+      is1172Source,
+      'DORIS product pages for sizes, layers and dimensions',
+      'DORIS price sheet, effective 1 December 2026',
+    ],
   },
 ]
 
