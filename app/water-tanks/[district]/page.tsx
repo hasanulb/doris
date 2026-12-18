@@ -39,8 +39,6 @@ export async function generateMetadata({ params }: DistrictPageProps): Promise<M
 }
 
 const waterTanks = products.filter(({ category }) => category === 'water-tank')
-// GEO-051 · 0.3: the price list stays off the district pages until plan item 1.5 approves those links.
-const districtGuides = guides.filter(({ slug }) => slug !== 'water-tank-price-list')
 const septicTanks = products.filter(({ category }) => category === 'septic-tank')
 
 function Photo({ photo, sizes, className = '' }: { photo: DistrictPhoto; sizes: string; className?: string }) {
@@ -356,7 +354,7 @@ export default async function DistrictPage({ params }: DistrictPageProps) {
         <div className="geo031-shell">
           <h2 id="guides-heading" className="geo031-title">Guides</h2>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-            {districtGuides.map((guide) => (
+            {guides.map((guide) => (
               <li key={guide.slug}>
                 <Link href={`/guides/${guide.slug}`} prefetch={false} className="geo031-panel flex h-full items-center justify-between gap-4 font-semibold transition-colors hover:border-[#00584e] hover:text-[#00584e]">
                   <span>{guide.title}</span>
