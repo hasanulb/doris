@@ -136,6 +136,9 @@ test('Malappuram and Kozhikode say delivery is free across the district; no othe
   assert.equal(district('malappuram').deliveryNote, 'Delivery is free anywhere in Malappuram district.')
   assert.match(district('kozhikode').dealerLed.deliveryText, / Delivery is free anywhere in Kozhikode district\.$/)
   for (const d of districts.filter(({ slug }) => !['malappuram', 'kozhikode'].includes(slug))) {
-    assert.doesNotMatch(JSON.stringify(d), /deliver|free/i, d.slug)
+    // Text values only: field names such as deliveryTowns are not page text.
+    const values = (v) => (typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(values) : [])
+    for (const text of values(d)) assert.doesNotMatch(text, /deliver|free/i, `${d.slug}: ${text}`)
+    assert.deepEqual(d.deliveryTowns, [], d.slug)
   }
 })
