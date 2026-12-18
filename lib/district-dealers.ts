@@ -2,7 +2,7 @@
 // Permission to list: register column R, 15 Dec 2026 (all 34 Malappuram dealers agreed, as reported by Management).
 // Other register fields (IDs, addresses, GSTIN) are deliberately not included.
 
-import type { DistrictDealer } from '@/lib/districts'
+import type { DistrictDealer } from './districts'
 
 export const malappuramDealers: DistrictDealer[] = [
   { name: 'Three Star Electricals', town: 'Angadippuram', phoneE164: '+918113095031', phoneDisplay: '+91 81130 95031' },
@@ -86,4 +86,38 @@ export const kozhikodeDealers: DistrictDealer[] = [
   { name: 'Unity Traders', town: 'Thurayur' },
   { name: 'Surya Traders', town: 'Vadakara', phoneE164: '+914963258586', phoneDisplay: '+91 496 3258586' },
   { name: 'Grand Hardwares & Electricals', town: 'Vengeri', phoneE164: '+919846021028', phoneDisplay: '+91 98460 21028' },
+]
+
+// GEO-051: Kannur dealers. Name, town and phone only, from the GEO-040 register.
+// Permission to list: Management, 18 Dec 2026 ("kannur and kasargode dealer pages approval came for all dealers").
+// The two Payyanur landlines are stored in E.164 so the tel: link dials from any phone.
+export const kannurDealers: DistrictDealer[] = [
+  { name: 'Ajith Trading Company', town: 'Karivellur' },
+  { name: 'Dubaris Paint & Hardware', town: 'Koodali', phoneE164: '+919746062844', phoneDisplay: '+91 97460 62844' },
+  { name: 'Madambillath Traders', town: 'Payyanur' },
+  { name: 'New Royal Electricals', town: 'Payyanur', phoneE164: '+914985201852', phoneDisplay: '04985 201852' },
+  { name: 'Rainbow Electricals', town: 'Payyanur', phoneE164: '+914985204242', phoneDisplay: '04985 204242' },
+]
+
+// GEO-051: Kasaragod dealers. Name, town and phone only, from the GEO-040 register, same permission as Kannur.
+// "Kannur Hardwares" is a Seethangoli shop and belongs here only. Payaswini Traders, Mulleria (DLR-KSD-014)
+// is left out until Sales confirms it is a trade dealer (gate G5).
+export const kasaragodDealers: DistrictDealer[] = [
+  { name: 'National Hardwares-Bayar Padavu', town: 'Bayar', phoneE164: '+919846492086', phoneDisplay: '+91 98464 92086' },
+  { name: 'M K Traders', town: 'Chattanchal', phoneE164: '+919895964509', phoneDisplay: '+91 98959 64509' },
+  { name: 'Alpha Electricals and Plumbing', town: 'Cheemeni' },
+  { name: 'Amrutha Electricals', town: 'Kanhangad' },
+  { name: 'Mani Trading', town: 'Kanhangad', phoneE164: '+917012095272', phoneDisplay: '+91 70120 95272' },
+  { name: 'Shree Ramdev Electricals', town: 'Kanhangad', phoneE164: '+919446704380', phoneDisplay: '+91 94467 04380' },
+  { name: 'Canara Hardware', town: 'Kasaragod town' },
+  { name: 'Venkitarama Electicals', town: 'Kuttikol', phoneE164: '+917025997631', phoneDisplay: '+91 70259 97631' },
+  { name: 'National Hardwares-Majirpalla', town: 'Majirpalla', phoneE164: '+918078829688', phoneDisplay: '+91 80788 29688' },
+  { name: 'Al Arafa Trading', town: 'Manjeshwar' },
+  { name: 'New Modern Hardwares', town: 'Panathur', phoneE164: '+919447691989', phoneDisplay: '+91 94476 91989' },
+  { name: 'Gumpetraders', town: 'Permude', phoneE164: '+918136891290', phoneDisplay: '+91 81368 91290' },
+  { name: 'S.K.Traders', town: 'Ramdas Nagar' },
+  { name: 'Bhavish Hardwares', town: 'Seethangoli', phoneE164: '+919633953268', phoneDisplay: '+91 96339 53268' },
+  { name: 'Kannur Hardwares', town: 'Seethangoli', phoneE164: '+918606247177', phoneDisplay: '+91 86062 47177' },
+  { name: 'Thoufeque Traders', town: 'Udyawar', phoneE164: '+919446676191', phoneDisplay: '+91 94466 76191' },
+  { name: 'M.K.H.Trading Centre', town: 'Uppala', phoneE164: '+917012566838', phoneDisplay: '+91 70125 66838' },
 ]

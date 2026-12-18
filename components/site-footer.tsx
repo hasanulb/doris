@@ -12,6 +12,8 @@ const footerGuides = [
   { href: '/guides/septic-tank-installation-guide', label: 'How to install a septic tank' },
   { href: '/water-tanks/malappuram', label: 'Water tanks in Malappuram' },
   { href: '/water-tanks/kozhikode', label: 'Water tanks in Kozhikode' },
+  { href: '/water-tanks/kannur', label: 'Water tanks in Kannur' },
+  { href: '/water-tanks/kasaragod', label: 'Water tanks in Kasaragod' },
 ] as const
 
 export function SiteFooter({ reviewsUrl = dorisGoogleReviewsUrl, writeReviewUrl }: {

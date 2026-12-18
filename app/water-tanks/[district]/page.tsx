@@ -190,7 +190,7 @@ export default async function DistrictPage({ params }: DistrictPageProps) {
 
       {dealerLed ? (
         <>
-          {/* GEO-044 Kozhikode: dealers lead, then delivery. DORIS does not install in this district. */}
+          {/* GEO-044 Kozhikode, GEO-051 Kannur and Kasaragod: dealers lead, then delivery or supply. DORIS does not install in these districts. */}
           <section aria-labelledby="buy-heading" className="geo031-section geo031-section-alt">
             <div className="geo031-shell">
               <h2 id="buy-heading" className="geo031-title">Where to buy in {district.name}</h2>
@@ -199,28 +199,44 @@ export default async function DistrictPage({ params }: DistrictPageProps) {
             </div>
           </section>
 
-          <section aria-labelledby="delivery-heading" className="geo031-section">
-            <div className="geo031-shell max-w-3xl">
-              <h2 id="delivery-heading" className="geo031-title">Direct delivery in {district.name}</h2>
-              <div className="geo031-panel mt-8">
-                <p className="leading-relaxed text-[#515154]">{dealerLed.deliveryText}</p>
-                <TownList towns={district.deliveryTowns} />
-                <ContactButtons whatsappUrl={whatsappUrl} className="mt-6" />
+          {dealerLed.deliveryText ? (
+            <section aria-labelledby="delivery-heading" className="geo031-section">
+              <div className="geo031-shell max-w-3xl">
+                <h2 id="delivery-heading" className="geo031-title">Direct delivery in {district.name}</h2>
+                <div className="geo031-panel mt-8">
+                  <p className="leading-relaxed text-[#515154]">{dealerLed.deliveryText}</p>
+                  <TownList towns={district.deliveryTowns} />
+                  <ContactButtons whatsappUrl={whatsappUrl} className="mt-6" />
+                </div>
+                <p className="mt-6 leading-relaxed text-[#515154]">{dealerLed.installNote}</p>
               </div>
-              <p className="mt-6 leading-relaxed text-[#515154]">{dealerLed.installNote}</p>
-            </div>
-          </section>
+            </section>
+          ) : (
+            // GEO-051: supplied through shops only. No delivery heading or town list.
+            <section aria-labelledby="supply-heading" className="geo031-section">
+              <div className="geo031-shell max-w-3xl">
+                <h2 id="supply-heading" className="geo031-title">Buying DORIS in {district.name}</h2>
+                <div className="geo031-panel mt-8">
+                  <p className="leading-relaxed text-[#515154]">{dealerLed.supplyText}</p>
+                  <ContactButtons whatsappUrl={whatsappUrl} className="mt-6" />
+                </div>
+                <p className="mt-6 leading-relaxed text-[#515154]">{dealerLed.installNote}</p>
+              </div>
+            </section>
+          )}
 
-          <section aria-labelledby="photos-heading" className="geo031-section geo031-section-alt">
-            <div className="geo031-shell">
-              <h2 id="photos-heading" className="geo031-title">{dealerLed.photosHeading}</h2>
-              <div className="mt-8 grid items-start gap-6 md:grid-cols-3">
-                {dealerLed.dealerPhotos.map((photo) => (
-                  <Photo key={photo.src} photo={photo} sizes="(min-width: 768px) 33vw, 100vw" />
-                ))}
+          {dealerLed.dealerPhotos?.length ? (
+            <section aria-labelledby="photos-heading" className="geo031-section geo031-section-alt">
+              <div className="geo031-shell">
+                <h2 id="photos-heading" className="geo031-title">{dealerLed.photosHeading}</h2>
+                <div className="mt-8 grid items-start gap-6 md:grid-cols-3">
+                  {dealerLed.dealerPhotos.map((photo) => (
+                    <Photo key={photo.src} photo={photo} sizes="(min-width: 768px) 33vw, 100vw" />
+                  ))}
+                </div>
               </div>
-            </div>
-          </section>
+            </section>
+          ) : null}
         </>
       ) : (
         <>
