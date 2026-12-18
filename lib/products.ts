@@ -367,6 +367,8 @@ export const products: Product[] = [
         answer:
           'Heavier particles such as sand settle to the bottom. The curved base guides them toward the drain at its lowest point, and water flowing out through the drain carries loose sediment with it.',
       },
+      // GEO-051 · 0.6: flushing interval reported by Management, 18 December 2026. FAQ answers are plain text, so no link.
+      { question: 'How often should I flush the Easy Clean tank?', answer: 'Twice a month, through the bottom drain.' },
     ],
     feature: {
       title: 'How Easy Clean works',

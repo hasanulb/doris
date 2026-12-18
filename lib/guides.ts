@@ -164,13 +164,10 @@ export const guides: Guide[] = [
       {
         heading: 'Is there a self-cleaning water tank?',
         blocks: [
+          // GEO-051 · 0.6: shortened to a pointer; the Easy Clean details and warranty sentence moved to the new guide.
           {
             type: 'p',
-            text: 'No tank cleans itself. “Self-cleaning” usually means a tank with a drain at its lowest point, so settled sediment can be flushed out.',
-          },
-          {
-            type: 'p',
-            text: 'The DORIS Easy Clean 5-Layer tank, also sold as the DORIS Self Clean tank, works this way. Its curved base guides settled sand and sediment towards a bottom drain, and opening the drain during routine checks removes loose sediment before it builds up. This reduces cleaning effort, but it does not replace inspection and periodic cleaning. The tank body has a 10-year limited warranty against manufacturing defects, subject to the warranty card terms, and the warranty depends on following the recommended maintenance.',
+            text: 'No tank cleans itself. “Self-cleaning” usually means a tank with a drain at its lowest point, so settled sediment can be flushed out. See [self-cleaning water tanks: what they are and how they work](/guides/self-cleaning-water-tank).',
           },
         ],
       },
@@ -1615,6 +1612,137 @@ export const guides: Guide[] = [
       'DORIS D Series installation guide',
       'DORIS price sheet, effective 1 December 2026',
     ],
+  },
+  {
+    // GEO-051 · 0.6. Ticket growth/GEO-051/GEO-051_self_cleaning_guide_codex_ticket.md, approved by Management for
+    // a branch and Preview on 18 December 2026 ("Approve both"). The search terms in the title and headings are
+    // Management's ruling; the page must still say that no tank cleans itself. "Auto Clean" and "Self Cleaning"
+    // are not DORIS product names. Prices come from easyCleanPrices in lib/price-list.ts.
+    // Set reviewedDate to the Production release date.
+    slug: 'self-cleaning-water-tank',
+    reviewedDate: '2026-12-19',
+    metaTitle: 'Self-Cleaning, Easy-Clean and Auto-Clean Water Tanks: How They Work | DORIS',
+    metaDescription:
+      'What a self-cleaning, easy-clean or auto-clean water tank is, how the bottom drain works, how often to flush it, and what it does not do. With the DORIS Easy Clean 1,000 L tank.',
+    title: 'Self-cleaning water tanks: what they are and how they work',
+    shortAnswer:
+      'no water tank cleans itself. Tanks sold as self-cleaning, self clean, easy-clean or auto-clean usually have a drain at the lowest point, so settled sediment can be flushed out. The DORIS tank of this type is the Easy Clean, also sold as the DORIS Self Clean tank. Its curved base and bottom drain reduce cleaning effort but do not replace periodic inspection and maintenance.',
+    sections: [
+      {
+        heading: 'Is there a self-cleaning water tank?',
+        blocks: [
+          {
+            type: 'p',
+            text: 'No tank cleans itself. “Self-cleaning” usually means a tank with a drain at its lowest point, so settled sediment can be flushed out.',
+          },
+          {
+            type: 'p',
+            text: 'You may see such a tank called self-cleaning, self clean, easy-clean or auto-clean. These names are often used for tanks with a bottom drain. Check what a particular tank actually has before you buy.',
+          },
+        ],
+      },
+      {
+        heading: 'How does an easy-clean or auto-clean tank work?',
+        blocks: [
+          {
+            type: 'ol',
+            items: [
+              { text: 'Sediment settles. Heavier particles such as sand settle toward the bottom under gravity.' },
+              { text: 'The curved base guides sediment. The base helps guide settled particles toward the drain at its lowest point.' },
+              { text: 'The bottom drain supports flushing. Water flowing out through the dedicated drain carries loose sediment with it.' },
+            ],
+          },
+          // The schematic from the Easy Clean product page, with its alt text and caption.
+          {
+            type: 'img',
+            images: [
+              {
+                src: '/products/easy-clean-flushing.svg',
+                alt: 'Tank cross-section with arrows showing sediment settling through the water and moving along the curved base toward the bottom drain.',
+                caption: 'Illustration of gravity-assisted flushing. Schematic only.',
+                width: 480,
+                height: 348,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'How often should I flush a self-clean tank?',
+        blocks: [
+          {
+            type: 'p',
+            text: 'For the DORIS Easy Clean, flush through the bottom drain twice a month. Open the bottom drain so loose sediment flows out before it builds up.',
+          },
+        ],
+      },
+      {
+        heading: 'Does a self-cleaning tank still need cleaning?',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Yes. Water flowing out through the drain carries loose sediment with it. On the DORIS Easy Clean this reduces cleaning effort but does not replace periodic inspection and maintenance.',
+          },
+          {
+            type: 'ul',
+            items: [
+              'Look inside the tank regularly.',
+              'Keep the lid closed. A tank’s light-blocking layers work only when the lid is closed, and the lid keeps out dust, insects and birds.',
+              'DORIS recommends a full clean at least twice a year, before the monsoon and after it. See [how to clean a water tank at home](/guides/how-to-clean-water-tank).',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'The DORIS Easy Clean (Self Clean) tank',
+        blocks: [
+          {
+            type: 'p',
+            text: 'The [DORIS Easy Clean 5-Layer Water Tank](/products/easy-clean-tank), also sold as the DORIS Self Clean tank, is a white 1,000 L tank with five layers, a curved base and a dedicated bottom drain. Two light-blocking layers are designed to limit sunlight entering the tank. It is supplied with a support stand in 2.5 ft, 4 ft or 6 ft heights.',
+          },
+          {
+            type: 'table',
+            caption: `DORIS Easy Clean 1,000 L prices, including GST and stand, from ${priceListEffectiveDate}`,
+            columns: ['Stand height', 'Price'],
+            rows: easyCleanPrices.map(({ standHeight, price }) => [standHeight, rupees(price)]),
+          },
+          { type: 'p', text: 'These are DORIS factory prices. Prices at shops can differ.' },
+          {
+            type: 'p',
+            text: 'The tank body has a 10-year limited warranty against manufacturing defects, subject to the warranty card terms, and the warranty depends on following the recommended maintenance.',
+          },
+          { type: 'p', text: 'To find a shop, see the district pages:' },
+          // The same generated list as the price list's Delivery section.
+          districtPageList,
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Is there a self-cleaning water tank in Kerala?',
+        answer:
+          'No tank cleans itself. Tanks sold as self-cleaning, easy-clean or auto-clean usually have a drain at the lowest point so settled sediment can be flushed out. The DORIS tank of this type is the Easy Clean, also sold as the DORIS Self Clean tank. It is made by DORIS in Manjeri, Kerala.',
+      },
+      {
+        question: 'What is the difference between self-clean, easy-clean and auto-clean tanks?',
+        answer:
+          'The names are often used for tanks with a bottom drain for flushing out sediment. Check what a particular tank actually has. No tank cleans itself, so every tank still needs inspection and cleaning.',
+      },
+      { question: 'How often should I flush the DORIS Easy Clean tank?', answer: 'Twice a month, through the bottom drain.' },
+      {
+        question: 'Does the DORIS Easy Clean tank come with a stand?',
+        answer: 'Yes. The DORIS Easy Clean is supplied with a dedicated support stand, in 2.5 ft, 4 ft or 6 ft heights.',
+      },
+      {
+        question: 'What is the price of the DORIS Easy Clean tank?',
+        answer: `From ${rupees(easyCleanPrices[0].price)} with the ${easyCleanPrices[0].standHeight} stand to ${rupees(easyCleanPrices[easyCleanPrices.length - 1].price)} with the ${easyCleanPrices[easyCleanPrices.length - 1].standHeight} stand, for the 1,000 L tank, including GST. These are DORIS factory prices; prices at shops can differ.`,
+      },
+    ],
+    // Approved by Management, 18 December 2026 (ticket section 5, gate SC2). Its two prices are typed;
+    // tests/self-cleaning-guide.test.mjs checks them against lib/price-list.ts.
+    malayalamSummary:
+      'ഒരു വാട്ടർ ടാങ്കും സ്വയം വൃത്തിയാകില്ല. സെൽഫ് ക്ലീനിംഗ്, ഈസി ക്ലീൻ, ഓട്ടോ ക്ലീൻ എന്നീ പേരുകളിൽ വിൽക്കുന്ന ടാങ്കുകൾക്ക് അടിഭാഗത്ത് ഒരു ഡ്രെയിൻ ഉണ്ട്; അടിയിൽ അടിഞ്ഞ ചെളി അതിലൂടെ ഒഴുക്കിക്കളയാം. ഇത് വൃത്തിയാക്കാനുള്ള അധ്വാനം കുറയ്ക്കും, എന്നാൽ പതിവ് പരിശോധനയ്ക്കും പരിപാലനത്തിനും പകരമാവില്ല. DORIS Easy Clean (Self Clean) 1,000 ലിറ്റർ ടാങ്ക് മാസത്തിൽ രണ്ടുതവണ ഡ്രെയിൻ വഴി ഫ്ലഷ് ചെയ്യുക. സ്റ്റാൻഡ് ഉൾപ്പെടെ GST സഹിതം വില ₹18,700 മുതൽ ₹23,000 വരെ; ഇവ ഫാക്ടറി വിലകളാണ്, കടകളിലെ വില വ്യത്യാസപ്പെടാം.',
+    sources: ['DORIS Easy Clean product page and warranty terms', 'DORIS price sheet, effective 1 December 2026'],
   },
 ]
 
