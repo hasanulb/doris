@@ -452,6 +452,11 @@ export const guides: Guide[] = [
             type: 'p',
             text: 'To fit a D Series tank, follow the [septic tank installation guide](/guides/septic-tank-installation-guide).',
           },
+          // GEO-051 · 0.5.
+          {
+            type: 'p',
+            text: 'Deciding between plastic and concrete? See [plastic or concrete septic tank?](/guides/plastic-vs-concrete-septic-tank).',
+          },
         ],
       },
       {
@@ -1475,6 +1480,139 @@ export const guides: Guide[] = [
     sources: [
       is1172Source,
       'DORIS product pages for sizes, layers and dimensions',
+      'DORIS price sheet, effective 1 December 2026',
+    ],
+  },
+  {
+    // GEO-051 · 0.5. Ticket growth/GEO-051/GEO-051_septic_guide_codex_ticket.md, approved by Management for a
+    // branch and Preview on 18 December 2026 ("Approve both"). Prices come from septicPrices in lib/price-list.ts.
+    // No warranty line (Management: "build the septic guide without the warranty line"), and nothing about how
+    // long either type lasts or about concrete tanks leaking. Set reviewedDate to the Production release date.
+    slug: 'plastic-vs-concrete-septic-tank',
+    reviewedDate: '2026-12-19',
+    metaTitle: 'Plastic or Concrete Septic Tank? A Guide for Kerala Homes | DORIS',
+    metaDescription:
+      'How a moulded plastic septic tank differs from one built on site in concrete: sizing, price, wet ground, coastal areas and where each fits. With DORIS septic tank prices.',
+    title: 'Plastic or concrete septic tank?',
+    shortAnswer:
+      'both work when they are sized and installed correctly. DORIS plastic septic tanks are moulded in a factory, come in set sizes and have a published price. A concrete tank is usually built on site, so its size and cost depend on the site. Choose a plastic tank if one of the set sizes covers your daily flushes and no vehicle will pass over it. In ground where water can rise, follow the wet-ground rules in the DORIS D Series installation guide, because an empty tank in wet ground can float; ask DORIS before you install a UG Series tank there.',
+    sections: [
+      {
+        heading: 'What is the difference between a plastic and a concrete septic tank?',
+        blocks: [
+          {
+            type: 'p',
+            text: 'A DORIS plastic septic tank is moulded from polyethylene in the factory in Manjeri. You dig the pit, set the tank in and connect the pipes.',
+          },
+          { type: 'p', text: 'A concrete septic tank is usually built on site. Its size and its cost depend on the site and the builder.' },
+          {
+            type: 'p',
+            text: 'Both do the same job: they hold the waste while it breaks down naturally, and both need emptying from time to time. See [how to choose a septic tank size](/guides/septic-tank-size-guide) for when to empty a tank and what should not go into it.',
+          },
+        ],
+      },
+      {
+        heading: 'What does a plastic septic tank cost?',
+        blocks: [
+          {
+            type: 'table',
+            caption: `DORIS septic tank prices, including GST, from ${priceListEffectiveDate}`,
+            columns: ['Model', 'Daily flushes', 'Price'],
+            rows: septicPrices.map(({ model, dailyFlushes, price }) => [
+              `[${model}](/products/${model.startsWith('UG Series') ? 'septic-tank-ug-series' : 'septic-tank'})`,
+              dailyFlushes,
+              rupees(price),
+            ]),
+          },
+          { type: 'p', text: 'These are DORIS factory prices. Prices at shops can differ. They do not include installation or excavation.' },
+          {
+            type: 'p',
+            text: 'A concrete tank built on site is usually priced by the builder. To compare, ask for a written quote for a tank sized for the same number of users, and ask what the quote includes.',
+          },
+        ],
+      },
+      {
+        heading: 'Which size do I need?',
+        blocks: [
+          {
+            type: 'p',
+            text: 'DORIS rates its septic tanks by the number of toilet flushes in a day. Count the flushes your building uses in a day and pick the model whose range covers it. If you are between sizes, ask DORIS before you order. The [septic tank size guide](/guides/septic-tank-size-guide) shows how to work it out.',
+          },
+        ],
+      },
+      {
+        heading: 'Can a plastic septic tank be used in wet ground?',
+        blocks: [
+          { type: 'p', text: 'A DORIS D Series tank can, with care. The DORIS guide to installing a D Series tank gives these rules for wet ground:' },
+          {
+            type: 'ul',
+            items: [
+              'Install in the dry season, when the water table is lowest.',
+              'Fill water and backfill in turns: an empty tank in wet ground can float.',
+              'Where ground water can rise above the base, anchor the tank, for example with straps to a concrete slab. Ask DORIS before you dig.',
+              'Do not pump the tank out completely while the ground is waterlogged. Plan desludging for the dry season.',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'See the full [septic tank installation guide](/guides/septic-tank-installation-guide). For a UG Series tank in wet ground, ask DORIS before you dig.',
+          },
+        ],
+      },
+      {
+        heading: 'Which septic tank suits coastal areas?',
+        blocks: [
+          {
+            type: 'p',
+            text: 'The [DORIS UG Series](/products/septic-tank-ug-series) is a single-moulded, three-chamber polyethylene tank made from salt-resistant, non-degradable plastic suitable for saline areas.',
+          },
+        ],
+      },
+      {
+        heading: 'Where should a plastic septic tank not be used?',
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'Under a driveway or car porch. Do not drive or park over the tank.',
+              `Where the building uses more flushes in a day than the largest tank is rated for. The largest DORIS septic tank, the UGS 4, is rated for 70 to 80 flushes a day.`,
+              'Closer to a well or a boundary than the building rules allow. See [where the tank can go](/guides/septic-tank-size-guide).',
+            ],
+          },
+          { type: 'p', text: 'Before you choose either type, ask your municipality or panchayat what it requires for your building.' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Is a plastic septic tank better than a concrete one?',
+        answer:
+          'Both work when they are sized and installed correctly. DORIS plastic septic tanks are factory-moulded, come in set sizes and have a published price. A concrete tank is usually built on site, so its size and cost depend on the site.',
+      },
+      {
+        question: 'What is the price of a DORIS septic tank?',
+        answer: `From ${rupees(septicPrices[0].price)} for the ${septicPrices[0].model} (${septicPrices[0].dailyFlushes} flushes a day) to ${rupees(septicPrices[septicPrices.length - 1].price)} for the ${septicPrices[septicPrices.length - 1].model} (${septicPrices[septicPrices.length - 1].dailyFlushes} flushes a day), including GST. These are DORIS factory prices; prices at shops can differ. Installation and excavation are not included.`,
+      },
+      {
+        question: 'Can a plastic septic tank float?',
+        answer:
+          'An empty tank in wet ground can float. Fill water and backfill in turns, and where ground water can rise above the base, anchor the tank. Do not pump it out completely while the ground is waterlogged.',
+      },
+      {
+        question: 'Can I park a car over a plastic septic tank?',
+        answer: 'No. Do not drive or park over the tank, and do not install it under a driveway or car porch.',
+      },
+      {
+        question: 'Which DORIS septic tank is for coastal areas?',
+        answer: 'The UG Series is made from salt-resistant, non-degradable plastic suitable for saline areas.',
+      },
+    ],
+    // Approved by Management, 18 December 2026 (ticket section 5, gate S2).
+    malayalamSummary:
+      'ശരിയായ വലുപ്പത്തിൽ, ശരിയായ രീതിയിൽ സ്ഥാപിച്ചാൽ പ്ലാസ്റ്റിക് സെപ്റ്റിക് ടാങ്കും കോൺക്രീറ്റ് സെപ്റ്റിക് ടാങ്കും രണ്ടും പ്രവർത്തിക്കും. DORIS പ്ലാസ്റ്റിക് ടാങ്കുകൾ ഫാക്ടറിയിൽ നിർമ്മിച്ച് നിശ്ചിത വലുപ്പങ്ങളിൽ ലഭിക്കും. കോൺക്രീറ്റ് ടാങ്ക് സാധാരണയായി സ്ഥലത്തുതന്നെ നിർമ്മിക്കുന്നതിനാൽ വലുപ്പവും ചെലവും സ്ഥലത്തെ ആശ്രയിച്ചിരിക്കും. DORIS സെപ്റ്റിക് ടാങ്കുകളുടെ വില GST ഉൾപ്പെടെ ₹15,800 മുതൽ ₹36,500 വരെയാണ്; ഇൻസ്റ്റലേഷനും കുഴിയെടുക്കലും ഇതിൽ ഉൾപ്പെടുന്നില്ല. ഇവ ഫാക്ടറി വിലകളാണ്; കടകളിലെ വില വ്യത്യാസപ്പെടാം. ടാങ്കിന് മുകളിലൂടെ വാഹനം ഓടിക്കുകയോ പാർക്ക് ചെയ്യുകയോ അരുത്.',
+    sources: [
+      'DORIS septic tank product pages for sizes and flush ratings',
+      'DORIS D Series installation guide',
       'DORIS price sheet, effective 1 December 2026',
     ],
   },
