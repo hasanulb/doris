@@ -83,6 +83,11 @@ function Block({ block }: { block: GuideBlock }) {
     return <p className="leading-relaxed text-[#3a3a3c]">{renderInline(block.text)}</p>
   }
 
+  // GEO-057: a sub-heading inside a section, one step smaller than the section heading.
+  if (block.type === 'h3') {
+    return <h3 className="pt-2 text-xl font-semibold tracking-tight">{renderInline(block.text)}</h3>
+  }
+
   if (block.type === 'ul') {
     return (
       <ul className="space-y-2 text-[#3a3a3c]">

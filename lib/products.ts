@@ -28,6 +28,8 @@ export type ProductCategory = 'water-tank' | 'septic-tank'
 export type Product = {
   slug: string
   name: string
+  /** GEO-057: the page <h1>, when it should differ from name. Everything else keeps name. */
+  heading?: string
   category: ProductCategory
   /** Plain product type, used in eyebrows, comparison tables and structured data. */
   typeLabel: string
@@ -89,6 +91,7 @@ export const products: Product[] = [
   {
     slug: 'overhead-water-tank',
     name: 'Doris Premium 3 Layer - White',
+    heading: 'DORIS Premium 3 Layer Overhead Water Tank, White',
     category: 'water-tank',
     typeLabel: 'Overhead water tank',
     layers: 3,
@@ -157,6 +160,7 @@ export const products: Product[] = [
   {
     slug: 'black-2-layer-tank',
     name: 'Doris Premium 2 Layer - Black',
+    heading: 'DORIS Premium 2 Layer Water Tank, Black',
     category: 'water-tank',
     typeLabel: 'Overhead water tank',
     layers: 2,
@@ -211,6 +215,7 @@ export const products: Product[] = [
   {
     slug: 'blue-2-layer-tank',
     name: 'Doris Premium 2 Layer - Blue',
+    heading: 'DORIS Premium 2 Layer Water Tank, Blue',
     category: 'water-tank',
     typeLabel: 'Overhead water tank',
     layers: 2,
@@ -265,6 +270,7 @@ export const products: Product[] = [
   {
     slug: 'cool-tank',
     name: 'Cool Tank',
+    heading: 'DORIS Cool Tank: 4 Layer Water Tank',
     category: 'water-tank',
     typeLabel: 'Overhead water tank',
     layers: 4,
@@ -472,6 +478,7 @@ export const products: Product[] = [
   {
     slug: 'four-layer-foam-tank',
     name: 'Doris Premium 4 Layer Foam tank - White',
+    heading: 'DORIS Premium 4 Layer Foam Water Tank, White',
     category: 'water-tank',
     typeLabel: 'Insulated water tank',
     layers: 4,
@@ -542,6 +549,15 @@ export const products: Product[] = [
       title: 'Size it by flushes',
       text: 'Count the toilet flushes your building uses in a day and pick the model whose range covers it. If you are between sizes, ask DORIS before you order.',
     },
+    // GEO-057 · C9 (Management, 20 Dec 2026, register A18).
+    faqs: [
+      {
+        question: 'Is the DORIS D Series a readymade septic tank?',
+        answer:
+          'Yes. The D Series is a readymade plastic septic tank. DORIS moulds it from polyethylene at its factory in Manjeri, so the tank is not built on site. It is installed in a prepared pit.',
+      },
+      { question: 'Is the D Series a PVC septic tank?', answer: 'No. It is moulded from polyethylene (LLDPE), not PVC.' },
+    ],
     brochureSource,
     heroImage: '/products/Septic_D_Series.jpg',
     heroImageAlt: 'DORIS D Series heavy-duty septic tank',
@@ -595,6 +611,15 @@ export const products: Product[] = [
       title: 'Installation in two connections',
       text: 'Connect the drain line to the inlet and the outlet to the soak pit, then cover both manholes with the lids provided.',
     },
+    // GEO-057 · C9 (Management, 20 Dec 2026, register A18).
+    faqs: [
+      {
+        question: 'Is the DORIS UG Series a readymade septic tank?',
+        answer:
+          'Yes. The UG Series is a readymade plastic septic tank. DORIS moulds it from polyethylene in a single moulding at its factory in Manjeri, so the tank is not built on site.',
+      },
+      { question: 'Is the UG Series a PVC septic tank?', answer: 'No. It is moulded from polyethylene (LLDPE), not PVC.' },
+    ],
     brochureSource,
     heroImage: '/products/Septc tank UGS.png',
     heroImageAlt: 'DORIS UG Series three-chamber underground septic tank',
@@ -633,6 +658,7 @@ export const products: Product[] = [
   {
     slug: 'capsule-tank',
     name: 'Doris Premium Capsule 3 Layer - White',
+    heading: 'DORIS Premium Capsule 3 Layer Water Tank, White',
     category: 'water-tank',
     typeLabel: 'Capsule water tank',
     layers: 3,
@@ -642,9 +668,10 @@ export const products: Product[] = [
     description:
       'The DORIS Premium Capsule is a white, three-layer horizontal water tank made by DORIS in Manjeri, Kerala. It is available in 1,000 L (1,500 mm long, 920 mm wide, 1,035 mm high) and 1,500 L (1,720 mm long, 1,000 mm wide, 1,160 mm high). The capsule shape suits spaces with limited height, and the tank is moulded from 100% virgin material.',
     pageMetadata: {
-      title: 'DORIS Premium Capsule 3 Layer Water Tank | 1,000 L and 1,500 L',
+      // GEO-057 · C8: loft wording (Management, 20 Dec 2026, register A18).
+      title: 'DORIS Capsule Loft Water Tank, 3 Layer | 1,000 L and 1,500 L',
       description:
-        'Compact white three-layer capsule water tank from DORIS, Kerala, in 1,000 L and 1,500 L. Compare length, width and height for spaces with limited headroom.',
+        'Low-height, horizontal three-layer capsule water tank from DORIS, Kerala, in 1,000 L and 1,500 L. Check its length, width and height for a loft or low space.',
     },
     highlights: ['3 layers', '1,000 L and 1,500 L', 'Low height'],
     bestFor: [
@@ -653,9 +680,16 @@ export const products: Product[] = [
     ],
     hoppyTip: {
       pose: 'hoppy-measuring',
-      title: 'Short on headroom?',
+      title: 'A low loft tank',
       text: 'The 1,000 L capsule stands 1,035 mm high, compared with 1,180 mm for the 1,000 L round 3 Layer tank.',
     },
+    faqs: [
+      {
+        question: 'Is the DORIS Capsule a loft tank?',
+        answer:
+          'Yes. The Capsule is a low, horizontal water tank that suits lofts and other spaces with limited headroom. It is 1,035 mm high at 1,000 L and 1,160 mm high at 1,500 L. A full 1,000 L tank holds about a tonne of water, so have the slab or stand checked before you install it.',
+      },
+    ],
     brochureSource,
     heroImage: '/products/capsule_white.jpg',
     heroImageAlt: 'White DORIS Premium Capsule 3 Layer water tank',

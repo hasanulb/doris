@@ -14,11 +14,13 @@ const { districts } = await load('districts')
 
 const priceList = guides.find(({ slug }) => slug === 'water-tank-price-list')
 const fiveThousand = guides.find(({ slug }) => slug === '5000-litre-water-tank')
+const thousandGuide = guides.find(({ slug }) => slug === '1000-litre-water-tank-size-guide')
+const septicGuide = guides.find(({ slug }) => slug === 'septic-tank-size-guide')
 
 /** Every text a guide shows, including table captions, headers and cells. */
 function guideText(guide) {
   const blocks = guide.sections.flatMap(({ heading, blocks }) => [heading, ...blocks.flatMap((block) => {
-    if (block.type === 'p') return [block.text]
+    if (block.type === 'p' || block.type === 'h3') return [block.text]
     if (block.type === 'ul') return block.items
     if (block.type === 'ol') return block.items.flatMap(({ text, items = [] }) => [text, ...items])
     if (block.type === 'table') return [block.caption, ...block.columns, ...block.rows.flat()]
@@ -140,5 +142,79 @@ test('Malappuram and Kozhikode say delivery is free across the district; no othe
     const values = (v) => (typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(values) : [])
     for (const text of values(d)) assert.doesNotMatch(text, /deliver|free/i, `${d.slug}: ${text}`)
     assert.deepEqual(d.deliveryTowns, [], d.slug)
+  }
+})
+
+// GEO-057 · Phase 1.
+const figures = (guide) => guideText(guide).flatMap((text) => text.match(/₹\d{1,3}(?:,\d{3})*/g) ?? [])
+const sizeSection = () => priceList.sections.find(({ heading }) => heading === 'Water tank price by size')
+
+test('GEO-057: the price list has seven size sub-headings, each with the lowest and highest Premium price', () => {
+  const blocks = sizeSection().blocks
+  const headings = blocks.filter(({ type }) => type === 'h3').map(({ text }) => text)
+  assert.deepEqual(headings, ['500', '750', '1,000', '1,500', '2,000', '3,000', '5,000'].map((size) => `${size} litre water tank price`))
+  for (const [index, row] of approved.premium.entries()) {
+    const at = blocks.findIndex(({ type, text }) => type === 'h3' && text === headings[index])
+    const prices4 = row.slice(1)
+    assert.equal(
+      blocks[at + 1].text,
+      `A DORIS Premium ${row[0].replace(' L', '')} L overhead water tank costs from ${rupee(Math.min(...prices4))} to ${rupee(Math.max(...prices4))}, including GST.`,
+    )
+    assert.equal(blocks[at + 2].type, 'ul')
+  }
+  const names = priceList.sections.map(({ heading }) => heading)
+  assert.ok(names.indexOf('Easy Clean 5 Layer') < names.indexOf('Water tank price by size'))
+  assert.equal(names.indexOf('Water tank price by size') + 1, names.indexOf('Septic tank price'))
+})
+
+test('GEO-057: price list title and the 500 L, 2,000 L and septic FAQs', () => {
+  assert.equal(priceList.metaTitle, 'DORIS Water Tank and Septic Tank Price List, Kerala | DORIS')
+  assert.equal(priceList.title, 'DORIS water tank and septic tank price list')
+  assert.equal(priceList.faqs.length, 8)
+  assert.deepEqual(priceList.faqs.slice(5).map(({ question }) => question), [
+    'What is the price of a 500 litre water tank?',
+    'What is the price of a 2,000 litre water tank?',
+    'What is the price of a DORIS septic tank?',
+  ])
+  assert.deepEqual(priceList.faqs[5].answer.match(/₹[\d,]+/g), ['₹4,425', '₹3,481', '₹3,658', '₹4,591'])
+  assert.deepEqual(priceList.faqs[6].answer.match(/₹[\d,]+/g), ['₹17,700', '₹13,924', '₹14,632', '₹15,250'])
+  const septic = priceList.sections.find(({ heading }) => heading === 'Septic tank price').blocks[0].text
+  assert.equal(septic, 'A DORIS septic tank costs from ₹15,800 for the D Series D3 to ₹36,500 for the UG Series UGS 4, including GST.')
+})
+
+test('GEO-057: the 1,000 L guide shows only 1,000 L prices, as factory prices, with no free or delivery wording', () => {
+  const known = new Set([
+    ...Object.values(prices.premiumPrices.find(({ litres }) => litres === 1000)).slice(1),
+    ...prices.otherTankPrices.map(({ litres1000 }) => litres1000),
+    ...prices.easyCleanPrices.map(({ price }) => price),
+  ].map(rupee))
+  const found = figures(thousandGuide)
+  assert.ok(found.length >= 14)
+  for (const figure of found) assert.ok(known.has(figure), figure)
+  const text = guideText(thousandGuide).map(plain).join('\n')
+  assert.match(text, /DORIS factory prices/)
+  assert.doesNotMatch(text, /\bfree\b|deliver|comes with its lid/i)
+  assert.equal(thousandGuide.metaTitle, '1,000 Litre Water Tank: Price, Size and Weight | DORIS')
+  assert.equal(thousandGuide.faqs[0].question, 'What is the price of a 1,000 litre water tank?')
+  const table = tables(thousandGuide).at(-1)
+  assert.deepEqual(table.rows.map((row) => row[1]), ['₹6,962', '₹7,316', '₹8,307', '₹8,850', '₹10,000', '₹10,000', '₹11,564', '₹18,700'])
+})
+
+test('GEO-057: the septic size guide shows septic prices as factory prices, excluding installation', () => {
+  const known = new Set(prices.septicPrices.map(({ price }) => rupee(price)))
+  const found = figures(septicGuide)
+  assert.ok(found.length >= 7)
+  for (const figure of found) assert.ok(known.has(figure), figure)
+  const text = guideText(septicGuide).map(plain).join('\n')
+  assert.match(text, /DORIS factory prices/)
+  assert.match(text, /do not include installation or excavation/)
+  // "300 mm of free space above the liquid" is IS 2470 sizing text, not a price claim.
+  assert.doesNotMatch(text, /\bfree\b(?! space)|deliver/i)
+  assert.deepEqual(tables(septicGuide).at(-1).rows.map((row) => row[2]), asCells(approved.septic).map((row) => row[2]))
+})
+
+test('GEO-057: no guide still tells the reader to call for the price instead of showing it', () => {
+  for (const guide of guides) {
+    for (const text of guideText(guide)) assert.doesNotMatch(text, /for current prices and availability/, guide.slug)
   }
 })

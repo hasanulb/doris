@@ -44,8 +44,9 @@ export default function RootLayout({
   const gtmId = process.env.DORIS_GTM_ID === dorisGtmId ? dorisGtmId : undefined
   const vercelAnalytics = process.env.NODE_ENV === 'production'
   const analyticsPages = {
-    '/': 'DORIS | Water Storage Tanks',
-    '/products': 'Products | DORIS',
+    // GEO-057 · C6: the page titles of app/page.tsx and app/products/page.tsx.
+    '/': 'DORIS Water Tanks and Septic Tanks | Manjeri, Kerala',
+    '/products': 'Water Tanks, 500 L to 5,000 L, and Septic Tanks | DORIS',
     ...Object.fromEntries(products.map(({ slug, name }) => [`/products/${slug}`, name])),
     ...Object.fromEntries(mlProducts.map(({ slug, pageTitle }) => [`/ml/products/${slug}`, pageTitle])),
     ...Object.fromEntries(guides.map(({ slug, metaTitle }) => [`/guides/${slug}`, metaTitle])),
