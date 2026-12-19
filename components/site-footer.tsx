@@ -2,20 +2,7 @@ import { Mail, Phone } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { dorisGoogleReviewsUrl } from '@/lib/google-reviews'
-
-const footerGuides = [
-  { href: '/guides/how-to-clean-water-tank', label: 'How to clean a water tank' },
-  { href: '/guides/1000-litre-water-tank-size-guide', label: '1,000 L tank size guide' },
-  { href: '/guides/septic-tank-size-guide', label: 'Septic tank size guide' },
-  { href: '/guides/what-is-lldpe-water-tank', label: 'What is LLDPE?' },
-  { href: '/guides/5000-litre-water-tank', label: '5,000 L tank guide' },
-  { href: '/guides/septic-tank-installation-guide', label: 'How to install a septic tank' },
-  { href: '/guides/water-tank-price-list', label: 'Water tank price list' },
-  { href: '/water-tanks/malappuram', label: 'Water tanks in Malappuram' },
-  { href: '/water-tanks/kozhikode', label: 'Water tanks in Kozhikode' },
-  { href: '/water-tanks/kannur', label: 'Water tanks in Kannur' },
-  { href: '/water-tanks/kasaragod', label: 'Water tanks in Kasaragod' },
-] as const
+import { footerGuides } from '@/lib/guide-links'
 
 export function SiteFooter({ reviewsUrl = dorisGoogleReviewsUrl, writeReviewUrl }: {
   reviewsUrl?: string
