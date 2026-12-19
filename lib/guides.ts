@@ -19,6 +19,8 @@ import {
 
 export type GuideBlock =
   | { type: 'p'; text: string }
+  /** GEO-057: a sub-heading inside a section. */
+  | { type: 'h3'; text: string }
   | { type: 'ul'; items: string[] }
   | { type: 'ol'; items: { text: string; items?: string[] }[] }
   | { type: 'table'; caption: string; columns: string[]; rows: string[][] }
@@ -72,9 +74,84 @@ const districtPageList: GuideBlock = {
   items: districts.map(({ name, slug }) => `[Water tanks in ${name}](/water-tanks/${slug})`),
 }
 
-const priceSection: GuideSection = {
-  heading: 'Price',
-  blocks: [{ type: 'p', text: 'Call or WhatsApp DORIS on 095628 45000 for current prices and availability.' }],
+// GEO-057 · Phase 1: prices on the 1,000 L and septic size guides (Management, 20 Dec 2026: "Approve both").
+// Every figure is read from lib/price-list.ts.
+const priceSheetSource = `DORIS price sheet, effective ${priceListEffectiveDate}`
+const firstSeptic = septicPrices[0]
+const lastSeptic = septicPrices[septicPrices.length - 1]
+
+/** The septic price table, model names linked to their product pages (plastic-or-concrete and septic size guides). */
+const septicPriceTable: GuideBlock = {
+  type: 'table',
+  caption: `DORIS septic tank prices, including GST, from ${priceListEffectiveDate}`,
+  columns: ['Model', 'Daily flushes', 'Price'],
+  rows: septicPrices.map(({ model, dailyFlushes, price }) => [
+    `[${model}](/products/${model.startsWith('UG Series') ? 'septic-tank-ug-series' : 'septic-tank'})`,
+    dailyFlushes,
+    rupees(price),
+  ]),
+}
+
+/** The septic price FAQ answer, shared by the price list, the septic size guide and the plastic-or-concrete guide. */
+const septicPriceAnswer = `From ${rupees(firstSeptic.price)} for the ${firstSeptic.model} (${firstSeptic.dailyFlushes} flushes a day) to ${rupees(lastSeptic.price)} for the ${lastSeptic.model} (${lastSeptic.dailyFlushes} flushes a day), including GST. These are DORIS factory prices; prices at shops can differ. Installation and excavation are not included.`
+
+/** 500 → '500', 1000 → '1,000'. */
+const sizeLabel = (litres: number) => litresLabel(litres).replace(/ L$/, '')
+const otherTankSlug = (name: string) =>
+  name.startsWith('Premium Capsule') ? 'capsule-tank' : name.startsWith('Premium 4 Layer Foam') ? 'four-layer-foam-tank' : 'cool-tank'
+
+/** GEO-057 · C1.3: the price list's "Water tank price by size" section, one sub-heading per Premium size. */
+const waterTankPriceBySize: GuideSection = {
+  heading: 'Water tank price by size',
+  blocks: [
+    {
+      type: 'p',
+      text: 'The same prices as the tables above, arranged by size. These are DORIS factory prices, including GST; prices at shops can differ.',
+    },
+    ...premiumPrices.flatMap((row): GuideBlock[] => {
+      const premium = [row.threeLayerWhite, row.twoLayerBlack, row.twoLayerBlue, row.twoLayerBrown]
+      const items = [
+        `[3 Layer, White or Yellow](/products/overhead-water-tank): ${rupees(row.threeLayerWhite)}`,
+        `[2 Layer, Black](/products/black-2-layer-tank): ${rupees(row.twoLayerBlack)}`,
+        `[2 Layer, Blue](/products/blue-2-layer-tank): ${rupees(row.twoLayerBlue)}`,
+        `2 Layer, Brown: ${rupees(row.twoLayerBrown)}`,
+      ]
+      if (row.litres === 1000 || row.litres === 1500) {
+        items.push(
+          ...otherTankPrices.map(
+            ({ name, litres1000, litres1500 }) =>
+              `[${name}](/products/${otherTankSlug(name)}): ${rupees(row.litres === 1000 ? litres1000 : litres1500)}`,
+          ),
+        )
+      }
+      if (row.litres === 1000) items.push(`[Easy Clean 5 Layer](/products/easy-clean-tank), with its stand: from ${rupees(easyCleanPrices[0].price)}`)
+      const after: GuideBlock[] =
+        row.litres === 1000
+          ? [{ type: 'p', text: 'For size and weight, see the [1,000 litre guide](/guides/1000-litre-water-tank-size-guide).' }]
+          : row.litres === 5000
+            ? [{ type: 'p', text: 'The 5,000 L tank is made to order. For size and weight, see the [5,000 litre guide](/guides/5000-litre-water-tank).' }]
+            : []
+      return [
+        { type: 'h3', text: `${sizeLabel(row.litres)} litre water tank price` },
+        {
+          type: 'p',
+          text: `A DORIS Premium ${sizeLabel(row.litres)} L overhead water tank costs from ${rupees(Math.min(...premium))} to ${rupees(Math.max(...premium))}, including GST.`,
+        },
+        { type: 'ul', items },
+        ...after,
+      ]
+    }),
+  ],
+}
+
+/** GEO-057 · C1.5: the price FAQ for one Premium size. */
+const premiumSizeFaq = (litres: number) => {
+  const row = premiumPrices.find((price) => price.litres === litres)
+  if (!row) throw new Error(`No price for ${litres} L`)
+  return {
+    question: `What is the price of a ${sizeLabel(litres)} litre water tank?`,
+    answer: `A DORIS Premium ${sizeLabel(litres)} L overhead tank costs ${rupees(row.threeLayerWhite)} as a 3 Layer in white or yellow. As a 2 Layer it costs ${rupees(row.twoLayerBlack)} in black, ${rupees(row.twoLayerBlue)} in blue and ${rupees(row.twoLayerBrown)} in brown. All prices include GST. These are DORIS factory prices; prices at shops can differ.`,
+  }
 }
 
 export const guides: Guide[] = [
@@ -214,13 +291,16 @@ export const guides: Guide[] = [
     ],
   },
   {
+    // GEO-057 · C2: prices from lib/price-list.ts. Set reviewedDate to the Production release date.
     slug: '1000-litre-water-tank-size-guide',
-    metaTitle: '1,000 Litre Water Tank: Who It Suits, Size and Weight | DORIS',
+    reviewedDate: '2026-12-20',
+    metaTitle: '1,000 Litre Water Tank: Price, Size and Weight | DORIS',
     metaDescription:
-      'How many people a 1,000 L tank serves, the space and weight to plan for, and which DORIS tanks come in 1,000 L. Includes a simple sizing method.',
-    title: 'Is a 1,000 litre water tank right for your home?',
+      'What a 1,000 litre water tank costs, who it suits, and its size and weight. DORIS factory prices including GST; prices at shops can differ.',
+    title: '1,000 litre water tank: price, size and who it suits',
     shortAnswer:
-      'a 1,000 L tank holds about one to one and a half days of water for a family of five. This uses the planning figures in Indian Standard IS 1172: 135 to 200 L per person per day for city homes with flush toilets. The round DORIS 1,000 L tank is 1,080 mm across and 1,180 mm high. When full it holds about a tonne of water, so check that your roof slab or stand can carry it.',
+      `a DORIS Premium 1,000 L water tank costs from ${rupees(premium1000.twoLayerBlack)} for the 2 Layer Black to ${rupees(premium1000.threeLayerWhite)} for the 3 Layer White, including GST. These are DORIS factory prices; prices at shops can differ. ` +
+      'A 1,000 L tank holds about one to one and a half days of water for a family of five. This uses the planning figures in Indian Standard IS 1172: 135 to 200 L per person per day for city homes with flush toilets. The round DORIS 1,000 L tank is 1,080 mm across and 1,180 mm high. When full it holds about a tonne of water, so check that your roof slab or stand can carry it.',
     sections: [
       {
         heading: 'How much water does a household use?',
@@ -341,9 +421,41 @@ export const guides: Guide[] = [
           { type: 'p', text: 'The [Cool Tank](/products/cool-tank) comes in 1,000 L and 1,500 L.' },
         ],
       },
-      priceSection,
+      {
+        heading: '1,000 litre water tank price',
+        blocks: [
+          {
+            type: 'table',
+            caption: `DORIS 1,000 L water tank prices, including GST, from ${priceListEffectiveDate}`,
+            columns: ['DORIS 1,000 L tank', 'Price'],
+            rows: [
+              ['[Premium 2 Layer, Black](/products/black-2-layer-tank)', rupees(premium1000.twoLayerBlack)],
+              ['[Premium 2 Layer, Blue](/products/blue-2-layer-tank)', rupees(premium1000.twoLayerBlue)],
+              ['Premium 2 Layer, Brown', rupees(premium1000.twoLayerBrown)],
+              ['[Premium 3 Layer, White or Yellow](/products/overhead-water-tank)', rupees(premium1000.threeLayerWhite)],
+              ['[Cool Tank, 4 layer](/products/cool-tank)', rupees(otherTankPrice('Cool Tank').litres1000)],
+              ['[Premium 4 Layer Foam](/products/four-layer-foam-tank)', rupees(otherTankPrice('Premium 4 Layer Foam').litres1000)],
+              ['[Premium Capsule 3 Layer](/products/capsule-tank)', rupees(otherTankPrice('Premium Capsule').litres1000)],
+              [`[Easy Clean 5 Layer](/products/easy-clean-tank), with ${easyCleanPrices[0].standHeight} stand`, rupees(easyCleanPrices[0].price)],
+            ],
+          },
+          {
+            type: 'p',
+            text: `The Easy Clean costs ${rupees(easyCleanPrices[1].price)} with a ${easyCleanPrices[1].standHeight} stand and ${rupees(easyCleanPrices[2].price)} with a ${easyCleanPrices[2].standHeight} stand.`,
+          },
+          {
+            type: 'p',
+            text: 'These are DORIS factory prices. Prices at shops can differ. Prices can change; call or WhatsApp DORIS on 095628 45000 to confirm before ordering.',
+          },
+          { type: 'p', text: 'For other sizes, see the [DORIS water tank price list](/guides/water-tank-price-list).' },
+        ],
+      },
     ],
     faqs: [
+      {
+        question: 'What is the price of a 1,000 litre water tank?',
+        answer: `A DORIS Premium 1,000 L tank costs from ${rupees(premium1000.twoLayerBlack)} for the 2 Layer Black to ${rupees(premium1000.threeLayerWhite)} for the 3 Layer White or Yellow, including GST. The 1,000 L 4 Layer Foam and Cool Tank cost ${rupees(otherTankPrice('Premium 4 Layer Foam').litres1000)}, the Capsule ${rupees(otherTankPrice('Premium Capsule').litres1000)}, and the Easy Clean 5 Layer from ${rupees(easyCleanPrices[0].price)} with its stand. These are DORIS factory prices; prices at shops can differ.`,
+      },
       {
         question: 'Is a 1,000 litre tank enough for a family of four?',
         answer:
@@ -362,10 +474,13 @@ export const guides: Guide[] = [
     sources: [
       is1172Source,
       'DORIS product pages: dimension tables, the Easy Clean listed weight and stand care, and the 4 Layer Foam insulation',
+      priceSheetSource,
     ],
   },
   {
+    // GEO-057 · C3: prices from lib/price-list.ts. Set reviewedDate to the Production release date.
     slug: 'septic-tank-size-guide',
+    reviewedDate: '2026-12-20',
     metaTitle: 'Septic Tank Size for a House in Kerala: How to Choose | DORIS',
     metaDescription:
       'Size a septic tank by users or daily flushes, using IS 2470 and Kerala’s rules on distance from wells. Plus what can go in and when to empty it.',
@@ -482,7 +597,15 @@ export const guides: Guide[] = [
           },
         ],
       },
-      priceSection,
+      {
+        heading: 'Septic tank price',
+        blocks: [
+          septicPriceTable,
+          // The exclusion line goes wherever septic prices are shown (register A15a, 20 Dec 2026).
+          { type: 'p', text: 'These are DORIS factory prices. Prices at shops can differ. They do not include installation or excavation.' },
+          { type: 'p', text: 'For water tank prices, see the [DORIS water tank price list](/guides/water-tank-price-list).' },
+        ],
+      },
     ],
     faqs: [
       {
@@ -499,15 +622,25 @@ export const guides: Guide[] = [
         question: 'Can kitchen and bathroom water go into the septic tank?',
         answer: 'IS 2470 says no. That water normally goes to a separate soak pit.',
       },
+      { question: 'What is the price of a septic tank?', answer: septicPriceAnswer },
+      {
+        // "Sewage tank" appears once on the site, in this question (register A18).
+        question: 'Is a septic tank the same as a sewage tank?',
+        answer:
+          'Yes, in everyday use. Many people use that name for a household septic tank. A septic tank treats the toilet waste of a home or building without a sewer connection.',
+      },
     ],
     sources: [
       '[IS 2470 (Part 1):1985, *Installation of septic tanks: design criteria and construction*](https://law.resource.org/pub/in/bis/S03/is.2470.1.1985.pdf): clauses 3.1.2–3.1.4, 3.4.5.1, Table 5 and 5.1–5.4',
       '[Kerala Municipality Building Rules, 2019](https://buildingpermit.lsgkerala.gov.in/Content/Rules/2019_kmbr.pdf): rules 75(2)(iv) and 79 (LSGD copy)',
       'DORIS D Series and UG Series product pages',
+      priceSheetSource,
     ],
   },
   {
+    // GEO-057 · C5. Set reviewedDate to the Production release date.
     slug: 'what-is-lldpe-water-tank',
+    reviewedDate: '2026-12-20',
     metaTitle: 'What Is LLDPE? Why Water Tanks Are Made From It | DORIS',
     metaDescription:
       'What LLDPE is, how rotational moulding turns it into a water tank, what IS 10146 and IS 12701 cover, and how to check a tank maker’s material claims.',
@@ -529,7 +662,7 @@ export const guides: Guide[] = [
         ],
       },
       {
-        heading: 'Why tanks are made from it',
+        heading: 'Why plastic water tanks are made from LLDPE',
         blocks: [
           {
             type: 'ul',
@@ -633,6 +766,11 @@ export const guides: Guide[] = [
       },
     ],
     faqs: [
+      {
+        question: 'Is an LLDPE tank a plastic water tank?',
+        answer:
+          'Yes. LLDPE (linear low-density polyethylene) is a plastic, so an LLDPE tank is a plastic water tank. DORIS water tanks are moulded from LLDPE.',
+      },
       {
         question: 'Is LLDPE safe for drinking water?',
         answer:
@@ -1215,16 +1353,17 @@ export const guides: Guide[] = [
     // Preview. Every price comes from lib/price-list.ts. No guarantee, warranty, food-grade, ISO, rating,
     // "lowest", "cheapest" or "best price" wording on this page, and no free or direct delivery outside
     // Malappuram and Kozhikode districts. Set reviewedDate to the Production release date.
+    // GEO-057 · C1, 20 December 2026: septic tanks in the title, a section by size and three FAQs.
     slug: 'water-tank-price-list',
-    reviewedDate: '2026-12-18',
-    metaTitle: 'DORIS Water Tank Price List, Kerala: 500 L to 5,000 L | DORIS',
+    reviewedDate: '2026-12-20',
+    metaTitle: 'DORIS Water Tank and Septic Tank Price List, Kerala | DORIS',
     metaDescription:
       'DORIS water tank and septic tank prices including GST, from 500 L to 5,000 L. Factory prices from Manjeri, Kerala, from 1 December 2026.',
-    title: 'DORIS water tank price list',
+    title: 'DORIS water tank and septic tank price list',
     shortAnswer: `a DORIS Premium 1,000 L overhead tank costs from ${rupees(premiumPrices[2].twoLayerBlack)} for the 2 Layer Black to ${rupees(premiumPrices[2].threeLayerWhite)} for the 3 Layer White, including GST. These are DORIS factory prices from ${priceListEffectiveDate}; prices at shops can differ. The tables below give the price of every DORIS tank from 500 L to 5,000 L, and of the septic tanks.`,
     sections: [
       {
-        heading: 'Premium overhead tanks',
+        heading: 'Premium overhead water tank prices',
         blocks: [
           {
             type: 'table',
@@ -1272,9 +1411,14 @@ export const guides: Guide[] = [
           },
         ],
       },
+      waterTankPriceBySize,
       {
-        heading: 'Septic tanks',
+        heading: 'Septic tank price',
         blocks: [
+          {
+            type: 'p',
+            text: `A DORIS septic tank costs from ${rupees(firstSeptic.price)} for the ${firstSeptic.model} to ${rupees(lastSeptic.price)} for the ${lastSeptic.model}, including GST.`,
+          },
           {
             type: 'table',
             caption: `DORIS septic tank prices, including GST, from ${priceListEffectiveDate}`,
@@ -1330,6 +1474,9 @@ export const guides: Guide[] = [
         question: 'Does the septic tank price include installation?',
         answer: 'No. Septic tank prices do not include installation or excavation.',
       },
+      premiumSizeFaq(500),
+      premiumSizeFaq(2000),
+      { question: 'What is the price of a DORIS septic tank?', answer: septicPriceAnswer },
     ],
     // Approved by Management as written, 18 December 2026 (ticket section 5).
     malayalamSummary:
@@ -1372,7 +1519,7 @@ export const guides: Guide[] = [
           },
           {
             type: 'p',
-            text: 'These are planning figures. If you use closer to 200 L each, or your supply is irregular, go one size up. For more on the 1,000 L size, see [Is a 1,000 litre water tank right for your home?](/guides/1000-litre-water-tank-size-guide). For flats and larger buildings, see the [5,000 litre guide](/guides/5000-litre-water-tank).',
+            text: 'These are planning figures. If you use closer to 200 L each, or your supply is irregular, go one size up. For more on the 1,000 L size, see the [1,000 litre guide](/guides/1000-litre-water-tank-size-guide). For flats and larger buildings, see the [5,000 litre guide](/guides/5000-litre-water-tank).',
           },
         ],
       },
@@ -1485,8 +1632,9 @@ export const guides: Guide[] = [
     // branch and Preview on 18 December 2026 ("Approve both"). Prices come from septicPrices in lib/price-list.ts.
     // No warranty line (Management: "build the septic guide without the warranty line"), and nothing about how
     // long either type lasts or about concrete tanks leaking. Set reviewedDate to the Production release date.
+    // GEO-057 · C4, 20 December 2026: the readymade section and the PVC FAQ.
     slug: 'plastic-vs-concrete-septic-tank',
-    reviewedDate: '2026-12-19',
+    reviewedDate: '2026-12-20',
     metaTitle: 'Plastic or Concrete Septic Tank? A Guide for Kerala Homes | DORIS',
     metaDescription:
       'How a moulded plastic septic tank differs from one built on site in concrete: sizing, price, wet ground, coastal areas and where each fits. With DORIS septic tank prices.',
@@ -1509,18 +1657,18 @@ export const guides: Guide[] = [
         ],
       },
       {
-        heading: 'What does a plastic septic tank cost?',
+        heading: 'What is a readymade septic tank?',
         blocks: [
           {
-            type: 'table',
-            caption: `DORIS septic tank prices, including GST, from ${priceListEffectiveDate}`,
-            columns: ['Model', 'Daily flushes', 'Price'],
-            rows: septicPrices.map(({ model, dailyFlushes, price }) => [
-              `[${model}](/products/${model.startsWith('UG Series') ? 'septic-tank-ug-series' : 'septic-tank'})`,
-              dailyFlushes,
-              rupees(price),
-            ]),
+            type: 'p',
+            text: 'A readymade septic tank is made in a factory and arrives as a finished tank, instead of being built on site. The DORIS [D Series](/products/septic-tank) and [UG Series](/products/septic-tank-ug-series) are readymade plastic septic tanks, moulded from polyethylene in Manjeri.',
           },
+        ],
+      },
+      {
+        heading: 'What does a plastic septic tank cost?',
+        blocks: [
+          septicPriceTable,
           { type: 'p', text: 'These are DORIS factory prices. Prices at shops can differ. They do not include installation or excavation.' },
           {
             type: 'p',
@@ -1586,10 +1734,7 @@ export const guides: Guide[] = [
         answer:
           'Both work when they are sized and installed correctly. DORIS plastic septic tanks are factory-moulded, come in set sizes and have a published price. A concrete tank is usually built on site, so its size and cost depend on the site.',
       },
-      {
-        question: 'What is the price of a DORIS septic tank?',
-        answer: `From ${rupees(septicPrices[0].price)} for the ${septicPrices[0].model} (${septicPrices[0].dailyFlushes} flushes a day) to ${rupees(septicPrices[septicPrices.length - 1].price)} for the ${septicPrices[septicPrices.length - 1].model} (${septicPrices[septicPrices.length - 1].dailyFlushes} flushes a day), including GST. These are DORIS factory prices; prices at shops can differ. Installation and excavation are not included.`,
-      },
+      { question: 'What is the price of a DORIS septic tank?', answer: septicPriceAnswer },
       {
         question: 'Can a plastic septic tank float?',
         answer:
@@ -1602,6 +1747,10 @@ export const guides: Guide[] = [
       {
         question: 'Which DORIS septic tank is for coastal areas?',
         answer: 'The UG Series is made from salt-resistant, non-degradable plastic suitable for saline areas.',
+      },
+      {
+        question: 'Is a plastic septic tank made of PVC?',
+        answer: 'Not a DORIS one. DORIS septic tanks are moulded from polyethylene (LLDPE), not PVC.',
       },
     ],
     // Approved by Management, 18 December 2026 (ticket section 5, gate S2).

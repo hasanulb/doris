@@ -137,7 +137,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
             <div className={product.highlights?.length ? 'order-first lg:order-none' : undefined}>
               <p className="geo031-eyebrow">{product.typeLabel} · DORIS</p>
-              <h1 className="geo031-title mt-3">{product.name}</h1>
+              <h1 className="geo031-title mt-3">{product.heading ?? product.name}</h1>
               {product.alternateName && (
                 <p className="mt-2 text-[#515154]">Also sold as the {product.alternateName}</p>
               )}

@@ -7,6 +7,8 @@ import { getGoogleReviewsConfig } from '@/lib/google-reviews-server'
 import { getHomeJsonLd, jsonLdScript } from '@/lib/product-structured-data'
 
 export const metadata: Metadata = {
+  // GEO-057 · C6. Keep in step with analyticsPages['/'] in app/layout.tsx.
+  title: 'DORIS Water Tanks and Septic Tanks | Manjeri, Kerala',
   description:
     'DORIS makes 2 to 5-layer polyethylene water tanks from 500 L to 5,000 L and septic tanks in Manjeri, Kerala. Explore Easy Clean, Cool Tank, overhead and septic tanks.',
   alternates: { canonical: '/' },

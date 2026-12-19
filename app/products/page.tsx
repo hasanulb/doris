@@ -8,7 +8,8 @@ import { dorisContact, getCatalogJsonLd, jsonLdScript } from '@/lib/product-stru
 import { productCategories, products, sizeSummary } from '@/lib/products'
 
 export const metadata: Metadata = {
-  title: 'Products | DORIS',
+  // GEO-057 · C6. Keep in step with analyticsPages['/products'] in app/layout.tsx.
+  title: 'Water Tanks, 500 L to 5,000 L, and Septic Tanks | DORIS',
   description:
     'Compare DORIS water tanks and septic tanks from Manjeri, Kerala: 2, 3, 4 and 5-layer water tanks from 500 L to 5,000 L, and septic tanks from 15 to 80 flushes, with dimensions and material details.',
   alternates: { canonical: '/products' },

@@ -32,10 +32,12 @@ const allText = [
 ].map(plain).join('\n')
 const rupee = (n) => `₹${String(n).replace(/\B(?=(\d{3})+$)/, ',')}`
 
-test('the guide exists with the approved title and five FAQs', () => {
+test('the guide exists with the approved title and six FAQs', () => {
   assert.ok(guide)
   assert.equal(guide.title, 'Plastic or concrete septic tank?')
-  assert.equal(guide.faqs.length, 5)
+  // GEO-057 · C4.2 added the PVC FAQ last; the price FAQ stays second.
+  assert.equal(guide.faqs.length, 6)
+  assert.equal(guide.faqs[1].question, 'What is the price of a DORIS septic tank?')
 })
 
 test('every ₹ figure is a septic price in lib/price-list.ts, and the table matches it', () => {
