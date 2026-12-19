@@ -7,6 +7,7 @@ import { ProductGoogleRating } from '@/components/google-reviews'
 import { ProductCard } from '@/components/product-card'
 import { ProductMaterialSection } from '@/components/product-material-section'
 import { getGoogleReviewsConfig } from '@/lib/google-reviews-server'
+import { productGuideSlugs } from '@/lib/guide-links'
 import { guides } from '@/lib/guides'
 import { productLanguageAlternates } from '@/lib/product-language'
 import { productMaterial } from '@/lib/product-material'
@@ -21,12 +22,6 @@ const hoppySizes = {
   'hoppy-with-hose': { width: 231, height: 440 },
   'hoppy-seated': { width: 281, height: 440 },
 } as const
-
-/** GEO-046: guides linked from product pages, by product category. */
-const productGuideSlugs: Record<string, string[]> = {
-  'water-tank': ['how-to-clean-water-tank', '1000-litre-water-tank-size-guide'],
-  'septic-tank': ['septic-tank-size-guide'],
-}
 
 type ProductPageProps = {
   params: Promise<{ slug: string }>
@@ -82,7 +77,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     .filter((p) => p.category === product.category && p.slug !== product.slug)
     .slice(0, 3)
   const portrait = product.heroImageDimensions.height > product.heroImageDimensions.width
-  const productGuides = (productGuideSlugs[product.category] ?? [])
+  const productGuides = productGuideSlugs(product)
     .map((guideSlug) => guides.find((guide) => guide.slug === guideSlug))
     .filter((guide) => guide !== undefined)
 
