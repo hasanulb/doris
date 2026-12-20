@@ -33,6 +33,8 @@ const sizeGuides = [
   { href: '/guides/500-litre-water-tank', label: '500 L tank guide' },
   { href: '/guides/2000-litre-water-tank', label: '2,000 L tank guide' },
 ]
+// GEO-061: the plastic or steel guide, after the size guides.
+const steelGuide = [{ href: '/guides/plastic-vs-steel-water-tank', label: 'Plastic or steel water tank?' }]
 const districtLinks = [
   { href: '/water-tanks/malappuram', label: 'Water tanks in Malappuram' },
   { href: '/water-tanks/kozhikode', label: 'Water tanks in Kozhikode' },
@@ -53,8 +55,8 @@ const expectedProductGuides = {
   'septic-tank-ug-series': ['septic-tank-size-guide', 'plastic-vs-concrete-septic-tank'],
 }
 
-test('footer: existing guides, the three GEO-051 guides, the two size guides, then the districts, in order', () => {
-  assert.deepEqual(footerGuides.map(({ href, label }) => ({ href, label })), [...existingGuides, ...newGuides, ...sizeGuides, ...districtLinks])
+test('footer: existing guides, the three GEO-051 guides, the two size guides, the steel guide, then the districts, in order', () => {
+  assert.deepEqual(footerGuides.map(({ href, label }) => ({ href, label })), [...existingGuides, ...newGuides, ...sizeGuides, ...steelGuide, ...districtLinks])
 })
 
 test('footer: every guide link resolves to a guide', () => {

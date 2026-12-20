@@ -38,9 +38,10 @@ test('both guides exist and equal the approved text, apart from reviewedDate', (
     assert.match(reviewedDate, /^\d{4}-\d{2}-\d{2}$/)
     assert.deepEqual(rest, data, data.slug)
   }
-  // Placed after the self-cleaning guide, the 500 L guide first.
+  // Placed right after the self-cleaning guide, the 500 L guide first (later guides may follow).
   const order = guides.map(({ slug }) => slug)
-  assert.deepEqual(order.slice(order.indexOf('self-cleaning-water-tank') + 1), slugs)
+  const after = order.indexOf('self-cleaning-water-tank') + 1
+  assert.deepEqual(order.slice(after, after + 2), slugs)
 })
 
 test('every ₹ figure comes from lib/price-list.ts', () => {
@@ -154,10 +155,11 @@ test('every product and guide link resolves, including the new links', () => {
   assert.ok(hrefs.includes('/guides/500-litre-water-tank') && hrefs.includes('/guides/2000-litre-water-tank'))
 })
 
-test('the sitemap has 37 URLs, each once, with both new guides', () => {
+// GEO-060 took the sitemap to 37 URLs; later guides add more (GEO-061: 38, checked in tests/steel-guide.test.mjs).
+test('the sitemap has each URL once, with both new guides', () => {
   const locs = [...readFileSync(join('public', 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => loc)
-  assert.equal(locs.length, 37)
-  assert.equal(new Set(locs).size, 37)
+  assert.ok(locs.length >= 37)
+  assert.equal(new Set(locs).size, locs.length)
   for (const slug of slugs) assert.ok(locs.includes(`https://www.dorisglobal.com/guides/${slug}`), slug)
 })
 
