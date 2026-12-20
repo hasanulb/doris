@@ -28,6 +28,11 @@ const existingGuides = [
   { href: '/guides/septic-tank-installation-guide', label: 'How to install a septic tank' },
   { href: '/guides/water-tank-price-list', label: 'Water tank price list' },
 ]
+// GEO-060: the two size guides, after the GEO-051 guides.
+const sizeGuides = [
+  { href: '/guides/500-litre-water-tank', label: '500 L tank guide' },
+  { href: '/guides/2000-litre-water-tank', label: '2,000 L tank guide' },
+]
 const districtLinks = [
   { href: '/water-tanks/malappuram', label: 'Water tanks in Malappuram' },
   { href: '/water-tanks/kozhikode', label: 'Water tanks in Kozhikode' },
@@ -48,8 +53,8 @@ const expectedProductGuides = {
   'septic-tank-ug-series': ['septic-tank-size-guide', 'plastic-vs-concrete-septic-tank'],
 }
 
-test('footer: existing guides, the three new guides, then the districts, in order', () => {
-  assert.deepEqual(footerGuides.map(({ href, label }) => ({ href, label })), [...existingGuides, ...newGuides, ...districtLinks])
+test('footer: existing guides, the three GEO-051 guides, the two size guides, then the districts, in order', () => {
+  assert.deepEqual(footerGuides.map(({ href, label }) => ({ href, label })), [...existingGuides, ...newGuides, ...sizeGuides, ...districtLinks])
 })
 
 test('footer: every guide link resolves to a guide', () => {

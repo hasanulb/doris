@@ -17,6 +17,9 @@ export const footerGuides = [
   { href: '/guides/which-water-tank-to-buy', label: 'Which water tank should I buy?' },
   { href: '/guides/self-cleaning-water-tank', label: 'Is there a self-cleaning water tank?' },
   { href: '/guides/plastic-vs-concrete-septic-tank', label: 'Plastic or concrete septic tank?' },
+  // GEO-060
+  { href: '/guides/500-litre-water-tank', label: '500 L tank guide' },
+  { href: '/guides/2000-litre-water-tank', label: '2,000 L tank guide' },
   { href: '/water-tanks/malappuram', label: 'Water tanks in Malappuram' },
   { href: '/water-tanks/kozhikode', label: 'Water tanks in Kozhikode' },
   { href: '/water-tanks/kannur', label: 'Water tanks in Kannur' },
