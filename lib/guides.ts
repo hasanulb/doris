@@ -54,6 +54,18 @@ const is1172Source = '[IS 1172:1993, *Basic requirements for water supply, drain
 
 /** GEO-051 · 0.4: the 1,000 L prices on the which-tank guide, read from lib/price-list.ts. */
 const premium1000 = premiumPrices.find(({ litres }) => litres === 1000)!
+
+/** GEO-060: the Premium prices at one size, for the 500 L and 2,000 L guides. */
+const premiumAt = (litres: number) => {
+  const row = premiumPrices.find((price) => price.litres === litres)
+  if (!row) throw new Error(`No price for ${litres} L`)
+  return row
+}
+const p500 = premiumAt(500)
+const p750 = premiumAt(750)
+const p1500 = premiumAt(1500)
+const p2000 = premiumAt(2000)
+const p3000 = premiumAt(3000)
 const otherTankPrice = (name: string) => {
   const row = otherTankPrices.find((tank) => tank.name.startsWith(name))
   if (!row) throw new Error(`No price for ${name}`)
@@ -125,12 +137,14 @@ const waterTankPriceBySize: GuideSection = {
         )
       }
       if (row.litres === 1000) items.push(`[Easy Clean 5 Layer](/products/easy-clean-tank), with its stand: from ${rupees(easyCleanPrices[0].price)}`)
-      const after: GuideBlock[] =
-        row.litres === 1000
-          ? [{ type: 'p', text: 'For size and weight, see the [1,000 litre guide](/guides/1000-litre-water-tank-size-guide).' }]
-          : row.litres === 5000
-            ? [{ type: 'p', text: 'The 5,000 L tank is made to order. For size and weight, see the [5,000 litre guide](/guides/5000-litre-water-tank).' }]
-            : []
+      // GEO-060: link sentences for the 500 L and 2,000 L guides.
+      const afterText: Record<number, string> = {
+        500: 'For size and weight, see the [500 litre guide](/guides/500-litre-water-tank).',
+        1000: 'For size and weight, see the [1,000 litre guide](/guides/1000-litre-water-tank-size-guide).',
+        2000: 'For size and weight, see the [2,000 litre guide](/guides/2000-litre-water-tank).',
+        5000: 'The 5,000 L tank is made to order. For size and weight, see the [5,000 litre guide](/guides/5000-litre-water-tank).',
+      }
+      const after: GuideBlock[] = afterText[row.litres] ? [{ type: 'p', text: afterText[row.litres] }] : []
       return [
         { type: 'h3', text: `${sizeLabel(row.litres)} litre water tank price` },
         {
@@ -395,8 +409,11 @@ export const guides: Guide[] = [
               '1,500 L lasts a family of four about 2.8 days, or a family of six about 1.9 days.',
             ],
           },
-          // GEO-049: link to the 5,000 L guide.
-          { type: 'p', text: 'For flats and larger buildings, see the [5,000 litre guide](/guides/5000-litre-water-tank).' },
+          // GEO-049: link to the 5,000 L guide. GEO-060: links to the 500 L and 2,000 L guides.
+          {
+            type: 'p',
+            text: 'See also the [500 litre guide](/guides/500-litre-water-tank) and the [2,000 litre guide](/guides/2000-litre-water-tank). For flats and larger buildings, see the [5,000 litre guide](/guides/5000-litre-water-tank).',
+          },
         ],
       },
       {
@@ -1892,6 +1909,474 @@ export const guides: Guide[] = [
     malayalamSummary:
       'ഒരു വാട്ടർ ടാങ്കും സ്വയം വൃത്തിയാകില്ല. സെൽഫ് ക്ലീനിംഗ്, ഈസി ക്ലീൻ, ഓട്ടോ ക്ലീൻ എന്നീ പേരുകളിൽ വിൽക്കുന്ന ടാങ്കുകൾക്ക് അടിഭാഗത്ത് ഒരു ഡ്രെയിൻ ഉണ്ട്; അടിയിൽ അടിഞ്ഞ ചെളി അതിലൂടെ ഒഴുക്കിക്കളയാം. ഇത് വൃത്തിയാക്കാനുള്ള അധ്വാനം കുറയ്ക്കും, എന്നാൽ പതിവ് പരിശോധനയ്ക്കും പരിപാലനത്തിനും പകരമാവില്ല. DORIS Easy Clean (Self Clean) 1,000 ലിറ്റർ ടാങ്ക് മാസത്തിൽ രണ്ടുതവണ ഡ്രെയിൻ വഴി ഫ്ലഷ് ചെയ്യുക. സ്റ്റാൻഡ് ഉൾപ്പെടെ GST സഹിതം വില ₹18,700 മുതൽ ₹23,000 വരെ; ഇവ ഫാക്ടറി വിലകളാണ്, കടകളിലെ വില വ്യത്യാസപ്പെടാം.',
     sources: ['DORIS Easy Clean product page and warranty terms', 'DORIS price sheet, effective 1 December 2026'],
+  },
+  // GEO-060: the 500 litre guide. Wording approved by Management on 20 December 2026 ("Approve both").
+  // Every rupee figure comes from lib/price-list.ts. No delivery, stock, "what comes with a tank", tank-weight
+  // or warranty wording. The material and guarantee lines apply to the Premium 3 Layer and 2 Layer only.
+  // If a price changes, the Growth Manager must review the sentences that name the cheapest and dearest colour
+  // and the "same price as two 1,000 L tanks" sentences. Set reviewedDate to the Production release date.
+  {
+    slug: '500-litre-water-tank',
+    reviewedDate: '2026-12-20',
+    metaTitle: '500 Litre Water Tank: Price, Size and Weight | DORIS',
+    metaDescription: 'What a 500 litre water tank costs, who it suits, and its size and weight. DORIS factory prices including GST; prices at shops can differ.',
+    title: '500 litre water tank: price, size and who it suits',
+    shortAnswer: `a DORIS Premium 500 L water tank costs from ${rupees(p500.twoLayerBlack)} for the 2 Layer Black to ${rupees(p500.twoLayerBrown)} for the 2 Layer Brown, including GST. These are DORIS factory prices; prices at shops can differ. A 500 L tank suits one or two people, or up to three people at 135 L each if it is refilled every day. This uses the planning figures in Indian Standard IS 1172: 135 to 200 L per person per day for city homes with flush toilets. At 135 L each, a full tank lasts a couple about 1.9 days. The round DORIS 3 Layer 500 L tank is 820 mm across and 850 mm high. When full it holds about 500 kg of water, plus the tank.`,
+    sections: [
+      {
+        heading: 'How much water does a household use?',
+        blocks: [
+          {
+            type: 'p',
+            text: 'IS 1172:1993 gives these planning figures for water supply in India:',
+          },
+          {
+            type: 'table',
+            caption: 'Planning figures for water supply in India, IS 1172:1993',
+            columns: ['Where', 'Litres per person per day'],
+            rows: [
+              ['Small towns, house connection, no flush toilets', '70–100'],
+              ['Towns of 20,000 to 1 lakh, with flush toilets', '100–150'],
+              [
+                'Cities over 1 lakh, with flush toilets',
+                '150–200, of which 45 L is for flushing. Can be reduced to 135 for EWS and LIG housing',
+              ],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'These are planning figures, and your household may use more or less. A water meter, or a note of how quickly the tank empties over a week, gives your real figure.',
+          },
+        ],
+      },
+      {
+        heading: 'Who is a 500 L tank enough for?',
+        blocks: [
+          {
+            type: 'p',
+            text: '**Tank size = people × litres per person per day × days of storage**',
+          },
+          {
+            type: 'p',
+            text: 'One day of storage is enough if your pump fills the tank every day. A 500 L tank has little room for a day when the pump does not run, so it suits a household that can refill it daily.',
+          },
+          {
+            type: 'p',
+            text: 'For example, a couple using 135 L each needs 270 L a day. A full 500 L tank covers one day with some to spare, and lasts about 1.9 days if you do not refill it. A family of four using 135 L each needs 540 L a day, which is more than a 500 L tank holds: choose 750 L or 1,000 L, or refill the 500 L tank more than once a day.',
+          },
+          {
+            type: 'table',
+            caption: 'Daily use and how long a full 500 L tank lasts',
+            columns: [
+              'People',
+              'Daily use at 135 L each',
+              'Daily use at 200 L each',
+              'Days a full 500 L tank lasts at 135 L',
+              'Days at 200 L',
+            ],
+            rows: [
+              ['1', '135 L', '200 L', '3.7', '2.5'],
+              ['2', '270 L', '400 L', '1.9', '1.3'],
+              ['3', '405 L', '600 L', '1.2', '0.8'],
+              ['4', '540 L', '800 L', '0.9', '0.6'],
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Will it fit?',
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Outside size of the DORIS 500 L tank',
+            columns: ['DORIS 500 L tank', 'Outside size'],
+            rows: [
+              [
+                '[Premium 3 Layer, White](/products/overhead-water-tank) (round)',
+                '820 mm diameter × 850 mm high',
+              ],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'It covers a floor area of about 0.5 m² (worked out from the diameter). For the 2 Layer tanks, ask DORIS for the outside size. Leave room above the tank to open the lid and connect the pipes.',
+          },
+        ],
+      },
+      {
+        heading: 'Plan for the weight',
+        blocks: [
+          {
+            type: 'p',
+            text: 'A litre of water weighs about 1 kg, so a full 500 L tank holds about 500 kg of water, plus the tank itself.',
+          },
+          {
+            type: 'ul',
+            items: [
+              'Ask a structural engineer or an experienced mason to confirm that the slab or stand can carry the load.',
+              'Place the tank on a firm, level base.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: '500 L, 750 L or 1,000 L?',
+        blocks: [
+          {
+            type: 'p',
+            text: 'At 135 L per person per day, with the 3 Layer White or Yellow prices (DORIS factory prices, including GST; prices at shops can differ):',
+          },
+          {
+            type: 'table',
+            caption: 'DORIS 500 L, 750 L and 1,000 L compared',
+            columns: [
+              'Size',
+              'Outside size (3 Layer)',
+              'Days for 2 people',
+              'Days for 4 people',
+              'Premium 3 Layer, White or Yellow',
+            ],
+            rows: [
+              ['500 L', '820 mm × 850 mm', '1.9', '0.9', rupees(p500.threeLayerWhite)],
+              ['750 L', '980 mm × 1,067 mm', '2.8', '1.4', rupees(p750.threeLayerWhite)],
+              ['1,000 L', '1,080 mm × 1,180 mm', '3.7', '1.9', rupees(premium1000.threeLayerWhite)],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'For a family of four, see the [1,000 litre guide](/guides/1000-litre-water-tank-size-guide). For a larger household or a building with several flats, see the [2,000 litre guide](/guides/2000-litre-water-tank) and the [5,000 litre guide](/guides/5000-litre-water-tank).',
+          },
+        ],
+      },
+      {
+        heading: 'Which DORIS tanks come in 500 L?',
+        blocks: [
+          {
+            type: 'p',
+            text: 'The 500 L size is made as the Premium 3 Layer and the Premium 2 Layer. The Easy Clean comes in 1,000 L. The Cool Tank, 4 Layer Foam and Capsule come in 1,000 L and 1,500 L. None of them comes in 500 L.',
+          },
+          {
+            type: 'table',
+            caption: 'DORIS tanks available in 500 L',
+            columns: ['Tank', 'Colours'],
+            rows: [
+              ['[Premium 3 Layer](/products/overhead-water-tank)', 'White or Yellow'],
+              [
+                'Premium 2 Layer',
+                '[Black](/products/black-2-layer-tank), [Blue](/products/blue-2-layer-tank) or Brown',
+              ],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Every tank in this table:',
+          },
+          {
+            type: 'ul',
+            items: [
+              'Moulded from 100% virgin, food-grade LLDPE, with a UV-stabilised outer layer.',
+              '10-year replacement guarantee. Terms are on the DORIS guarantee card.',
+              'Made by DORIS in Manjeri, Kerala.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: '500 litre water tank price',
+        blocks: [
+          {
+            type: 'table',
+            caption: `DORIS 500 L water tank prices, including GST, from ${priceListEffectiveDate}`,
+            columns: ['DORIS 500 L tank', 'Price'],
+            rows: [
+              ['[Premium 2 Layer, Black](/products/black-2-layer-tank)', rupees(p500.twoLayerBlack)],
+              ['[Premium 2 Layer, Blue](/products/blue-2-layer-tank)', rupees(p500.twoLayerBlue)],
+              ['[Premium 3 Layer, White or Yellow](/products/overhead-water-tank)', rupees(p500.threeLayerWhite)],
+              ['Premium 2 Layer, Brown', rupees(p500.twoLayerBrown)],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'These are DORIS factory prices. Prices at shops can differ. Prices can change; call or WhatsApp DORIS on 095628 45000 to confirm before ordering.',
+          },
+          {
+            type: 'p',
+            text: 'For other sizes, see the [DORIS water tank price list](/guides/water-tank-price-list). To choose between tank types, see [Which water tank should I buy?](/guides/which-water-tank-to-buy).',
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is the price of a 500 litre water tank?',
+        answer: `A DORIS Premium 500 L tank costs from ${rupees(p500.twoLayerBlack)} for the 2 Layer Black to ${rupees(p500.twoLayerBrown)} for the 2 Layer Brown, including GST. The 2 Layer Blue is ${rupees(p500.twoLayerBlue)} and the 3 Layer White or Yellow is ${rupees(p500.threeLayerWhite)}. These are DORIS factory prices; prices at shops can differ.`,
+      },
+      {
+        question: 'Is a 500 litre tank enough for a family of four?',
+        answer: 'Not for a full day. At 135 L per person per day, a family of four uses 540 L, so a full 500 L tank lasts about 0.9 days. A 750 L or 1,000 L tank suits four people better.',
+      },
+      {
+        question: 'How long does a 500 litre tank last for two people?',
+        answer: 'About 1.9 days at 135 L per person per day, or about 1.3 days at 200 L each.',
+      },
+      {
+        question: 'How heavy is a full 500 litre tank?',
+        answer: 'About 500 kg of water plus the tank. Have the roof slab or stand checked before you install it.',
+      },
+      {
+        question: 'What size is a 500 litre tank?',
+        answer: 'The round DORIS 3 Layer tank is 820 mm in diameter and 850 mm high. For the 2 Layer tanks, ask DORIS for the outside size.',
+      },
+    ],
+    sources: [
+      is1172Source,
+      'DORIS product pages: dimension tables',
+      priceSheetSource,
+    ],
+  },
+  // GEO-060: the 2,000 litre guide. Wording approved by Management on 20 December 2026 ("Approve both").
+  // Every rupee figure comes from lib/price-list.ts. No delivery, stock, "what comes with a tank", tank-weight
+  // or warranty wording. The material and guarantee lines apply to the Premium 3 Layer and 2 Layer only.
+  // If a price changes, the Growth Manager must review the sentences that name the cheapest and dearest colour
+  // and the "same price as two 1,000 L tanks" sentences. Set reviewedDate to the Production release date.
+  {
+    slug: '2000-litre-water-tank',
+    reviewedDate: '2026-12-20',
+    metaTitle: '2,000 Litre Water Tank: Price, Size and Weight | DORIS',
+    metaDescription: 'What a 2,000 litre water tank costs, who it suits, and its size and weight. DORIS factory prices including GST; prices at shops can differ.',
+    title: '2,000 litre water tank: price, size and who it suits',
+    shortAnswer: `a DORIS Premium 2,000 L water tank costs from ${rupees(p2000.twoLayerBlack)} for the 2 Layer Black to ${rupees(p2000.threeLayerWhite)} for the 3 Layer White or Yellow, including GST. These are DORIS factory prices; prices at shops can differ. A 2,000 L tank gives two days of water to up to seven people at 135 L each, or five people at 200 L each. This uses the planning figures in Indian Standard IS 1172: 135 to 200 L per person per day for city homes with flush toilets. At 135 L each, a full tank lasts a family of six about 2.5 days. The round DORIS 3 Layer 2,000 L tank is 1,325 mm across and 1,564 mm high. When full it holds about two tonnes of water, so check that your roof slab or stand can carry it.`,
+    sections: [
+      {
+        heading: 'How much water does a household use?',
+        blocks: [
+          {
+            type: 'p',
+            text: 'IS 1172:1993 gives these planning figures for water supply in India:',
+          },
+          {
+            type: 'table',
+            caption: 'Planning figures for water supply in India, IS 1172:1993',
+            columns: ['Where', 'Litres per person per day'],
+            rows: [
+              ['Small towns, house connection, no flush toilets', '70–100'],
+              ['Towns of 20,000 to 1 lakh, with flush toilets', '100–150'],
+              [
+                'Cities over 1 lakh, with flush toilets',
+                '150–200, of which 45 L is for flushing. Can be reduced to 135 for EWS and LIG housing',
+              ],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'These are planning figures, and your household may use more or less. A water meter, or a note of how quickly the tank empties over a week, gives your real figure.',
+          },
+        ],
+      },
+      {
+        heading: 'Who is a 2,000 L tank enough for?',
+        blocks: [
+          {
+            type: 'p',
+            text: '**Tank size = people × litres per person per day × days of storage**',
+          },
+          {
+            type: 'p',
+            text: 'One day of storage is enough if your pump fills the tank every day. Plan for two days if mains water comes on alternate days, or if power cuts stop the pump.',
+          },
+          {
+            type: 'p',
+            text: 'For example, a family of six using 135 L each needs 810 L a day. One day of storage needs 810 L, so a 1,000 L tank is enough. Two days need 1,620 L, so a 2,000 L tank covers it. Two days of storage from 2,000 L means 1,000 L a day: up to 7 people at 135 L each, or 5 people at 200 L each.',
+          },
+          {
+            type: 'table',
+            caption: 'Daily use and how long a full 2,000 L tank lasts',
+            columns: [
+              'People',
+              'Daily use at 135 L each',
+              'Daily use at 200 L each',
+              'Days a full 2,000 L tank lasts at 135 L',
+              'Days at 200 L',
+            ],
+            rows: [
+              ['4', '540 L', '800 L', '3.7', '2.5'],
+              ['5', '675 L', '1,000 L', '3.0', '2.0'],
+              ['6', '810 L', '1,200 L', '2.5', '1.7'],
+              ['8', '1,080 L', '1,600 L', '1.9', '1.3'],
+              ['10', '1,350 L', '2,000 L', '1.5', '1.0'],
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Will it fit?',
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Outside size of the DORIS 2,000 L tank',
+            columns: ['DORIS 2,000 L tank', 'Outside size'],
+            rows: [
+              [
+                '[Premium 3 Layer, White](/products/overhead-water-tank) (round)',
+                '1,325 mm diameter × 1,564 mm high',
+              ],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'It covers a floor area of about 1.4 m² (worked out from the diameter). For the 2 Layer tanks, ask DORIS for the outside size. Leave room above the tank to open the lid and connect the pipes.',
+          },
+        ],
+      },
+      {
+        heading: 'Plan for the weight',
+        blocks: [
+          {
+            type: 'p',
+            text: 'A litre of water weighs about 1 kg, so a full 2,000 L tank holds about 2,000 kg (two tonnes) of water, plus the tank itself.',
+          },
+          {
+            type: 'ul',
+            items: [
+              'Ask a structural engineer or an experienced mason to confirm that the slab or stand can carry the load.',
+              'Place the tank on a firm, level base.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'One 2,000 L tank or two 1,000 L tanks?',
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Footprint compared, using DORIS published sizes',
+            columns: ['Option', 'Total storage', 'Tanks', 'Floor area of the tanks'],
+            rows: [
+              ['One 2,000 L (3 layer)', '2,000 L', '1 tank, 1,325 mm across, 1,564 mm high', 'about 1.4 m²'],
+              [
+                'Two 1,000 L (3 layer)',
+                '2,000 L',
+                '2 tanks, each 1,080 mm across, 1,180 mm high',
+                'about 1.8 m²',
+              ],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'One large tank needs less floor area for the storage it gives and fewer pipe connections. Two smaller tanks are lower and lighter one at a time, and one can be cleaned while the other stays in use.',
+          },
+          {
+            type: 'p',
+            text: `The price is the same in White or Yellow, Black and Blue: one 2,000 L tank costs what two 1,000 L tanks cost (White or Yellow ${rupees(p2000.threeLayerWhite)} against 2 × ${rupees(premium1000.threeLayerWhite)}). In Brown, one 2,000 L tank is ${rupees(p2000.twoLayerBrown)} against ${rupees(2 * premium1000.twoLayerBrown)} for two 1,000 L tanks. These are DORIS factory prices; prices at shops can differ. See the [1,000 litre guide](/guides/1000-litre-water-tank-size-guide).`,
+          },
+        ],
+      },
+      {
+        heading: '1,500 L, 2,000 L or 3,000 L?',
+        blocks: [
+          {
+            type: 'p',
+            text: 'At 135 L per person per day:',
+          },
+          {
+            type: 'ul',
+            items: [
+              '1,500 L lasts a family of six about 1.9 days, or a family of eight about 1.4 days.',
+              '2,000 L lasts a family of six about 2.5 days, or a family of eight about 1.9 days.',
+              '3,000 L lasts a family of six about 3.7 days, or a family of eight about 2.8 days.',
+            ],
+          },
+          {
+            type: 'p',
+            text: `With the 3 Layer White or Yellow prices: 1,500 L is ${rupees(p1500.threeLayerWhite)}, 2,000 L is ${rupees(p2000.threeLayerWhite)} and 3,000 L is ${rupees(p3000.threeLayerWhite)}. These are DORIS factory prices; prices at shops can differ. For flats and larger buildings, see the [5,000 litre guide](/guides/5000-litre-water-tank). For a smaller household, see the [500 litre guide](/guides/500-litre-water-tank).`,
+          },
+        ],
+      },
+      {
+        heading: 'Which DORIS tanks come in 2,000 L?',
+        blocks: [
+          {
+            type: 'p',
+            text: 'The 2,000 L size is made as the Premium 3 Layer and the Premium 2 Layer. The Easy Clean comes in 1,000 L. The Cool Tank, 4 Layer Foam and Capsule come in 1,000 L and 1,500 L. None of them comes in 2,000 L.',
+          },
+          {
+            type: 'table',
+            caption: 'DORIS tanks available in 2,000 L',
+            columns: ['Tank', 'Colours'],
+            rows: [
+              ['[Premium 3 Layer](/products/overhead-water-tank)', 'White or Yellow'],
+              [
+                'Premium 2 Layer',
+                '[Black](/products/black-2-layer-tank), [Blue](/products/blue-2-layer-tank) or Brown',
+              ],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Every tank in this table:',
+          },
+          {
+            type: 'ul',
+            items: [
+              'Moulded from 100% virgin, food-grade LLDPE, with a UV-stabilised outer layer.',
+              '10-year replacement guarantee. Terms are on the DORIS guarantee card.',
+              'Made by DORIS in Manjeri, Kerala.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: '2,000 litre water tank price',
+        blocks: [
+          {
+            type: 'table',
+            caption: `DORIS 2,000 L water tank prices, including GST, from ${priceListEffectiveDate}`,
+            columns: ['DORIS 2,000 L tank', 'Price'],
+            rows: [
+              ['[Premium 2 Layer, Black](/products/black-2-layer-tank)', rupees(p2000.twoLayerBlack)],
+              ['[Premium 2 Layer, Blue](/products/blue-2-layer-tank)', rupees(p2000.twoLayerBlue)],
+              ['Premium 2 Layer, Brown', rupees(p2000.twoLayerBrown)],
+              ['[Premium 3 Layer, White or Yellow](/products/overhead-water-tank)', rupees(p2000.threeLayerWhite)],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'These are DORIS factory prices. Prices at shops can differ. Prices can change; call or WhatsApp DORIS on 095628 45000 to confirm before ordering.',
+          },
+          {
+            type: 'p',
+            text: 'For other sizes, see the [DORIS water tank price list](/guides/water-tank-price-list). To choose between tank types, see [Which water tank should I buy?](/guides/which-water-tank-to-buy).',
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is the price of a 2,000 litre water tank?',
+        answer: `A DORIS Premium 2,000 L tank costs from ${rupees(p2000.twoLayerBlack)} for the 2 Layer Black to ${rupees(p2000.threeLayerWhite)} for the 3 Layer White or Yellow, including GST. The 2 Layer Blue is ${rupees(p2000.twoLayerBlue)} and the 2 Layer Brown is ${rupees(p2000.twoLayerBrown)}. These are DORIS factory prices; prices at shops can differ.`,
+      },
+      {
+        question: 'Is a 2,000 litre tank enough for a family of six?',
+        answer: 'Yes, for two days. At 135 L per person per day, a family of six uses 810 L, so a full 2,000 L tank lasts about 2.5 days.',
+      },
+      {
+        question: 'Is one 2,000 litre tank cheaper than two 1,000 litre tanks?',
+        answer: `It costs the same in White or Yellow, Black and Blue: one 2,000 L tank is the price of two 1,000 L tanks. In Brown, one 2,000 L tank is ${rupees(p2000.twoLayerBrown)} against ${rupees(2 * premium1000.twoLayerBrown)} for two 1,000 L tanks. These are DORIS factory prices; prices at shops can differ.`,
+      },
+      {
+        question: 'How heavy is a full 2,000 litre tank?',
+        answer: 'About two tonnes of water plus the tank. Have the roof slab or stand checked before you install it.',
+      },
+      {
+        question: 'What size is a 2,000 litre tank?',
+        answer: 'The round DORIS 3 Layer tank is 1,325 mm in diameter and 1,564 mm high. For the 2 Layer tanks, ask DORIS for the outside size.',
+      },
+    ],
+    sources: [
+      is1172Source,
+      'DORIS product pages: dimension tables',
+      priceSheetSource,
+    ],
   },
 ]
 
