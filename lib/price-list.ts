@@ -90,15 +90,19 @@ const septicSeries: Record<string, string> = {
 }
 
 /** GEO-058: the two product pages whose prices exclude installation and excavation. */
-export const isSepticPriceSlug = (slug: string) => slug in septicSeries
+export const isSepticPriceSlug = (slug: string) => Object.prototype.hasOwnProperty.call(septicSeries, slug)
+
+/** Own keys only, so names such as 'constructor' are not product slugs. */
+const own = <T,>(table: Record<string, T>, slug: string) => (Object.prototype.hasOwnProperty.call(table, slug) ? table[slug] : undefined)
 
 const septicRows = (slug: string) => septicPrices.filter(({ model }) => model.startsWith(septicSeries[slug]))
 
 /** GEO-058: the priced sizes or models shown on a product page, in the order of the price list. */
 export function productPrices(slug: string): ProductPrice[] {
-  const column = premiumColumns[slug]
+  const column = own(premiumColumns, slug)
   if (column) return premiumPrices.map((row) => ({ label: litresLabel(row.litres), price: row[column] }))
-  const other = otherTankPrices.find(({ name }) => name === otherTankNames[slug])
+  const otherName = own(otherTankNames, slug)
+  const other = otherName ? otherTankPrices.find(({ name }) => name === otherName) : undefined
   if (other) {
     return [
       { label: litresLabel(1000), price: other.litres1000 },
@@ -121,7 +125,7 @@ export function lowestProductPrice(slug: string): ProductPrice | undefined {
 export function productPriceSentence(slug: string): string | undefined {
   const entries = productPrices(slug)
   if (!entries.length) return undefined
-  if (slug in otherTankNames) {
+  if (own(otherTankNames, slug)) {
     return `${entries.map(({ label, price }) => `${rupees(price)} for ${label}`).join(' and ')}, including GST.`
   }
   const byPrice = [...entries].sort((a, b) => a.price - b.price)

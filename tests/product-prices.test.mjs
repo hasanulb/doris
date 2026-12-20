@@ -92,6 +92,10 @@ test('productPrices returns the C1 entries for the nine pages, each a figure in 
 test('an unknown slug has no prices', () => {
   assert.deepEqual(productPrices('unknown-tank'), [])
   assert.deepEqual(productPrices(''), [])
+  for (const name of ['constructor', 'toString', '__proto__', 'hasOwnProperty']) {
+    assert.deepEqual(productPrices(name), [], name)
+    assert.equal(productPriceSentence(name), undefined, name)
+  }
   assert.equal(productPriceSentence('unknown-tank'), undefined)
   assert.equal(productPriceFaqAnswer('unknown-tank', phone), undefined)
 })
