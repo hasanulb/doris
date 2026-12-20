@@ -68,3 +68,84 @@ export function rupees(price: number) {
 export function litresLabel(litres: number) {
   return `${grouped(litres)} L`
 }
+
+/** GEO-058: one priced size or model on a product page. */
+export type ProductPrice = { label: string; price: number }
+
+const premiumColumns: Record<string, 'threeLayerWhite' | 'twoLayerBlack' | 'twoLayerBlue'> = {
+  'overhead-water-tank': 'threeLayerWhite',
+  'black-2-layer-tank': 'twoLayerBlack',
+  'blue-2-layer-tank': 'twoLayerBlue',
+}
+
+const otherTankNames: Record<string, string> = {
+  'capsule-tank': 'Premium Capsule 3 Layer, White',
+  'four-layer-foam-tank': 'Premium 4 Layer Foam (50 mm PUF), White',
+  'cool-tank': 'Cool Tank, 4 layer, White',
+}
+
+const septicSeries: Record<string, string> = {
+  'septic-tank': 'D Series ',
+  'septic-tank-ug-series': 'UG Series ',
+}
+
+/** GEO-058: the two product pages whose prices exclude installation and excavation. */
+export const isSepticPriceSlug = (slug: string) => slug in septicSeries
+
+const septicRows = (slug: string) => septicPrices.filter(({ model }) => model.startsWith(septicSeries[slug]))
+
+/** GEO-058: the priced sizes or models shown on a product page, in the order of the price list. */
+export function productPrices(slug: string): ProductPrice[] {
+  const column = premiumColumns[slug]
+  if (column) return premiumPrices.map((row) => ({ label: litresLabel(row.litres), price: row[column] }))
+  const other = otherTankPrices.find(({ name }) => name === otherTankNames[slug])
+  if (other) {
+    return [
+      { label: litresLabel(1000), price: other.litres1000 },
+      { label: litresLabel(1500), price: other.litres1500 },
+    ]
+  }
+  if (slug === 'easy-clean-tank') return easyCleanPrices.map(({ standHeight, price }) => ({ label: `${standHeight} stand`, price }))
+  if (isSepticPriceSlug(slug)) {
+    return septicRows(slug).map(({ model, price }) => ({ label: model.slice(septicSeries[slug].length), price }))
+  }
+  return []
+}
+
+/** GEO-058: the lowest-priced size or model, used for the Offer in the product data. */
+export function lowestProductPrice(slug: string): ProductPrice | undefined {
+  return productPrices(slug).reduce<ProductPrice | undefined>((low, entry) => (!low || entry.price < low.price ? entry : low), undefined)
+}
+
+/** GEO-058: the price sentence on a product page, e.g. 'From ₹4,425 for 500 L to ₹39,500 for 5,000 L, including GST.' */
+export function productPriceSentence(slug: string): string | undefined {
+  const entries = productPrices(slug)
+  if (!entries.length) return undefined
+  if (slug in otherTankNames) {
+    return `${entries.map(({ label, price }) => `${rupees(price)} for ${label}`).join(' and ')}, including GST.`
+  }
+  const byPrice = [...entries].sort((a, b) => a.price - b.price)
+  const low = byPrice[0]
+  const high = byPrice[byPrice.length - 1]
+  const describe = ({ label }: ProductPrice) => {
+    if (slug === 'easy-clean-tank') return `with a ${label}`
+    if (isSepticPriceSlug(slug)) {
+      const row = septicRows(slug).find(({ model }) => model.endsWith(` ${label}`))
+      return `for the ${label} (${row?.dailyFlushes} flushes a day)`
+    }
+    return `for ${label}`
+  }
+  return `From ${rupees(low.price)} ${describe(low)} to ${rupees(high.price)} ${describe(high)}, including GST.`
+}
+
+/** GEO-058: the notes under the price sentence, before the price list link. */
+export const factoryPriceNote = 'These are DORIS factory prices; prices at shops can differ.'
+export const septicExclusionNote = 'Installation and excavation are not included.'
+
+/** GEO-058: the answer to "What is the price of the …?" on a product page. */
+export function productPriceFaqAnswer(slug: string, phoneDisplay: string): string | undefined {
+  const sentence = productPriceSentence(slug)
+  if (!sentence) return undefined
+  const exclusion = isSepticPriceSlug(slug) ? ` ${septicExclusionNote}` : ''
+  return `${sentence} ${factoryPriceNote}${exclusion} Prices can change; call or WhatsApp DORIS on ${phoneDisplay} to confirm before ordering.`
+}

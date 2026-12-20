@@ -1,3 +1,4 @@
+import { lowestProductPrice, productPriceFaqAnswer } from '@/lib/price-list'
 import { productMaterial } from '@/lib/product-material'
 import { formatLitres, sizeSummary, type Product, type ProductFaq } from '@/lib/products'
 
@@ -75,10 +76,16 @@ export function getProductFaqs(product: Product): ProductFaq[] {
 
   faqs.push(...(product.faqs ?? []))
 
-  faqs.push({
-    question: `How do I get a price for the ${product.name}?`,
-    answer: `Call or WhatsApp DORIS on ${dorisContact.phoneDisplay}, email ${dorisContact.email}, or send an enquiry from the DORIS website with the capacity you need and your location.`,
-  })
+  // GEO-058: a product with prices answers the price question; one without keeps the enquiry answer.
+  const priceAnswer = productPriceFaqAnswer(product.slug, dorisContact.phoneDisplay)
+  faqs.push(
+    priceAnswer
+      ? { question: `What is the price of the ${product.name}?`, answer: priceAnswer }
+      : {
+          question: `How do I get a price for the ${product.name}?`,
+          answer: `Call or WhatsApp DORIS on ${dorisContact.phoneDisplay}, email ${dorisContact.email}, or send an enquiry from the DORIS website with the capacity you need and your location.`,
+        },
+  )
 
   return faqs
 }
@@ -91,6 +98,8 @@ export function getProductJsonLd(product: Product) {
     { '@type': 'PropertyValue', name: 'Available sizes', value: sizeSummary(product) },
     { '@type': 'PropertyValue', name: 'Resin grade', value: productMaterial.name },
   ].filter(Boolean)
+  // GEO-058: one Offer, for the lowest-priced size or model, which the Price block shows.
+  const lowest = lowestProductPrice(product.slug)
 
   return {
     '@context': 'https://schema.org',
@@ -109,6 +118,17 @@ export function getProductJsonLd(product: Product) {
         brand: { '@type': 'Brand', name: 'DORIS' },
         manufacturer: { '@id': organization['@id'] },
         additionalProperty,
+        ...(lowest
+          ? {
+              offers: {
+                '@type': 'Offer',
+                name: `${product.name}, ${lowest.label}`,
+                price: lowest.price,
+                priceCurrency: 'INR',
+                url,
+              },
+            }
+          : {}),
       },
       organization,
       {

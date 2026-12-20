@@ -9,6 +9,7 @@ import { ProductMaterialSection } from '@/components/product-material-section'
 import { getGoogleReviewsConfig } from '@/lib/google-reviews-server'
 import { productGuideSlugs } from '@/lib/guide-links'
 import { guides } from '@/lib/guides'
+import { factoryPriceNote, isSepticPriceSlug, productPriceSentence, septicExclusionNote } from '@/lib/price-list'
 import { productLanguageAlternates } from '@/lib/product-language'
 import { productMaterial } from '@/lib/product-material'
 import { dorisContact, getProductFaqs, getProductJsonLd, jsonLdScript } from '@/lib/product-structured-data'
@@ -73,6 +74,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   if (!product) notFound()
   const { feature } = product
   const faqs = getProductFaqs(product)
+  const priceSentence = productPriceSentence(product.slug)
   const related = products
     .filter((p) => p.category === product.category && p.slug !== product.slug)
     .slice(0, 3)
@@ -161,6 +163,21 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                   </div>
                 ))}
               </dl>
+
+              {priceSentence && (
+                <section aria-labelledby="price-heading" className="mt-4 rounded-3xl border border-[#e2e6e5] bg-white p-6">
+                  <h2 id="price-heading" className="text-xs font-semibold uppercase tracking-[0.12em] text-[#6e6e73]">Price</h2>
+                  <p className="mt-1 font-semibold leading-snug">{priceSentence}</p>
+                  <p className="mt-3 text-sm text-[#515154]">
+                    {factoryPriceNote}
+                    {isSepticPriceSlug(product.slug) && ` ${septicExclusionNote}`} The{' '}
+                    <Link href="/guides/water-tank-price-list" prefetch={false} className="font-medium text-[#00584e] underline underline-offset-2 hover:text-[#003e37]">
+                      DORIS price list
+                    </Link>{' '}
+                    has every size and model.
+                  </p>
+                </section>
+              )}
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link data-doris-contact="enquiry_link" data-doris-placement="product_hero" className="geo031-button" href="/#contact">Enquire about this tank</Link>
