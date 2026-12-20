@@ -298,6 +298,8 @@ export const products: Product[] = [
     heroImage: '/products/doris-cool-tank.webp',
     heroImageAlt: 'White DORIS Cool Tank with green DORIS branding and the Cool Tank label',
     heroImageDimensions: { width: 1402, height: 1122 },
+    // GEO-059: sizes approved by Management (GEO-051 gate C6, 18 December 2026). Prices are in lib/price-list.ts.
+    capacities: [1000, 1500],
     merits: [
       'Cooling layer designed to limit changes in water temperature in hot conditions.',
       'Black middle layer blocks light, which helps inhibit algae growth.',

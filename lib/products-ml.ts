@@ -2,6 +2,7 @@
 // (growth/GEO-048/GEO-048_malayalam_pages_approved.md, review doc revision 18, 15 Dec 2026).
 // Do not edit or translate by hand: change the approved doc and regenerate, so the wording stays exact.
 // GEO-053 (17 Dec 2026): the 2-layer 5,000 L size table was added by hand from the approved labels and numbers (spec section 4).
+// GEO-059 (20 Dec 2026): the Cool Tank size line was added by hand from the approved heading and numbers.
 
 export type MlBlock =
   | { type: 'table'; heading: string; columns: string[]; rows: string[][] }
@@ -229,6 +230,11 @@ export const mlProducts: MlProduct[] = [
       "text": "ടാങ്ക് അടച്ചിരിക്കുമ്പോൾ മാത്രമേ ലെയറുകൾ വെളിച്ചം തടയൂ. മൂടി അടച്ചുവെക്കുക, പരിശോധനയ്ക്ക് എത്താവുന്ന സ്ഥലത്ത് ടാങ്ക് വെക്കുക."
     },
     "blocks": [
+      {
+        "type": "inline",
+        "heading": "ലഭ്യമായ അളവുകൾ",
+        "text": "1,000, 1,500 ലിറ്റർ"
+      },
       {
         "type": "ordered",
         "heading": "നാല് ലെയറുകൾ ഓരോന്നും എന്ത് ചെയ്യുന്നു",

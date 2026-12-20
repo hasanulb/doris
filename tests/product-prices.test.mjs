@@ -59,7 +59,7 @@ const offers = {
 
 // FAQ counts on main before GEO-058 (C3): they must not change.
 const faqCounts = {
-  'overhead-water-tank': 5, 'black-2-layer-tank': 5, 'blue-2-layer-tank': 5, 'cool-tank': 3, 'four-layer-foam-tank': 4,
+  'overhead-water-tank': 5, 'black-2-layer-tank': 5, 'blue-2-layer-tank': 5, 'cool-tank': 4 /* GEO-059 added the capacities question */, 'four-layer-foam-tank': 4,
   'capsule-tank': 6, 'easy-clean-tank': 8, 'septic-tank': 6, 'septic-tank-ug-series': 6,
 }
 
