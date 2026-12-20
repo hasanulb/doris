@@ -51,6 +51,15 @@ test('"sewage" appears once, in one FAQ question on the septic size guide', () =
   assert.deepEqual(hits, [['septic-tank-size-guide', 'Is a septic tank the same as a sewage tank?']])
 })
 
+test('GEO-061: "steel" appears in one guide only, and in no product', () => {
+  const guideHits = guides.filter((item) => strings(item).some((s) => /steel/i.test(s))).map(({ slug }) => slug)
+  assert.deepEqual(guideHits, ['plastic-vs-steel-water-tank'])
+  // On main the "steel stand" image texts are in lib/districts.ts and the home page, not in lib/products.ts.
+  const productHits = products.flatMap((item) => strings(item).filter((s) => /steel/i.test(s) && !/steel stand/i.test(s)).map(() => item.slug))
+  assert.deepEqual(productHits, [])
+  assert.deepEqual(products.filter((item) => strings(item).some((s) => /steel/i.test(s))).map(({ slug }) => slug), [])
+})
+
 test('"readymade" appears only on the plastic-or-concrete guide and the two septic product pages', () => {
   const where = [...guides, ...products].filter((item) => strings(item).some((s) => /ready-?made/i.test(s))).map(({ slug }) => slug)
   assert.deepEqual(where.sort(), ['plastic-vs-concrete-septic-tank', 'septic-tank', 'septic-tank-ug-series'])
