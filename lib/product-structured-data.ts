@@ -125,6 +125,9 @@ export function getProductJsonLd(product: Product) {
                 name: `${product.name}, ${lowest.label}`,
                 price: lowest.price,
                 priceCurrency: 'INR',
+                // GEO-065: Management confirmed on 21 Dec 2026 that the item each Offer describes (the lowest-priced
+                // entry) is kept in stock. Only the 5,000 L tanks are made to order; tests fail if one becomes the Offer.
+                availability: 'https://schema.org/InStock',
                 url,
               },
             }

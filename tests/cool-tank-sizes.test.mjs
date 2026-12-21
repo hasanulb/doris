@@ -77,7 +77,7 @@ test('built pages: sizes on the Cool Tank pages, and no "Ask DORIS for sizes"', 
   const productNode = nodes.find((n) => n['@type'] === 'Product')
   assert.equal(productNode.additionalProperty.find((p) => p.name === 'Available sizes').value, '1,000 L and 1,500 L')
   assert.deepEqual(productNode.offers, {
-    '@type': 'Offer', name: 'Cool Tank, 1,000 L', price: 10000, priceCurrency: 'INR', url: 'https://www.dorisglobal.com/products/cool-tank',
+    '@type': 'Offer', name: 'Cool Tank, 1,000 L', price: 10000, priceCurrency: 'INR', availability: 'https://schema.org/InStock', url: 'https://www.dorisglobal.com/products/cool-tank',
   })
   assert.ok(visibleText(html).includes('₹10,000 for 1,000 L and ₹15,000 for 1,500 L, including GST.'))
 
