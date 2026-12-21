@@ -161,6 +161,12 @@ export const districts: District[] = [
         answer:
           "Yes. The shops listed under 'Where to buy' on this page sell DORIS tanks. Call the shop to check stock, or buy direct from the factory in Manjeri by phone or WhatsApp on +91 95628 45000.",
       },
+      // GEO-067: septic tanks (Management, 21 Dec 2026).
+      {
+        question: 'Where can I buy a septic tank in Malappuram?',
+        answer:
+          "Directly from the DORIS factory in Manjeri, which delivers to the towns listed on this page, or from a shop that sells DORIS. Call the shop first to check it has the septic tank you need.",
+      },
     ],
     malayalamSummary:
       'മലപ്പുറം ജില്ലയിലെ മഞ്ചേരിയിലാണ് DORIS വാട്ടർ ടാങ്കുകൾ നിർമ്മിക്കുന്നത്. മഞ്ചേരി, മലപ്പുറം, പെരിന്തൽമണ്ണ, തിരൂർ, നിലമ്പൂർ, കൊണ്ടോട്ടി, കോട്ടക്കൽ, പൊന്നാനി എന്നിവിടങ്ങളിലേക്ക് ഫാക്ടറിയിൽ നിന്ന് നേരിട്ട് ഡെലിവറി ചെയ്യുന്നു. മഞ്ചേരി, മലപ്പുറം, നിലമ്പൂർ, കൊണ്ടോട്ടി എന്നിവിടങ്ങളിൽ ടാങ്ക് ഫിറ്റിംഗും ചെയ്തു കൊടുക്കുന്നു. ടാങ്കിന്റെ അളവും ഡെലിവറിയും അറിയാൻ WhatsApp-ൽ ഞങ്ങളെ ബന്ധപ്പെടുക.',
@@ -235,6 +241,12 @@ export const districts: District[] = [
         answer:
           'Yes. Call or WhatsApp DORIS on +91 95628 45000. Delivery is direct to Kozhikode, Feroke, Ramanattukara, Vadakara and Narikkuni.',
       },
+      // GEO-067: septic tanks (Management, 21 Dec 2026).
+      {
+        question: 'Where can I buy a septic tank in Kozhikode?',
+        answer:
+          'DORIS delivers directly from its factory in Manjeri to Kozhikode, Feroke, Ramanattukara, Vadakara and Narikkuni. You can also ask at a shop that sells DORIS; call first to check it has the septic tank you need.',
+      },
     ],
     // Approved by Management as written, 15 Dec 2026 (spec section 7).
     malayalamSummary:
@@ -246,6 +258,8 @@ export const districts: District[] = [
     // say or imply direct or free delivery, or that DORIS or a dealer installs tanks in the district.
     // The shop count follows the dealer array; the per-town breakdown and Malayalam are fixed text
     // (tests/districts.test.mjs fails if the array no longer matches them).
+    // GEO-067 exception (Management, 21 Dec 2026): septic tanks only, DORIS delivers direct and free within a
+    // week. That wording is allowed only in the septic FAQ answer; never for water tanks.
     slug: 'kannur',
     name: 'Kannur',
     metaTitle: `Water Tanks in Kannur: ${kannurDealers.length} Shops Selling DORIS | DORIS`,
@@ -282,6 +296,12 @@ export const districts: District[] = [
         question: 'Which DORIS tanks can I get in Kannur?',
         answer:
           'Ask the shop which tanks and sizes it keeps. The full range, with sizes for each tank, is on the products page.',
+      },
+      // GEO-067: septic tanks (Management, 21 Dec 2026).
+      {
+        question: 'Where can I buy a septic tank in Kannur?',
+        answer:
+          'In Kannur district, DORIS tanks are supplied through the shops listed on this page. Call the shop to check it has the septic tank you need. DORIS also delivers septic tanks to Kannur district directly from its factory in Manjeri, free of charge, within a week of the order. Call DORIS on 095628 45000.',
       },
     ],
     // Approved by Management as written, 18 Dec 2026 (GEO-051 ticket section 5).
@@ -327,6 +347,12 @@ export const districts: District[] = [
       {
         question: 'Can I speak to DORIS directly?',
         answer: 'Yes. Call or WhatsApp DORIS on +91 95628 45000.',
+      },
+      // GEO-067: septic tanks (Management, 21 Dec 2026).
+      {
+        question: 'Where can I buy a septic tank in Kasaragod?',
+        answer:
+          'In Kasaragod district, DORIS tanks are supplied through the shops listed on this page. Call the shop to check it has the septic tank you need. DORIS also delivers septic tanks to Kasaragod district directly from its factory in Manjeri, free of charge, within a week of the order. Call DORIS on 095628 45000.',
       },
     ],
     // Approved by Management as written, 18 Dec 2026 (GEO-051 ticket section 5). The count follows the array.

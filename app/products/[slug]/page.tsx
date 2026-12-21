@@ -15,6 +15,7 @@ import { productMaterial } from '@/lib/product-material'
 import { dorisContact, getProductFaqs, getProductJsonLd, jsonLdScript } from '@/lib/product-structured-data'
 import { getProductBySlug, hasPremiumClaims, products, sizeSummary, type SpecFootnote } from '@/lib/products'
 import { getMlProductBySlug, mlLabels } from '@/lib/products-ml'
+import { septicHub, septicHubLinkText } from '@/lib/septic-tanks'
 
 const hoppySizes = {
   'hoppy-measuring': { width: 213, height: 440 },
@@ -176,6 +177,14 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                     </Link>{' '}
                     has every size and model.
                   </p>
+                  {isSepticPriceSlug(product.slug) && (
+                    // GEO-067: link to the septic tanks page.
+                    <p className="mt-2 text-sm">
+                      <Link href={septicHub.path} prefetch={false} className="font-medium text-[#00584e] underline underline-offset-2 hover:text-[#003e37]">
+                        {septicHubLinkText}
+                      </Link>
+                    </p>
+                  )}
                 </section>
               )}
 

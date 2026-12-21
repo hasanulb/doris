@@ -88,7 +88,7 @@ test('no banned words', () => {
 
 test('internal links point to sitemap pages; the six external sources are https', () => {
   const locs = new Set([...readFileSync(join('public', 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => loc))
-  assert.equal(locs.size, 38)
+  assert.ok(locs.size >= 38) // GEO-061 made 38; GEO-067 adds /septic-tanks (pinned in tests/septic-tanks.test.mjs)
   assert.ok(locs.has(`https://www.dorisglobal.com/guides/${slug}`))
   const hrefs = strings(guide).flatMap((t) => [...t.matchAll(/\]\(([^)]+)\)/g)].map(([, href]) => href))
   const internal = hrefs.filter((href) => href.startsWith('/'))

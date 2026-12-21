@@ -537,9 +537,10 @@ export const products: Product[] = [
     description:
       'The DORIS D Series is a heavy-duty polyethylene septic tank made by DORIS in Manjeri, Kerala. It comes in three sizes rated by daily flushes: D3 (15–20 flushes, 2,150 mm long, 700 mm diameter), D2 (25–35 flushes) and D1 (35–45 flushes, 2,500 mm long, 850 mm diameter). Every model has two 400 mm manholes.',
     pageMetadata: {
-      title: 'DORIS D Series Heavy Duty Septic Tank | 15 to 45 Flushes',
+      // GEO-067 (Management, 21 Dec 2026).
+      title: 'Plastic Septic Tank, D Series: 15 to 45 Flushes | DORIS',
       description:
-        'DORIS D Series polyethylene septic tanks in three sizes, from 15–20 to 35–45 flushes. Compare length, diameter and manhole sizes for each model.',
+        'Readymade plastic septic tank made by DORIS in Manjeri, Kerala. Heavy-duty D Series in three sizes, from 15–20 to 35–45 flushes a day. Sizes and prices.',
     },
     highlights: ['3 sizes', '15 to 45 flushes', '2 manholes'],
     bestFor: [
@@ -599,9 +600,10 @@ export const products: Product[] = [
     description:
       'As the name suggests, DORIS Polyethylene Septic Tanks are made of polyethylene in a single moulding. The unique size and 3 chamber design of DORIS Polyethylene Septic Tanks play a very important role in processing waste. There are two manholes provided for convenience. The high wall thickness withstands the load and pressure of the earth to a great extent. Being lightweight, it is very easy to transport and install. These septic tanks are made from salt-resistant, non-degradable plastic. Hence, they are more suitable in saline areas. All that has to be done when fitting the tank is to connect the drain line to the inlet and the outlet to the soak pit. Cover the manholes with the lids provided and the tank is ready to use.',
     pageMetadata: {
-      title: 'DORIS UG Series Underground Septic Tank | 3-Chamber',
+      // GEO-067 (Management, 21 Dec 2026).
+      title: 'Underground Plastic Septic Tank, 3-Chamber UG Series | DORIS',
       description:
-        'Single-moulded, three-chamber polyethylene septic tank from DORIS, Kerala. Salt-resistant for saline areas. Compare dimensions and manhole sizes for UGS 1 to UGS 4.',
+        'Readymade three-chamber plastic septic tank made by DORIS in Manjeri, Kerala. Single-moulded UG Series, salt-resistant for saline areas, for 25 to 80 flushes a day.',
     },
     highlights: ['3 chambers', 'Single moulding', 'Salt-resistant'],
     bestFor: [

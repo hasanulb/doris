@@ -6,6 +6,7 @@ import type { ReactNode } from 'react'
 
 import { getGuideBySlug, guides, guidesReviewedDate, type GuideBlock } from '@/lib/guides'
 import { dorisContact, jsonLdScript, organization, siteOrigin } from '@/lib/product-structured-data'
+import { septicHub, septicHubLinkText } from '@/lib/septic-tanks'
 
 type GuidePageProps = {
   params: Promise<{ slug: string }>
@@ -269,6 +270,15 @@ export default async function GuidePage({ params }: GuidePageProps) {
               <h2 id="malayalam-heading" className="text-2xl font-semibold tracking-tight sm:text-[1.75rem]">Summary in Malayalam</h2>
               <p lang="ml" className="text-[1.0625rem] leading-loose text-[#1d1d1f]">{guide.malayalamSummary}</p>
             </section>
+          ) : null}
+
+          {(septicHub.guideSlugs as readonly string[]).includes(guide.slug) ? (
+            // GEO-067: the three septic guides link to the septic tanks page. No guide text changes.
+            <p>
+              <Link href={septicHub.path} prefetch={false} className="font-semibold text-[#00584e] underline-offset-4 hover:underline">
+                {septicHubLinkText} <span aria-hidden="true">→</span>
+              </Link>
+            </p>
           ) : null}
 
           <section aria-labelledby="sources-heading" className="space-y-4">
