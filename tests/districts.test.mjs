@@ -99,9 +99,15 @@ test('"install" appears only in the fixed lines that say DORIS does not install 
   }
 })
 
-test('no delivery wording, no delivery towns and no photos on either page', () => {
+// GEO-067 (Management, 21 Dec 2026): in Kannur and Kasaragod, DORIS delivers septic tanks only, direct and free within a
+// week. That wording is allowed in exactly one FAQ answer per district; water-tank text still has no delivery wording.
+const septicDeliveryAnswer = (name) =>
+  `In ${name} district, DORIS tanks are supplied through the shops listed on this page. Call the shop to check it has the septic tank you need. DORIS also delivers septic tanks to ${name} district directly from its factory in Manjeri, free of charge, within a week of the order. Call DORIS on 095628 45000.`
+
+test('no delivery wording (apart from the GEO-067 septic answer), no delivery towns and no photos on either page', () => {
   for (const d of newPages) {
-    for (const text of pageText(d)) assert.doesNotMatch(text, /deliver|free/i, `${d.slug}: ${text}`)
+    for (const text of pageText(d).filter((t) => t !== septicDeliveryAnswer(d.name))) assert.doesNotMatch(text, /deliver|free/i, `${d.slug}: ${text}`)
+    assert.equal(d.faqs.filter(({ answer }) => answer === septicDeliveryAnswer(d.name)).length, 1, d.slug)
     assert.deepEqual(d.deliveryTowns, [], d.slug)
     assert.equal(d.dealerLed.deliveryText, undefined, d.slug)
     assert.equal(d.dealerLed.dealerPhotos, undefined, d.slug)

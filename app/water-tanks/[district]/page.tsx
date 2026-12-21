@@ -8,6 +8,7 @@ import { districts, getDistrictBySlug, type DistrictDealer, type DistrictPhoto }
 import { guides } from '@/lib/guides'
 import { dorisContact, jsonLdScript, organization, siteOrigin } from '@/lib/product-structured-data'
 import { products } from '@/lib/products'
+import { districtSepticSentence, septicHub } from '@/lib/septic-tanks'
 
 type DistrictPageProps = {
   params: Promise<{ district: string }>
@@ -331,7 +332,9 @@ export default async function DistrictPage({ params }: DistrictPageProps) {
               </ul>
             </div>
             <div>
-              <h3 className="text-xl font-semibold">Septic tanks</h3>
+              {/* GEO-067: septic heading, sentence and link to /septic-tanks (Management, 21 Dec 2026). */}
+              <h3 className="text-xl font-semibold">Septic tanks in {district.name}</h3>
+              <p className="mt-2 leading-relaxed text-[#515154]">{districtSepticSentence}</p>
               <ul className="mt-4 space-y-3">
                 {septicTanks.map((product) => (
                   <li key={product.slug}>
@@ -342,6 +345,11 @@ export default async function DistrictPage({ params }: DistrictPageProps) {
                   </li>
                 ))}
               </ul>
+              <p className="mt-4">
+                <Link href={septicHub.path} prefetch={false} className="font-semibold text-[#00584e] underline-offset-4 hover:underline">
+                  Septic tank sizes and prices <span aria-hidden="true">→</span>
+                </Link>
+              </p>
               {district.septicPhoto ? (
                 <Photo photo={district.septicPhoto} sizes="(min-width: 1024px) 50vw, 100vw" className="mt-6" />
               ) : null}

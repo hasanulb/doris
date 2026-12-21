@@ -133,14 +133,20 @@ test('product pages name the Easy Clean stand heights and the extra colours', ()
   assert.match(product('blue-2-layer-tank').description, /The Premium 2 Layer is also made in brown, in all seven sizes\.$/)
 })
 
-test('Malappuram and Kozhikode say delivery is free across the district; no other district does', () => {
+// GEO-067 (Management, 21 Dec 2026): in Kannur and Kasaragod, DORIS delivers septic tanks only, direct and free within a
+// week. That wording is allowed in exactly one FAQ answer per district; water-tank text still has no delivery wording.
+const septicDeliveryAnswer = (name) =>
+  `In ${name} district, DORIS tanks are supplied through the shops listed on this page. Call the shop to check it has the septic tank you need. DORIS also delivers septic tanks to ${name} district directly from its factory in Manjeri, free of charge, within a week of the order. Call DORIS on 095628 45000.`
+
+test('Malappuram and Kozhikode say delivery is free across the district; no other district does, apart from the GEO-067 septic answer', () => {
   const district = (slug) => districts.find((d) => d.slug === slug)
   assert.equal(district('malappuram').deliveryNote, 'Delivery is free anywhere in Malappuram district.')
   assert.match(district('kozhikode').dealerLed.deliveryText, / Delivery is free anywhere in Kozhikode district\.$/)
   for (const d of districts.filter(({ slug }) => !['malappuram', 'kozhikode'].includes(slug))) {
     // Text values only: field names such as deliveryTowns are not page text.
     const values = (v) => (typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(values) : [])
-    for (const text of values(d)) assert.doesNotMatch(text, /deliver|free/i, `${d.slug}: ${text}`)
+    for (const text of values(d).filter((t) => t !== septicDeliveryAnswer(d.name))) assert.doesNotMatch(text, /deliver|free/i, `${d.slug}: ${text}`)
+    assert.equal(d.faqs.filter(({ answer }) => answer === septicDeliveryAnswer(d.name)).length, 1, d.slug)
     assert.deepEqual(d.deliveryTowns, [], d.slug)
   }
 })

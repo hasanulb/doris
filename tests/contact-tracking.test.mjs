@@ -133,6 +133,14 @@ test('Malayalam product pages report page type product (GEO-048)', () => {
   assert.equal(getContactEventPayload(event('phone', 'product_hero'), '/ml/ml/products/cool-tank', slugs), null)
 })
 
+test('the septic tanks page reports page type products and no product (GEO-067)', () => {
+  const payload = getContactEventPayload(event('whatsapp_chat', 'products_cta'), '/septic-tanks', slugs)
+  assert.equal(payload.doris_page_type, 'products')
+  assert.equal(payload.doris_product, '(none)')
+  assert.equal(getContactEventPayload(event('phone', 'products_cta'), '/septic-tanks/', slugs), null)
+  assert.equal(getContactEventPayload(event('phone', 'products_cta'), '/septic-tanks/d-series', slugs), null)
+})
+
 test('unknown pages and product slugs return null', () => {
   assert.equal(getContactEventPayload(event('phone', 'footer'), '/products/unknown-tank', slugs), null)
   assert.equal(getContactEventPayload(event('phone', 'footer'), '/products/', slugs), null)
