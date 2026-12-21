@@ -11,7 +11,7 @@ const compiled = process.env.GEO058_TEST_BUILD
 const load = async (name) => (await import(pathToFileURL(join(compiled, `${name}.js`)).href)).default
 const {
   premiumPrices, otherTankPrices, easyCleanPrices, septicPrices,
-  productPrices, productPriceSentence, productPriceFaqAnswer, factoryPriceNote, septicExclusionNote,
+  productPrices, lowestProductPrice, productPriceSentence, productPriceFaqAnswer, factoryPriceNote, septicExclusionNote,
 } = await load('price-list')
 
 const phone = '+91 95628 45000'
@@ -89,6 +89,13 @@ test('productPrices returns the C1 entries for the nine pages, each a figure in 
   assert.deepEqual(productPrices('septic-tank-ug-series').map(({ price }) => price), septicPrices.filter(({ model }) => model.startsWith('UG Series')).map(({ price }) => price))
 })
 
+test('GEO-065: no Offer describes a made-to-order 5,000 L tank', () => {
+  for (const slug of Object.keys(expected)) {
+    assert.ok(!lowestProductPrice(slug).label.includes('5,000 L'), slug)
+    assert.ok(!offers[slug][0].includes('5,000 L'), slug)
+  }
+})
+
 test('an unknown slug has no prices', () => {
   assert.deepEqual(productPrices('unknown-tank'), [])
   assert.deepEqual(productPrices(''), [])
@@ -157,7 +164,7 @@ test('built pages: Price block, Offer, price FAQ; nothing on the Malayalam pages
 
     const scripts = jsonLd(html)
     for (const json of scripts) {
-      for (const banned of ['AggregateOffer', 'ProductGroup', 'hasVariant', 'aggregateRating', '"review"', 'availability', 'priceValidUntil', 'shippingDetails', 'hasMerchantReturnPolicy']) {
+      for (const banned of ['AggregateOffer', 'ProductGroup', 'hasVariant', 'aggregateRating', '"review"', 'priceValidUntil', 'shippingDetails', 'hasMerchantReturnPolicy']) {
         assert.ok(!json.includes(banned), `${slug}: ${banned}`)
       }
     }
@@ -168,8 +175,11 @@ test('built pages: Price block, Offer, price FAQ; nothing on the Malayalam pages
       name: offers[slug][0],
       price: offers[slug][1],
       priceCurrency: 'INR',
+      availability: 'https://schema.org/InStock', // GEO-065
       url: `https://www.dorisglobal.com/products/${slug}`,
     }, slug)
+    // GEO-065: the 5,000 L tanks are made to order, so an Offer marked InStock must never describe one.
+    assert.ok(!productNode.offers.name.includes('5,000 L'), `${slug}: ${productNode.offers.name}`)
     assert.equal(graph.filter((node) => node.offers).length, 1, slug)
 
     const faqPage = graph.find((node) => node['@type'] === 'FAQPage')
