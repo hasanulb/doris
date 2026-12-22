@@ -2605,10 +2605,10 @@ export const guides: Guide[] = [
     reviewedDate: '2026-12-22',
     metaTitle: 'Septic Tank Design for a House: Chambers, Layout and Soak Pit | DORIS',
     metaDescription:
-      "How a household septic system is laid out: the tank, its chambers, the vent pipe and the soak pit, with the IS 2470 rules and Kerala's distances from wells.",
+      'How a household septic system is laid out: the tank, its chambers, the vent pipe and the soak pit, with the IS 2470 rules and Kerala’s distances from wells.',
     title: 'Septic tank design: chambers, layout and soak pit',
     shortAnswer:
-      "a household septic system has three parts: the pipe from the toilets, a watertight tank where solids settle and break down, and a soak pit that takes the liquid leaving the tank. The Indian standard IS 2470 sets the design rules. In Kerala's municipalities the tank and the soak pit must both be at least 7.5 m from any well used for drinking or household water, and at least 1.2 m from the plot boundary.",
+      'a household septic system has three parts: the pipe from the toilets, a watertight tank where solids settle and break down, and a soak pit that takes the liquid leaving the tank. The Indian standard IS 2470 sets the design rules. In Kerala’s municipalities the tank and the soak pit must both be at least 7.5 m from any well used for drinking or household water, and at least 1.2 m from the plot boundary.',
     sections: [
       {
         heading: 'The layout, from the toilet to the soil',
@@ -2681,7 +2681,7 @@ export const guides: Guide[] = [
               '2 m above the top of the building, when the tank is closer than 20 m.',
             ],
           },
-          { type: 'p', text: "The vent may also be connected to the building's own soil vent pipe." },
+          { type: 'p', text: 'The vent may also be connected to the building’s own soil vent pipe.' },
         ],
       },
       {
@@ -2699,7 +2699,7 @@ export const guides: Guide[] = [
         blocks: [
           {
             type: 'p',
-            text: "The soak pit takes the liquid from the tank and lets it soak into the soil. IS 2470 calls it a seepage pit. Kerala's building rules apply the same distances to a soak pit and a leach pit as to the septic tank.",
+            text: 'The soak pit takes the liquid from the tank and lets it soak into the soil. IS 2470 calls it a seepage pit. Kerala’s building rules apply the same distances to a soak pit and a leach pit as to the septic tank.',
           },
           { type: 'p', text: 'IS 2470 (Part 2) describes it like this:' },
           {
