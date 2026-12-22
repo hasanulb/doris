@@ -23,6 +23,8 @@ const existingGuides = [
   { href: '/guides/how-to-clean-water-tank', label: 'How to clean a water tank' },
   { href: '/guides/1000-litre-water-tank-size-guide', label: '1,000 L tank size guide' },
   { href: '/guides/septic-tank-size-guide', label: 'Septic tank size guide' },
+  // GEO-068: the design guide, next to the size guide.
+  { href: '/guides/septic-tank-design', label: 'Septic tank design' },
   { href: '/guides/what-is-lldpe-water-tank', label: 'What is LLDPE?' },
   { href: '/guides/5000-litre-water-tank', label: '5,000 L tank guide' },
   { href: '/guides/septic-tank-installation-guide', label: 'How to install a septic tank' },
@@ -51,8 +53,9 @@ const expectedProductGuides = {
   'easy-clean-tank': ['self-cleaning-water-tank', ...waterTankList],
   'four-layer-foam-tank': waterTankList,
   'capsule-tank': waterTankList,
-  'septic-tank': ['septic-tank-size-guide', 'plastic-vs-concrete-septic-tank'],
-  'septic-tank-ug-series': ['septic-tank-size-guide', 'plastic-vs-concrete-septic-tank'],
+  // GEO-068: the design guide after the size guide.
+  'septic-tank': ['septic-tank-size-guide', 'septic-tank-design', 'plastic-vs-concrete-septic-tank'],
+  'septic-tank-ug-series': ['septic-tank-size-guide', 'septic-tank-design', 'plastic-vs-concrete-septic-tank'],
 }
 
 test('footer: existing guides, the three GEO-051 guides, the two size guides, the steel guide, then the districts, in order', () => {
