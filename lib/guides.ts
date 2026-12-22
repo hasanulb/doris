@@ -2721,7 +2721,7 @@ export const guides: Guide[] = [
           },
           {
             type: 'p',
-            text: 'On a coastal or low-lying plot, find out how high the ground water rises and ask an engineer before you dig. For fitting the tank itself in wet ground, see "Wet or coastal sites" in the [installation guide](/guides/septic-tank-installation-guide).',
+            text: 'On a coastal or low-lying plot, find out how high the ground water rises and ask an engineer before you dig. For fitting the tank itself in wet ground, see “Wet or coastal sites” in the [installation guide](/guides/septic-tank-installation-guide).',
           },
         ],
       },
