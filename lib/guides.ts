@@ -586,6 +586,11 @@ export const guides: Guide[] = [
             type: 'p',
             text: 'Deciding between plastic and concrete? See [plastic or concrete septic tank?](/guides/plastic-vs-concrete-septic-tank).',
           },
+          // GEO-068.
+          {
+            type: 'p',
+            text: 'For the layout, chambers, vent pipe and soak pit, see the [septic tank design guide](/guides/septic-tank-design).',
+          },
         ],
       },
       {
@@ -1038,9 +1043,10 @@ export const guides: Guide[] = [
     // Ported from the Management-requested draft D:/DORIS/website/septic-install-guide (build_install_guide.py).
     // Values confirmed by the technical team and Management, 17 December 2026 (brief Updates 2 to 4).
     // D2: 2,400 mm long and 790 mm to the lid top (lib/products.ts keeps the 780 mm diameter).
+    // GEO-069 (22 Dec 2026): inlet and outlet pipe 4 inch (100 mm), Management: "100 mm pipe, correct it".
     // Set reviewedDate to the release date.
     slug: 'septic-tank-installation-guide',
-    reviewedDate: '2026-12-17',
+    reviewedDate: '2026-12-22',
     metaTitle: 'How to Install a Septic Tank, Step by Step: D Series | DORIS',
     metaDescription:
       'Eight steps to install a DORIS D Series septic tank: choose the spot, dig, lay a level base, lower the tank, connect the pipes, then fill water and backfill in turns.',
@@ -1087,7 +1093,7 @@ export const guides: Guide[] = [
               'DORIS D Series septic tank',
               'Concrete for the PCC base',
               'Clean sand, M-sand, soft stone-free soil, or washed 6–12 mm aggregate for backfill',
-              '3 inch (75 mm) PVC pipe and fittings for the inlet and outlet',
+              '4 inch (100 mm) PVC pipe and fittings for the inlet and outlet',
               'Crane or chain block, with soft lifting slings',
               'Spirit level and measuring tape',
               'Water supply with a hose',
@@ -1101,6 +1107,8 @@ export const guides: Guide[] = [
               'The right tank model for your household: see the [septic tank size guide](/guides/septic-tank-size-guide) or ask DORIS',
               'The distance rules: in Kerala’s municipalities, at least 7.5 m from any well used for drinking or household water, and at least 1.2 m from the plot boundary. In a panchayat, confirm with the panchayat office.',
               'How high the ground water rises at your site (see “Wet or coastal sites” below)',
+              // GEO-068.
+              'The layout and the soak pit: see the [septic tank design guide](/guides/septic-tank-design)',
             ],
           },
         ],
@@ -1206,7 +1214,7 @@ export const guides: Guide[] = [
         blocks: [
           {
             type: 'p',
-            text: 'Use 3 inch (75 mm) pipe for the inlet and outlet. Run the inlet from the house with a steady fall to the tank, and the outlet from the tank to the soak pit. Seal every joint. Lay the pipe runs now, but make the final connection to the tank only when the backfill reaches pipe level (step 7).',
+            text: 'Use 4 inch (100 mm) pipe for the inlet and outlet. Run the inlet from the house with a steady fall to the tank, and the outlet from the tank to the soak pit. Seal every joint. Lay the pipe runs now, but make the final connection to the tank only when the backfill reaches pipe level (step 7).',
           },
           {
             type: 'img',
@@ -1214,7 +1222,7 @@ export const guides: Guide[] = [
             images: [
               {
                 src: '/images/guides/septic-installation/step-5-pipes-section.svg',
-                alt: 'Section along the tank in the open pit: the 3 inch inlet run from the house falling to the tank, and the outlet run to the soak pit.',
+                alt: 'Section along the tank in the open pit: the 4 inch inlet run from the house falling to the tank, and the outlet run to the soak pit.',
                 caption: 'Fig. 5 · Section A–A along the tank',
                 width: 800,
                 height: 400,
@@ -1358,7 +1366,7 @@ export const guides: Guide[] = [
     ],
     // Built from the draft's own Malayalam; reviewed, as Management confirmed on 17 December 2026.
     malayalamSummary:
-      'DORIS D സീരീസ് സെപ്റ്റിക് ടാങ്ക് എങ്ങനെ ഫിറ്റ് ചെയ്യാം. പ്രധാന നിയമം: കാലി ടാങ്കിന് ചുറ്റും ഒരിക്കലും മണ്ണിടരുത്. വെള്ളവും മണ്ണും മാറി മാറി നിറയ്ക്കുക; അകത്തും പുറത്തുമുള്ള മർദ്ദം ഒരുപോലെ നിൽക്കും. D-യേക്കാൾ ആഴത്തിൽ കുഴിക്കരുത്: റൈസർ എക്സ്റ്റൻഷൻ ഇല്ല, ആഴം കൂടിയാൽ ലിഡ് മണ്ണിനടിയിലാവും. ഇൻലെറ്റിനും ഔട്ട്‌ലെറ്റിനും 3 ഇഞ്ച് പൈപ്പ് ഉപയോഗിക്കുക; ടാങ്കുമായുള്ള അവസാന കണക്ഷൻ ബാക്ക്ഫിൽ പൈപ്പിന്റെ ലെവലിൽ എത്തുമ്പോൾ മാത്രം. ലിഡ് തറനിരപ്പിൽ വരണം, ക്ലീനിംഗിന് എപ്പോഴും തുറക്കാൻ പറ്റണം. ഫിറ്റിംഗ് സംശയങ്ങൾക്ക് DORIS-നെ WhatsApp ചെയ്യൂ.',
+      'DORIS D സീരീസ് സെപ്റ്റിക് ടാങ്ക് എങ്ങനെ ഫിറ്റ് ചെയ്യാം. പ്രധാന നിയമം: കാലി ടാങ്കിന് ചുറ്റും ഒരിക്കലും മണ്ണിടരുത്. വെള്ളവും മണ്ണും മാറി മാറി നിറയ്ക്കുക; അകത്തും പുറത്തുമുള്ള മർദ്ദം ഒരുപോലെ നിൽക്കും. D-യേക്കാൾ ആഴത്തിൽ കുഴിക്കരുത്: റൈസർ എക്സ്റ്റൻഷൻ ഇല്ല, ആഴം കൂടിയാൽ ലിഡ് മണ്ണിനടിയിലാവും. ഇൻലെറ്റിനും ഔട്ട്‌ലെറ്റിനും 4 ഇഞ്ച് പൈപ്പ് ഉപയോഗിക്കുക; ടാങ്കുമായുള്ള അവസാന കണക്ഷൻ ബാക്ക്ഫിൽ പൈപ്പിന്റെ ലെവലിൽ എത്തുമ്പോൾ മാത്രം. ലിഡ് തറനിരപ്പിൽ വരണം, ക്ലീനിംഗിന് എപ്പോഴും തുറക്കാൻ പറ്റണം. ഫിറ്റിംഗ് സംശയങ്ങൾക്ക് DORIS-നെ WhatsApp ചെയ്യൂ.',
     sources: [
       '[Kerala Municipality Building Rules, 2019](https://buildingpermit.lsgkerala.gov.in/Content/Rules/2019_kmbr.pdf): rule 75(2)(iv) (LSGD copy)',
       '[IS 2470 (Part 1):1985, *Installation of septic tanks: design criteria and construction*](https://law.resource.org/pub/in/bis/S03/is.2470.1.1985.pdf): clauses 3.1.1 and 3.3.1',
@@ -2584,6 +2592,222 @@ export const guides: Guide[] = [
       '[International Stainless Steel Forum (worldstainless): Environment](https://worldstainless.org/sustainability/environment/)',
       'Asking prices from sellers\' websites, read by DORIS on 20 December 2026',
       `DORIS price list, effective ${priceListEffectiveDate}`,
+    ],
+  },
+  // GEO-068: septic tank design guide. English wording and Malayalam summary approved by Management on
+  // 22 December 2026 ("approved the other guide too, send it together to developer"); pipe size 4 inch (100 mm)
+  // per "100 mm pipe, correct it". Rules from IS 2470 (Parts 1 and 2):1985 and KMBR 2019 rule 75(2)(iv).
+  // No price, no other brand, no warranty, guarantee, lifespan, leak-proof, food-grade, bio septic, salt-resistant,
+  // saline or heavy-duty wording, no manhole size from the standard and no D Series chamber count.
+  // Set reviewedDate to the Production release date.
+  {
+    slug: 'septic-tank-design',
+    reviewedDate: '2026-12-22',
+    metaTitle: 'Septic Tank Design for a House: Chambers, Layout and Soak Pit | DORIS',
+    metaDescription:
+      'How a household septic system is laid out: the tank, its chambers, the vent pipe and the soak pit, with the IS 2470 rules and Kerala’s distances from wells.',
+    title: 'Septic tank design: chambers, layout and soak pit',
+    shortAnswer:
+      'a household septic system has three parts: the pipe from the toilets, a watertight tank where solids settle and break down, and a soak pit that takes the liquid leaving the tank. The Indian standard IS 2470 sets the design rules. In Kerala’s municipalities the tank and the soak pit must both be at least 7.5 m from any well used for drinking or household water, and at least 1.2 m from the plot boundary.',
+    sections: [
+      {
+        heading: 'The layout, from the toilet to the soil',
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'Toilet waste runs through a pipe to the septic tank.',
+              'The liquid that leaves the tank runs through the outlet pipe to a soak pit, where it soaks into the soil.',
+              'IS 2470 says the layout should be as simple and direct as practicable, with pipes laid in straight lines as far as possible.',
+              'Use 4 inch (100 mm) pipe for the inlet and outlet. IS 2470 recommends 100 mm as the minimum.',
+              'Bath and kitchen water (sullage) normally goes to its own soak pit or dispersion trench, not into the septic tank.',
+              'Surface water and ground water must not get into the tank.',
+              'The liquid leaving the tank must never go into an open drain, a canal or a pond without further treatment.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'What happens inside the tank',
+        blocks: [
+          {
+            type: 'p',
+            text: 'A septic tank is a watertight tank in which sewage is held long enough for the solids to settle. The settled solids (sludge) and the liquid above them break down without air. IS 2470 says a correctly sized tank holds the sewage for 24 to 48 hours.',
+          },
+          {
+            type: 'p',
+            text: 'The inlet is arranged so that incoming sewage disturbs the settled sludge and the floating scum as little as possible. The outlet sits lower than the inlet: IS 2470 gives 50 mm.',
+          },
+        ],
+      },
+      {
+        heading: 'How many chambers?',
+        blocks: [
+          {
+            type: 'p',
+            text: 'IS 2470 says a tank of more than 2,000 litres may be divided into two chambers, with the first chamber twice the size of the second.',
+          },
+          {
+            type: 'p',
+            text: 'The DORIS [UG Series](/products/septic-tank-ug-series) has a three-chamber design, moulded in a single piece.',
+          },
+        ],
+      },
+      {
+        heading: 'The minimum size',
+        blocks: [
+          { type: 'p', text: 'IS 2470 sets these minimums for any septic tank:' },
+          {
+            type: 'ul',
+            items: ['a width of 750 mm;', 'a liquid depth of 1 m;', 'a liquid capacity of 1,000 litres;', '300 mm of free space above the liquid.'],
+          },
+          {
+            type: 'p',
+            text: 'To pick the size for your household, see the [septic tank size guide](/guides/septic-tank-size-guide).',
+          },
+        ],
+      },
+      {
+        heading: 'The vent pipe',
+        blocks: [
+          {
+            type: 'p',
+            text: 'IS 2470 says every septic tank must have a ventilating pipe at least 50 mm in diameter, with mosquito-proof mesh over the top. It should rise high enough that the smell is not a nuisance to any building:',
+          },
+          {
+            type: 'ul',
+            items: [
+              'about 2 m high, when the tank is at least 20 m from the nearest building;',
+              '2 m above the top of the building, when the tank is closer than 20 m.',
+            ],
+          },
+          { type: 'p', text: 'The vent may also be connected to the building’s own soil vent pipe.' },
+        ],
+      },
+      {
+        heading: 'Access for cleaning',
+        blocks: [
+          {
+            type: 'p',
+            text: 'The tank has to be emptied from time to time, so the lids must stay at ground level and easy to open. Never bury them. The cleaning truck must be able to reach them.',
+          },
+          { type: 'p', text: 'Do not drive or park over the tank, and do not install it under a driveway or car porch.' },
+        ],
+      },
+      {
+        heading: 'The soak pit',
+        blocks: [
+          {
+            type: 'p',
+            text: 'The soak pit takes the liquid from the tank and lets it soak into the soil. IS 2470 calls it a seepage pit. Kerala’s building rules apply the same distances to a soak pit and a leach pit as to the septic tank.',
+          },
+          { type: 'p', text: 'IS 2470 (Part 2) describes it like this:' },
+          {
+            type: 'ul',
+            items: [
+              'any suitable shape, at least 0.9 m across;',
+              'lined with stone, brick or concrete blocks laid with dry, open joints, with at least 75 mm of clean coarse aggregate behind the lining;',
+              'the lining above the inlet pipe finished with mortar;',
+              'a masonry ring at the top, so rainwater running over the ground cannot flood the pit.',
+            ],
+          },
+          { type: 'p', text: '**A soak pit does not suit every plot.** IS 2470 says:' },
+          {
+            type: 'ul',
+            items: [
+              'where ground water is within 1.8 m of the surface, use a dispersion trench in a raised mound in place of a soak pit;',
+              'where the soil is dense clay that drains very slowly, no soak pit or trench is suitable, and the liquid goes through a biological filter or an upflow anaerobic filter instead.',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'On a coastal or low-lying plot, find out how high the ground water rises and ask an engineer before you dig. For fitting the tank itself in wet ground, see “Wet or coastal sites” in the [installation guide](/guides/septic-tank-installation-guide).',
+          },
+        ],
+      },
+      {
+        heading: 'Distances from the well, the boundary and the house',
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Distances for the septic tank and the soak pit',
+            columns: ['Rule', 'Distance', 'Applies to'],
+            rows: [
+              [
+                'Kerala Municipality Building Rules, 2019, rule 75(2)(iv)',
+                'At least 7.5 m from any existing well used for drinking or household water',
+                'Septic tank, soak pit, leach pit',
+              ],
+              ['Same rule', 'At least 1.2 m from the plot boundaries', 'Septic tank, soak pit, leach pit'],
+              ['IS 2470 (Part 2), recommendation', 'Not closer than 18 m to any source of drinking water', 'Soak pit or dispersion trench'],
+              ['IS 2470 (Part 2), recommendation', 'Not closer than 6 m to the nearest building people live in', 'Soak pit or dispersion trench'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'The 7.5 m figure is the legal minimum in municipal areas. The standard recommends much more, so put the soak pit as far from the well as your plot allows. In a panchayat area, confirm the distances with the panchayat office before you dig.',
+          },
+          {
+            type: 'p',
+            text: 'IS 2470 also says the tank should be open to the sky, as far as possible from the outside wall of the building, and out of swampy or flood-prone ground.',
+          },
+        ],
+      },
+      {
+        heading: 'Before first use',
+        blocks: [
+          {
+            type: 'p',
+            text: 'IS 2470 says the tank should be filled with water to its outlet level before sewage is let in. A DORIS D Series tank is already full of water at the end of installation, because water and backfill go in together.',
+          },
+        ],
+      },
+      {
+        heading: 'Built on site or readymade',
+        blocks: [
+          {
+            type: 'p',
+            text: 'A septic tank can be built on site in brick or concrete, or bought readymade. DORIS makes readymade plastic septic tanks at its factory in Manjeri: the [D Series](/products/septic-tank) for 15 to 45 flushes a day and the three-chamber UG Series for 25 to 80. See [all DORIS septic tanks and prices](/septic-tanks), or compare [plastic and concrete septic tanks](/guides/plastic-vs-concrete-septic-tank).',
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How many chambers should a septic tank have?',
+        answer:
+          'IS 2470 allows a single chamber for small tanks and says a tank of more than 2,000 litres may be divided into two, with the first chamber twice the size of the second. The DORIS UG Series has three chambers.',
+      },
+      {
+        question: 'Does a septic tank need a vent pipe?',
+        answer: 'Yes. IS 2470 requires a ventilating pipe at least 50 mm in diameter with mosquito-proof mesh on top.',
+      },
+      {
+        question: 'What is a soak pit?',
+        answer: 'A pit that takes the liquid leaving the septic tank and lets it soak into the soil. IS 2470 calls it a seepage pit.',
+      },
+      {
+        question: 'How far must a soak pit be from a well in Kerala?',
+        answer:
+          'At least 7.5 m in municipal areas, under KMBR 2019 rule 75(2)(iv). IS 2470 recommends 18 m from any source of drinking water. In a panchayat, confirm with the panchayat office.',
+      },
+      {
+        question: 'Can a soak pit be used where ground water is high?',
+        answer:
+          'IS 2470 says no: where ground water is within 1.8 m of the surface, a dispersion trench in a raised mound is used in its place. Ask an engineer.',
+      },
+      {
+        question: 'Can kitchen and bathroom water go into the septic tank?',
+        answer: 'IS 2470 says no. That water normally goes to a separate soak pit.',
+      },
+    ],
+    malayalamSummary:
+      'ഒരു വീടിന്റെ സെപ്റ്റിക് സംവിധാനത്തിന് മൂന്ന് ഭാഗങ്ങളുണ്ട്: ടോയ്‌ലറ്റിൽ നിന്നുള്ള പൈപ്പ്, മാലിന്യം അടിഞ്ഞ് വിഘടിക്കുന്ന സെപ്റ്റിക് ടാങ്ക്, ടാങ്കിൽ നിന്ന് വരുന്ന വെള്ളം മണ്ണിലേക്ക് ഇറങ്ങുന്ന സോക്ക് പിറ്റ്. ടാങ്കിന് കുറഞ്ഞത് 50 mm വെന്റ് പൈപ്പ് വേണം. മുനിസിപ്പാലിറ്റികളിൽ ടാങ്കും സോക്ക് പിറ്റും കിണറിൽ നിന്ന് കുറഞ്ഞത് 7.5 മീറ്ററും അതിരിൽ നിന്ന് 1.2 മീറ്ററും അകലെയായിരിക്കണം. അടുക്കളയിലെയും കുളിമുറിയിലെയും വെള്ളം സെപ്റ്റിക് ടാങ്കിലേക്ക് വിടരുത്. ലിഡ് തറനിരപ്പിൽ വയ്ക്കുക; ടാങ്കിന് മുകളിൽ വണ്ടി കയറ്റരുത്. സംശയങ്ങൾക്ക് DORIS-നെ വിളിക്കുക അല്ലെങ്കിൽ WhatsApp ചെയ്യുക: 095628 45000.',
+    sources: [
+      '[IS 2470 (Part 1):1985, *Installation of septic tanks: design criteria and construction*](https://law.resource.org/pub/in/bis/S03/is.2470.1.1985.pdf): clauses 2.4, 3.1.1 to 3.1.4, 3.1.7, 3.2.1, 3.2.2, 3.3.1, 3.4.4.1, 3.4.5.1, 3.4.5.4, 3.4.5.5, 3.4.6, 3.4.8, 3.4.10 and 6.2',
+      '[IS 2470 (Part 2):1985, *Secondary treatment and disposal of septic tank effluent*](https://law.resource.org/pub/in/bis/S03/is.2470.2.1985.pdf): clause 4.2 with Table 1, Table 2 note 3, and clauses 5.2.1 and 5.3',
+      '[Kerala Municipality Building Rules, 2019](https://buildingpermit.lsgkerala.gov.in/Content/Rules/2019_kmbr.pdf): rule 75(2)(iv) (LSGD copy)',
+      'DORIS D Series and UG Series product pages',
     ],
   },
 ]

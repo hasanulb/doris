@@ -8,6 +8,8 @@ export const footerGuides = [
   { href: '/guides/how-to-clean-water-tank', label: 'How to clean a water tank' },
   { href: '/guides/1000-litre-water-tank-size-guide', label: '1,000 L tank size guide' },
   { href: '/guides/septic-tank-size-guide', label: 'Septic tank size guide' },
+  // GEO-068 (Management, 22 Dec 2026: "Approved, add both links"), next to the size guide.
+  { href: '/guides/septic-tank-design', label: 'Septic tank design' },
   { href: '/guides/what-is-lldpe-water-tank', label: 'What is LLDPE?' },
   { href: '/guides/5000-litre-water-tank', label: '5,000 L tank guide' },
   { href: '/guides/septic-tank-installation-guide', label: 'How to install a septic tank' },
@@ -31,7 +33,8 @@ export const footerGuides = [
 /** Guides listed on product pages, by product category. */
 const productGuideSlugsByCategory: Record<string, readonly string[]> = {
   'water-tank': ['which-water-tank-to-buy', 'how-to-clean-water-tank', '1000-litre-water-tank-size-guide'],
-  'septic-tank': ['septic-tank-size-guide', 'plastic-vs-concrete-septic-tank'],
+  // GEO-068: the design guide after the size guide.
+  'septic-tank': ['septic-tank-size-guide', 'septic-tank-design', 'plastic-vs-concrete-septic-tank'],
 }
 
 /** Guides listed first on one product page only, before its category's list. */

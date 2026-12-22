@@ -19,7 +19,7 @@ const { products } = await load('products')
 const rupee = (n) => `₹${String(n).replace(/\B(?=(\d{3})+$)/, ',')}`
 const strings = (value) =>
   typeof value === 'string' ? [value] : value && typeof value === 'object' ? Object.values(value).flatMap(strings) : []
-const hubText = strings({ ...septicHub, path: '', guideSlugs: [], series: septicHub.series.map(({ slug, ...rest }) => rest) })
+const hubText = strings({ ...septicHub, path: '', guideSlugs: [], series: septicHub.series.map((line) => Object.fromEntries(Object.entries(line).filter(([key]) => key !== 'slug'))) })
 
 // The ticket's section C table, written out independently of lib/price-list.ts.
 const ticketPrices = [
@@ -127,7 +127,8 @@ test('the free-delivery sentences are the district pages\' own, and Kannur and K
 
 test('the FAQs, the guide links and the Malayalam summary', () => {
   assert.deepEqual(septicHub.faqs.map(({ question }) => question), faqQuestions)
-  assert.deepEqual(septicHub.guideSlugs, ['septic-tank-size-guide', 'septic-tank-installation-guide', 'plastic-vs-concrete-septic-tank'])
+  // GEO-068 added the design guide after the size guide.
+  assert.deepEqual(septicHub.guideSlugs, ['septic-tank-size-guide', 'septic-tank-design', 'septic-tank-installation-guide', 'plastic-vs-concrete-septic-tank'])
   assert.ok(!septicHub.malayalamSummary.includes('₹'))
   assert.match(septicHub.malayalamSummary, /^DORIS മഞ്ചേരിയിലെ/)
 })
@@ -154,10 +155,11 @@ test('septic product titles and descriptions; names stay', () => {
   assert.equal(product('septic-tank-ug-series').name, 'Doris Premium Septic Tank - UG Series')
 })
 
-test('the sitemap has 39 URLs, each once, with /septic-tanks', () => {
+// GEO-068 added /guides/septic-tank-design: 40 URLs.
+test('the sitemap has 40 URLs, each once, with /septic-tanks', () => {
   const locs = [...readFileSync(join('public', 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => loc)
-  assert.equal(locs.length, 39)
-  assert.equal(new Set(locs).size, 39)
+  assert.equal(locs.length, 40)
+  assert.equal(new Set(locs).size, 40)
   assert.ok(locs.includes('https://www.dorisglobal.com/septic-tanks'))
 })
 
@@ -207,7 +209,7 @@ test('built district pages: septic heading, sentence, link and question; no ₹'
   }
 })
 
-test('built pages: links to /septic-tanks from the two product pages, /products and the three septic guides only', { skip: !builtAvailable && 'no build' }, () => {
+test('built pages: links to /septic-tanks from the two product pages, /products and the four septic guides only', { skip: !builtAvailable && 'no build' }, () => {
   for (const slug of ['septic-tank', 'septic-tank-ug-series']) {
     const html = readFileSync(built(`products/${slug}`), 'utf8')
     assert.match(html, new RegExp(`href="/septic-tanks"[^>]*>${septicHubLinkText}<`), slug)

@@ -118,7 +118,8 @@ export const septicHub = {
     },
   ],
   guidesHeading: 'Before you buy',
-  guideSlugs: ['septic-tank-size-guide', 'septic-tank-installation-guide', 'plastic-vs-concrete-septic-tank'],
+  // GEO-068: the design guide follows the size guide.
+  guideSlugs: ['septic-tank-size-guide', 'septic-tank-design', 'septic-tank-installation-guide', 'plastic-vs-concrete-septic-tank'],
   faqHeading: 'Common questions',
   faqs: [
     {
