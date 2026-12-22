@@ -1038,9 +1038,10 @@ export const guides: Guide[] = [
     // Ported from the Management-requested draft D:/DORIS/website/septic-install-guide (build_install_guide.py).
     // Values confirmed by the technical team and Management, 17 December 2026 (brief Updates 2 to 4).
     // D2: 2,400 mm long and 790 mm to the lid top (lib/products.ts keeps the 780 mm diameter).
+    // GEO-069 (22 Dec 2026): inlet and outlet pipe 4 inch (100 mm), Management: "100 mm pipe, correct it".
     // Set reviewedDate to the release date.
     slug: 'septic-tank-installation-guide',
-    reviewedDate: '2026-12-17',
+    reviewedDate: '2026-12-22',
     metaTitle: 'How to Install a Septic Tank, Step by Step: D Series | DORIS',
     metaDescription:
       'Eight steps to install a DORIS D Series septic tank: choose the spot, dig, lay a level base, lower the tank, connect the pipes, then fill water and backfill in turns.',
@@ -1087,7 +1088,7 @@ export const guides: Guide[] = [
               'DORIS D Series septic tank',
               'Concrete for the PCC base',
               'Clean sand, M-sand, soft stone-free soil, or washed 6–12 mm aggregate for backfill',
-              '3 inch (75 mm) PVC pipe and fittings for the inlet and outlet',
+              '4 inch (100 mm) PVC pipe and fittings for the inlet and outlet',
               'Crane or chain block, with soft lifting slings',
               'Spirit level and measuring tape',
               'Water supply with a hose',
@@ -1206,7 +1207,7 @@ export const guides: Guide[] = [
         blocks: [
           {
             type: 'p',
-            text: 'Use 3 inch (75 mm) pipe for the inlet and outlet. Run the inlet from the house with a steady fall to the tank, and the outlet from the tank to the soak pit. Seal every joint. Lay the pipe runs now, but make the final connection to the tank only when the backfill reaches pipe level (step 7).',
+            text: 'Use 4 inch (100 mm) pipe for the inlet and outlet. Run the inlet from the house with a steady fall to the tank, and the outlet from the tank to the soak pit. Seal every joint. Lay the pipe runs now, but make the final connection to the tank only when the backfill reaches pipe level (step 7).',
           },
           {
             type: 'img',
@@ -1214,7 +1215,7 @@ export const guides: Guide[] = [
             images: [
               {
                 src: '/images/guides/septic-installation/step-5-pipes-section.svg',
-                alt: 'Section along the tank in the open pit: the 3 inch inlet run from the house falling to the tank, and the outlet run to the soak pit.',
+                alt: 'Section along the tank in the open pit: the 4 inch inlet run from the house falling to the tank, and the outlet run to the soak pit.',
                 caption: 'Fig. 5 · Section A–A along the tank',
                 width: 800,
                 height: 400,
@@ -1358,7 +1359,7 @@ export const guides: Guide[] = [
     ],
     // Built from the draft's own Malayalam; reviewed, as Management confirmed on 17 December 2026.
     malayalamSummary:
-      'DORIS D സീരീസ് സെപ്റ്റിക് ടാങ്ക് എങ്ങനെ ഫിറ്റ് ചെയ്യാം. പ്രധാന നിയമം: കാലി ടാങ്കിന് ചുറ്റും ഒരിക്കലും മണ്ണിടരുത്. വെള്ളവും മണ്ണും മാറി മാറി നിറയ്ക്കുക; അകത്തും പുറത്തുമുള്ള മർദ്ദം ഒരുപോലെ നിൽക്കും. D-യേക്കാൾ ആഴത്തിൽ കുഴിക്കരുത്: റൈസർ എക്സ്റ്റൻഷൻ ഇല്ല, ആഴം കൂടിയാൽ ലിഡ് മണ്ണിനടിയിലാവും. ഇൻലെറ്റിനും ഔട്ട്‌ലെറ്റിനും 3 ഇഞ്ച് പൈപ്പ് ഉപയോഗിക്കുക; ടാങ്കുമായുള്ള അവസാന കണക്ഷൻ ബാക്ക്ഫിൽ പൈപ്പിന്റെ ലെവലിൽ എത്തുമ്പോൾ മാത്രം. ലിഡ് തറനിരപ്പിൽ വരണം, ക്ലീനിംഗിന് എപ്പോഴും തുറക്കാൻ പറ്റണം. ഫിറ്റിംഗ് സംശയങ്ങൾക്ക് DORIS-നെ WhatsApp ചെയ്യൂ.',
+      'DORIS D സീരീസ് സെപ്റ്റിക് ടാങ്ക് എങ്ങനെ ഫിറ്റ് ചെയ്യാം. പ്രധാന നിയമം: കാലി ടാങ്കിന് ചുറ്റും ഒരിക്കലും മണ്ണിടരുത്. വെള്ളവും മണ്ണും മാറി മാറി നിറയ്ക്കുക; അകത്തും പുറത്തുമുള്ള മർദ്ദം ഒരുപോലെ നിൽക്കും. D-യേക്കാൾ ആഴത്തിൽ കുഴിക്കരുത്: റൈസർ എക്സ്റ്റൻഷൻ ഇല്ല, ആഴം കൂടിയാൽ ലിഡ് മണ്ണിനടിയിലാവും. ഇൻലെറ്റിനും ഔട്ട്‌ലെറ്റിനും 4 ഇഞ്ച് പൈപ്പ് ഉപയോഗിക്കുക; ടാങ്കുമായുള്ള അവസാന കണക്ഷൻ ബാക്ക്ഫിൽ പൈപ്പിന്റെ ലെവലിൽ എത്തുമ്പോൾ മാത്രം. ലിഡ് തറനിരപ്പിൽ വരണം, ക്ലീനിംഗിന് എപ്പോഴും തുറക്കാൻ പറ്റണം. ഫിറ്റിംഗ് സംശയങ്ങൾക്ക് DORIS-നെ WhatsApp ചെയ്യൂ.',
     sources: [
       '[Kerala Municipality Building Rules, 2019](https://buildingpermit.lsgkerala.gov.in/Content/Rules/2019_kmbr.pdf): rule 75(2)(iv) (LSGD copy)',
       '[IS 2470 (Part 1):1985, *Installation of septic tanks: design criteria and construction*](https://law.resource.org/pub/in/bis/S03/is.2470.1.1985.pdf): clauses 3.1.1 and 3.3.1',
