@@ -46,9 +46,12 @@ test('product headlines: heading on exactly six products; names unchanged', () =
   for (const heading of Object.values(headings)) assert.doesNotMatch(heading, bannedInNewText, heading)
 })
 
-test('"sewage" appears once, in one FAQ question on the septic size guide', () => {
+// GEO-068: the septic tank design guide uses "sewage" for the waste itself (IS 2470 wording, approved
+// 22 Dec 2026). "Sewage tank" (register A18) still appears once, in one FAQ question on the size guide.
+test('"sewage tank" appears once, in one FAQ question on the septic size guide; "sewage" elsewhere only on the design guide', () => {
   const hits = [...guides, ...products].flatMap((item) => strings(item).filter((s) => /sewage/i.test(s)).map((s) => [item.slug, s]))
-  assert.deepEqual(hits, [['septic-tank-size-guide', 'Is a septic tank the same as a sewage tank?']])
+  assert.deepEqual(hits.filter(([, s]) => /sewage tank/i.test(s)), [['septic-tank-size-guide', 'Is a septic tank the same as a sewage tank?']])
+  assert.deepEqual([...new Set(hits.filter(([, s]) => !/sewage tank/i.test(s)).map(([slug]) => slug))], ['septic-tank-design'])
 })
 
 test('GEO-061: "steel" appears in one guide only, and in no product', () => {
@@ -60,9 +63,10 @@ test('GEO-061: "steel" appears in one guide only, and in no product', () => {
   assert.deepEqual(products.filter((item) => strings(item).some((s) => /steel/i.test(s))).map(({ slug }) => slug), [])
 })
 
-test('"readymade" appears only on the plastic-or-concrete guide and the two septic product pages', () => {
+// GEO-068: the septic tank design guide's approved text says "readymade" too.
+test('"readymade" appears only on the two septic comparison and design guides and the two septic product pages', () => {
   const where = [...guides, ...products].filter((item) => strings(item).some((s) => /ready-?made/i.test(s))).map(({ slug }) => slug)
-  assert.deepEqual(where.sort(), ['plastic-vs-concrete-septic-tank', 'septic-tank', 'septic-tank-ug-series'])
+  assert.deepEqual(where.sort(), ['plastic-vs-concrete-septic-tank', 'septic-tank', 'septic-tank-design', 'septic-tank-ug-series'])
 })
 
 test('"PVC" appears only in the three new FAQs and the installation guide pipe line', () => {
