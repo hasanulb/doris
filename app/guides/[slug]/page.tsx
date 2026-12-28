@@ -231,7 +231,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
               </ol>
             </nav>
             <p className="geo031-eyebrow">Guide · DORIS</p>
-            <h1 className="geo031-title mt-3">{guide.title}</h1>
+            <h1 className="geo031-title mt-3">{guide.h1 ?? guide.title}</h1>
             <p className="mt-4 text-sm text-[#515154]">
               DORIS Water Tanks, Manjeri · Last reviewed <time dateTime={reviewed}>{reviewedLabel(reviewed)}</time>
             </p>

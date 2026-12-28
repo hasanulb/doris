@@ -174,7 +174,9 @@ test('GEO-057: the price list has seven size sub-headings, each with the lowest 
 })
 
 test('GEO-057: price list title and the 500 L, 2,000 L and septic FAQs', () => {
-  assert.equal(priceList.metaTitle, 'DORIS Water Tank and Septic Tank Price List, Kerala | DORIS')
+  assert.equal(priceList.metaTitle, 'Water Tank Price in Kerala: 500 L to 5,000 L Price List | DORIS') // GEO-072
+  assert.equal(priceList.metaDescription, 'Water tank prices in Kerala from DORIS, including GST: 500 L from ₹3,481, 1,000 L from ₹6,962, 5,000 L from ₹34,500. DORIS factory prices from 1 December 2026; prices at shops can differ.')
+  assert.equal(priceList.h1, 'DORIS water tank and septic tank price list, Kerala')
   assert.equal(priceList.title, 'DORIS water tank and septic tank price list')
   assert.equal(priceList.faqs.length, 8)
   assert.deepEqual(priceList.faqs.slice(5).map(({ question }) => question), [

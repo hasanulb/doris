@@ -24,6 +24,8 @@ export const footerGuides = [
   { href: '/guides/2000-litre-water-tank', label: '2,000 L tank guide' },
   // GEO-061
   { href: '/guides/plastic-vs-steel-water-tank', label: 'Plastic or steel water tank?' },
+  // GEO-072: the state page, before its four districts.
+  { href: '/water-tanks/kerala', label: 'Water tanks in Kerala' },
   { href: '/water-tanks/malappuram', label: 'Water tanks in Malappuram' },
   { href: '/water-tanks/kozhikode', label: 'Water tanks in Kozhikode' },
   { href: '/water-tanks/kannur', label: 'Water tanks in Kannur' },

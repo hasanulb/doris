@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { pathToFileURL } from 'node:url'
@@ -132,4 +133,15 @@ test('the Malappuram and Kozhikode pages keep their dealer counts and delivery t
   assert.match(district('kozhikode').dealerLed.deliveryText, /^DORIS delivers directly from the factory/)
   assert.equal(district('kozhikode').dealerLed.dealerPhotos.length, 3)
   assert.deepEqual(districts.map(({ slug }) => slug), ['malappuram', 'kozhikode', 'kannur', 'kasaragod'])
+})
+
+// GEO-072: one added line on each built district page, linking to the Kerala page.
+const builtDistrict = (slug) => join('.next', 'server', 'app', 'water-tanks', `${slug}.html`)
+test('built district pages: one line links to /water-tanks/kerala', { skip: !existsSync(builtDistrict('kannur')) && 'no build' }, () => {
+  for (const { slug } of districts) {
+    const main = readFileSync(builtDistrict(slug), 'utf8').match(/<main>[\s\S]*?<\/main>/)[0]
+    assert.equal(main.split('href="/water-tanks/kerala"').length, 2, slug)
+    const text = main.replace(/<!-- -->/g, '').replace(/<[^>]+>/g, '')
+    assert.equal(text.split('See all DORIS districts: Water tanks in Kerala').length, 2, slug)
+  }
 })
