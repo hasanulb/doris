@@ -63,7 +63,12 @@ const jsonLd = {
   ],
 }
 
-function LinkTable({ columns, rows }: { columns: readonly string[]; rows: { href: string; cells: string[] }[] }) {
+/** secondColumnClass sets a minimum width on the second column, so long cells do not wrap one word per line on phones. */
+function LinkTable({ columns, rows, secondColumnClass }: {
+  columns: readonly string[]
+  rows: { href: string; cells: string[] }[]
+  secondColumnClass?: string
+}) {
   return (
     <div className="mt-8 overflow-x-auto rounded-3xl border border-[#e2e6e5]">
       <table className="geo031-table">
@@ -80,8 +85,8 @@ function LinkTable({ columns, rows }: { columns: readonly string[]; rows: { href
               <th scope="row" className="!bg-transparent !whitespace-normal">
                 <Link href={href} prefetch={false} className={linkClass}>{name}</Link>
               </th>
-              {rest.map((cell) => (
-                <td key={cell}>{cell}</td>
+              {rest.map((cell, index) => (
+                <td key={cell}>{index === 0 && secondColumnClass ? <div className={secondColumnClass}>{cell}</div> : cell}</td>
               ))}
             </tr>
           ))}
@@ -131,6 +136,7 @@ export default function KeralaPage() {
           <h2 id="prices-heading" className="geo031-title">{keralaHub.pricesHeading}</h2>
           <LinkTable
             columns={keralaHub.priceColumns}
+            secondColumnClass="min-w-[12.5rem]"
             rows={keralaHub.tanks.map(({ slug, name, sizes, price }) => ({ href: `/products/${slug}`, cells: [name, sizes, price] }))}
           />
           <div className="mt-6 max-w-3xl space-y-3 text-[#515154]">
