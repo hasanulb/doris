@@ -63,6 +63,9 @@ const jsonLd = {
   ],
 }
 
+/** Joins a number and its unit with a non-breaking space, so "5,000 L" and "2.5 ft" stay on one line. */
+const keepUnits = (text: string) => text.replace(/(\d) (L|ft)\b/g, '$1\u00a0$2')
+
 /** Below 640 px the columns take fixed shares (phoneWidths) and the headers wrap, so all three fit without scrolling. */
 function LinkTable({ columns, phoneWidths, rows }: {
   columns: readonly string[]
@@ -86,7 +89,7 @@ function LinkTable({ columns, phoneWidths, rows }: {
                 <Link href={href} prefetch={false} className={linkClass}>{name}</Link>
               </th>
               {rest.map((cell) => (
-                <td key={cell}>{cell}</td>
+                <td key={cell}>{keepUnits(cell)}</td>
               ))}
             </tr>
           ))}
