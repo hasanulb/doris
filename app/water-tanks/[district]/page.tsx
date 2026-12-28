@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation'
 import { EnquiryForm } from '@/components/enquiry-form'
 import { districts, getDistrictBySlug, type DistrictDealer, type DistrictPhoto } from '@/lib/districts'
 import { guides } from '@/lib/guides'
+import { keralaHub, keralaHubDistrictLead, keralaHubLinkText } from '@/lib/kerala-hub'
 import { dorisContact, jsonLdScript, organization, siteOrigin } from '@/lib/product-structured-data'
 import { products } from '@/lib/products'
 import { districtSepticSentence, septicHub } from '@/lib/septic-tanks'
@@ -186,6 +187,11 @@ export default async function DistrictPage({ params }: DistrictPageProps) {
           <h1 className="geo031-title mt-3">{district.title}</h1>
           <p className="geo031-lead mt-4">{district.intro}</p>
           <ContactButtons whatsappUrl={whatsappUrl} className="mt-8" />
+          {/* GEO-072: link to the Kerala page. */}
+          <p className="mt-6 text-[#515154]">
+            {keralaHubDistrictLead}{' '}
+            <Link href={keralaHub.path} prefetch={false} className="font-semibold text-[#00584e] underline-offset-4 hover:underline">{keralaHubLinkText}</Link>
+          </p>
         </div>
       </header>
 

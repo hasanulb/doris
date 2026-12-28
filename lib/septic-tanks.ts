@@ -36,8 +36,8 @@ const districtBySlug = (slug: string) => {
   return district
 }
 // The free-delivery sentences are the ones already live on the district pages.
-const malappuramFreeDelivery = districtBySlug('malappuram').deliveryNote ?? ''
-const kozhikodeFreeDelivery = (districtBySlug('kozhikode').dealerLed?.deliveryText ?? '').match(/Delivery is free[^.]*\./)?.[0] ?? ''
+export const malappuramFreeDelivery = districtBySlug('malappuram').deliveryNote ?? ''
+export const kozhikodeFreeDelivery = (districtBySlug('kozhikode').dealerLed?.deliveryText ?? '').match(/Delivery is free[^.]*\./)?.[0] ?? ''
 if (malappuramFreeDelivery !== 'Delivery is free anywhere in Malappuram district.') throw new Error('Malappuram delivery wording changed')
 if (kozhikodeFreeDelivery !== 'Delivery is free anywhere in Kozhikode district.') throw new Error('Kozhikode delivery wording changed')
 
@@ -48,9 +48,10 @@ const directDelivery = (name: string) =>
 
 export const septicHub = {
   path: '/septic-tanks',
-  metaTitle: 'Septic Tanks in Malappuram, Kozhikode, Kannur & Kasaragod',
+  // GEO-072: Kerala in the title, description and prices heading (Management, 28 Dec 2026). The H1 is unchanged.
+  metaTitle: 'Septic Tanks in Kerala: Malappuram, Kozhikode, Kannur, Kasaragod',
   metaDescription:
-    'Readymade plastic septic tanks made by DORIS in Manjeri. D Series and three-chamber UG Series, for 15 to 80 flushes a day. Sizes, prices and where to buy in North Kerala.',
+    'Readymade plastic septic tanks made by DORIS in Manjeri, Kerala. D Series and three-chamber UG Series, for 15 to 80 flushes a day. Sizes, prices and where to buy in North Kerala.',
   title: 'Septic tanks in Malappuram, Kozhikode, Kannur and Kasaragod',
   intro: [
     'DORIS makes readymade plastic septic tanks at its factory in Manjeri, in Malappuram district. Each tank is moulded from polyethylene (LLDPE) at the factory and arrives ready to install in a prepared pit. A septic tank is what many people call a sewage tank.',
@@ -81,7 +82,7 @@ export const septicHub = {
       linkText: 'See the UG Series',
     },
   ],
-  pricesHeading: 'Septic tank prices',
+  pricesHeading: 'Septic tank prices in Kerala',
   priceColumns: ['Model', 'Flushes a day', 'Price'],
   priceRows: septicPrices.map(({ model, dailyFlushes, price }) => [model, dailyFlushes, rupees(price)]),
   priceNotes: [

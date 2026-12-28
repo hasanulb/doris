@@ -160,6 +160,8 @@ export function getContactEventPayload(
   else if (pathname === '/products') pageType = 'products'
   // GEO-067: the septic tanks category page reports the product-list page type, so GTM needs no change.
   else if (pathname === '/septic-tanks') pageType = 'products'
+  // GEO-072: so does the Kerala page. It is not a district and sends no district value.
+  else if (pathname === '/water-tanks/kerala') pageType = 'products'
   else if (pathname.startsWith('/guides/')) {
     // GEO-046: guide pages carry no product.
     if (!guideSlugs.includes(pathname.slice('/guides/'.length))) return null

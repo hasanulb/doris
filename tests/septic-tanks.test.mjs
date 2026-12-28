@@ -125,6 +125,13 @@ test('the free-delivery sentences are the district pages\' own, and Kannur and K
   assert.deepEqual(septicHub.where.map(({ district }) => district), districts.map(({ slug }) => slug))
 })
 
+test('GEO-072: Kerala in the title, description and prices heading; the H1 stays', () => {
+  assert.equal(septicHub.metaTitle, 'Septic Tanks in Kerala: Malappuram, Kozhikode, Kannur, Kasaragod')
+  assert.equal(septicHub.metaDescription, 'Readymade plastic septic tanks made by DORIS in Manjeri, Kerala. D Series and three-chamber UG Series, for 15 to 80 flushes a day. Sizes, prices and where to buy in North Kerala.')
+  assert.equal(septicHub.pricesHeading, 'Septic tank prices in Kerala')
+  assert.equal(septicHub.title, 'Septic tanks in Malappuram, Kozhikode, Kannur and Kasaragod')
+})
+
 test('the FAQs, the guide links and the Malayalam summary', () => {
   assert.deepEqual(septicHub.faqs.map(({ question }) => question), faqQuestions)
   // GEO-068 added the design guide after the size guide.
@@ -155,11 +162,11 @@ test('septic product titles and descriptions; names stay', () => {
   assert.equal(product('septic-tank-ug-series').name, 'Doris Premium Septic Tank - UG Series')
 })
 
-// GEO-068 added /guides/septic-tank-design: 40 URLs.
-test('the sitemap has 40 URLs, each once, with /septic-tanks', () => {
+// GEO-072 added /water-tanks/kerala: 41 URLs.
+test('the sitemap has 41 URLs, each once, with /septic-tanks', () => {
   const locs = [...readFileSync(join('public', 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => loc)
-  assert.equal(locs.length, 40)
-  assert.equal(new Set(locs).size, 40)
+  assert.equal(locs.length, 41)
+  assert.equal(new Set(locs).size, 41)
   assert.ok(locs.includes('https://www.dorisglobal.com/septic-tanks'))
 })
 

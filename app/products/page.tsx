@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { ProductCard } from '@/components/product-card'
 import { ProductMaterialSection } from '@/components/product-material-section'
 import { dorisContact, getCatalogJsonLd, jsonLdScript } from '@/lib/product-structured-data'
+import { keralaHub, keralaHubLinkText } from '@/lib/kerala-hub'
 import { productCategories, products, sizeSummary } from '@/lib/products'
 import { septicHub, septicHubLinkText } from '@/lib/septic-tanks'
 
@@ -122,6 +123,14 @@ export default function ProductsPage() {
             <div className="mb-10 max-w-2xl">
               <h2 id={`${id}-heading`} className="geo031-title">{title}</h2>
               <p className="geo031-lead mt-3">{description}</p>
+              {id === 'water-tank' && (
+                // GEO-072: link to the Kerala page.
+                <p className="mt-3">
+                  <Link href={keralaHub.path} prefetch={false} className="font-semibold text-[#00584e] underline-offset-4 hover:underline">
+                    {keralaHubLinkText} <span aria-hidden="true">→</span>
+                  </Link>
+                </p>
+              )}
               {id === 'septic-tank' && (
                 // GEO-067: link to the septic tanks page.
                 <p className="mt-3">

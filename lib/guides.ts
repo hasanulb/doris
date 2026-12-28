@@ -36,6 +36,8 @@ export type Guide = {
   metaTitle: string
   metaDescription: string
   title: string
+  /** GEO-072: overrides title as the page's H1 only; links, breadcrumbs and JSON-LD keep title. */
+  h1?: string
   shortAnswer: string
   sections: GuideSection[]
   faqs: { question: string; answer: string }[]
@@ -1381,10 +1383,11 @@ export const guides: Guide[] = [
     // GEO-057 · C1, 20 December 2026: septic tanks in the title, a section by size and three FAQs.
     slug: 'water-tank-price-list',
     reviewedDate: '2026-12-20',
-    metaTitle: 'DORIS Water Tank and Septic Tank Price List, Kerala | DORIS',
-    metaDescription:
-      'DORIS water tank and septic tank prices including GST, from 500 L to 5,000 L. Factory prices from Manjeri, Kerala, from 1 December 2026.',
+    // GEO-072: Kerala in the meta title, description and H1 (Management, 28 Dec 2026).
+    metaTitle: 'Water Tank Price in Kerala: 500 L to 5,000 L Price List | DORIS',
+    metaDescription: `Water tank prices in Kerala from DORIS, including GST: 500 L from ${rupees(p500.twoLayerBlack)}, 1,000 L from ${rupees(premium1000.twoLayerBlack)}, 5,000 L from ${rupees(premiumAt(5000).twoLayerBlack)}. DORIS factory prices from ${priceListEffectiveDate}; prices at shops can differ.`,
     title: 'DORIS water tank and septic tank price list',
+    h1: 'DORIS water tank and septic tank price list, Kerala',
     shortAnswer: `a DORIS Premium 1,000 L overhead tank costs from ${rupees(premiumPrices[2].twoLayerBlack)} for the 2 Layer Black to ${rupees(premiumPrices[2].threeLayerWhite)} for the 3 Layer White, including GST. These are DORIS factory prices from ${priceListEffectiveDate}; prices at shops can differ. The tables below give the price of every DORIS tank from 500 L to 5,000 L, and of the septic tanks.`,
     sections: [
       {

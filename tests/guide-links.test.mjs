@@ -38,6 +38,8 @@ const sizeGuides = [
 // GEO-061: the plastic or steel guide, after the size guides.
 const steelGuide = [{ href: '/guides/plastic-vs-steel-water-tank', label: 'Plastic or steel water tank?' }]
 const districtLinks = [
+  // GEO-072: the state page, before the districts.
+  { href: '/water-tanks/kerala', label: 'Water tanks in Kerala' },
   { href: '/water-tanks/malappuram', label: 'Water tanks in Malappuram' },
   { href: '/water-tanks/kozhikode', label: 'Water tanks in Kozhikode' },
   { href: '/water-tanks/kannur', label: 'Water tanks in Kannur' },

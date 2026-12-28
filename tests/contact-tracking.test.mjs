@@ -141,6 +141,15 @@ test('the septic tanks page reports page type products and no product (GEO-067)'
   assert.equal(getContactEventPayload(event('phone', 'products_cta'), '/septic-tanks/d-series', slugs), null)
 })
 
+test('the Kerala page reports page type products and no district (GEO-072)', () => {
+  const payload = getContactEventPayload(event('phone', 'products_cta', 'malappuram'), '/water-tanks/kerala', slugs)
+  assert.equal(payload.doris_page_type, 'products')
+  assert.equal(payload.doris_product, '(none)')
+  assert.equal(payload.doris_enquiry_district, '(not set)')
+  assert.ok(!enquiryDistricts.includes('kerala'))
+  assert.equal(getContactEventPayload(event('phone', 'products_cta'), '/water-tanks/kerala/', slugs), null)
+})
+
 test('unknown pages and product slugs return null', () => {
   assert.equal(getContactEventPayload(event('phone', 'footer'), '/products/unknown-tank', slugs), null)
   assert.equal(getContactEventPayload(event('phone', 'footer'), '/products/', slugs), null)

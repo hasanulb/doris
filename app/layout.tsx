@@ -8,6 +8,7 @@ import { WhatsAppFloat } from '@/components/whatsapp-float'
 import { dorisGtmId } from '@/lib/analytics'
 import { getGoogleReviewsConfig } from '@/lib/google-reviews-server'
 import { districts } from '@/lib/districts'
+import { keralaHub } from '@/lib/kerala-hub'
 import { septicHub } from '@/lib/septic-tanks'
 import { guides } from '@/lib/guides'
 import { products } from '@/lib/products'
@@ -49,6 +50,7 @@ export default function RootLayout({
     '/': 'DORIS Water Tanks and Septic Tanks | Manjeri, Kerala',
     '/products': 'Water Tanks, 500 L to 5,000 L, and Septic Tanks | DORIS',
     '/septic-tanks': septicHub.metaTitle, // GEO-067
+    '/water-tanks/kerala': keralaHub.metaTitle, // GEO-072
     ...Object.fromEntries(products.map(({ slug, name }) => [`/products/${slug}`, name])),
     ...Object.fromEntries(mlProducts.map(({ slug, pageTitle }) => [`/ml/products/${slug}`, pageTitle])),
     ...Object.fromEntries(guides.map(({ slug, metaTitle }) => [`/guides/${slug}`, metaTitle])),

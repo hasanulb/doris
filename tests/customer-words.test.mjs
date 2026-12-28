@@ -124,7 +124,7 @@ test('built pages: titles, one h1 each, and JSON-LD that parses', { skip: !built
     index: ['DORIS Water Tanks and Septic Tanks | Manjeri, Kerala', null],
     products: ['Water Tanks, 500 L to 5,000 L, and Septic Tanks | DORIS', null],
     ...Object.fromEntries(['water-tank-price-list', '1000-litre-water-tank-size-guide', 'septic-tank-size-guide', 'plastic-vs-concrete-septic-tank', 'what-is-lldpe-water-tank']
-      .map((slug) => [`guides/${slug}`, [guide(slug).metaTitle, guide(slug).title]])),
+      .map((slug) => [`guides/${slug}`, [guide(slug).metaTitle, guide(slug).h1 ?? guide(slug).title]])),
     ...Object.fromEntries(products.map((p) => [`products/${p.slug}`, [p.pageMetadata.title, p.heading ?? p.name]])),
   }
   for (const [path, [title, h1]] of Object.entries(expect)) {

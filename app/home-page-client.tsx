@@ -266,6 +266,12 @@ export default function Home({ reviewsConfig, sampleReviews }: { reviewsConfig: 
               covers overhead water tanks with two to five wall layers, insulated and capsule tanks, and single-moulded septic
               tanks for homes, businesses and industry.
             </p>
+            {/* GEO-072. The path is typed so the page data stays out of the client bundle. */}
+            <p className="mt-4">
+              <Link href="/water-tanks/kerala" prefetch={false} className="font-semibold text-[#00584e] underline-offset-4 hover:underline">
+                Water tanks in Kerala <span aria-hidden="true">→</span>
+              </Link>
+            </p>
             <dl className="geo030-facts">
               <div><dt>Established</dt><dd>2021</dd></div>
               <div><dt>Company</dt><dd>Bmart Buildco LLP</dd></div>
