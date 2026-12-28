@@ -63,19 +63,19 @@ const jsonLd = {
   ],
 }
 
-/** secondColumnClass sets a minimum width on the second column, so long cells do not wrap one word per line on phones. */
-function LinkTable({ columns, rows, secondColumnClass }: {
+/** Below 640 px the columns take fixed shares (phoneWidths) and the headers wrap, so all three fit without scrolling. */
+function LinkTable({ columns, phoneWidths, rows }: {
   columns: readonly string[]
+  phoneWidths: readonly string[]
   rows: { href: string; cells: string[] }[]
-  secondColumnClass?: string
 }) {
   return (
     <div className="mt-8 overflow-x-auto rounded-3xl border border-[#e2e6e5]">
-      <table className="geo031-table">
+      <table className="geo031-table max-sm:table-fixed max-sm:[&_td]:!px-2.5 max-sm:[&_th]:!px-2.5">
         <thead>
           <tr>
-            {columns.map((column) => (
-              <th key={column} scope="col">{column}</th>
+            {columns.map((column, index) => (
+              <th key={column} scope="col" className={`max-sm:!whitespace-normal ${phoneWidths[index]}`}>{column}</th>
             ))}
           </tr>
         </thead>
@@ -85,8 +85,8 @@ function LinkTable({ columns, rows, secondColumnClass }: {
               <th scope="row" className="!bg-transparent !whitespace-normal">
                 <Link href={href} prefetch={false} className={linkClass}>{name}</Link>
               </th>
-              {rest.map((cell, index) => (
-                <td key={cell}>{index === 0 && secondColumnClass ? <div className={secondColumnClass}>{cell}</div> : cell}</td>
+              {rest.map((cell) => (
+                <td key={cell}>{cell}</td>
               ))}
             </tr>
           ))}
@@ -136,7 +136,7 @@ export default function KeralaPage() {
           <h2 id="prices-heading" className="geo031-title">{keralaHub.pricesHeading}</h2>
           <LinkTable
             columns={keralaHub.priceColumns}
-            secondColumnClass="min-w-[12.5rem]"
+            phoneWidths={['max-sm:w-[28%]', 'max-sm:w-[40%]', 'max-sm:w-[32%]']}
             rows={keralaHub.tanks.map(({ slug, name, sizes, price }) => ({ href: `/products/${slug}`, cells: [name, sizes, price] }))}
           />
           <div className="mt-6 max-w-3xl space-y-3 text-[#515154]">
@@ -169,6 +169,7 @@ export default function KeralaPage() {
           <h2 id="where-heading" className="geo031-title">{keralaHub.whereHeading}</h2>
           <LinkTable
             columns={keralaHub.whereColumns}
+            phoneWidths={['max-sm:w-[36%]', 'max-sm:w-[30%]', 'max-sm:w-[34%]']}
             rows={keralaHub.where.map(({ slug, name, shops, delivery }) => ({ href: `/water-tanks/${slug}`, cells: [name, shops, delivery] }))}
           />
           <p className="mt-6 max-w-3xl leading-relaxed text-[#515154]">
